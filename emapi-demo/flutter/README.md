@@ -8,7 +8,7 @@ This demo targets Android (Classic + BLE) and iOS (BLE) Bluetooth.
 
 ## Run
 
-All PSDK dependencies are published on pub.dev — no sibling `psdk` repo needed.
+Flutter fetches all PSDK packages from [`prtmax/psdk` main](https://github.com/prtmax/psdk/tree/main).
 
 ```sh
 flutter pub get
@@ -26,7 +26,6 @@ flutter build apk --debug
 
 ## Notes
 
-- All `psdk_*` packages are hosted on pub.dev; no local path overrides required.
 - Android uses classic Bluetooth; iOS uses BLE.
 - OTA reads bytes from the file path entered in the app before running start, chunk transfer, finish, and upgrade commands.
 - Enable **模拟模式** (simulation mode) in Settings to test without real hardware.

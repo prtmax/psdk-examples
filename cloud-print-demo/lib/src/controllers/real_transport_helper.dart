@@ -338,7 +338,7 @@ class RealTransportHelper extends ChangeNotifier {
       timeout: timeout,
       config: _iosConfig(family),
     );
-    // 保留 iOS 原有 ble_plugin 路径；其 MTU 值由现有 SDK 报告。
+    // iOS 继续使用 BLEBluetooth，MTU 由 SDK 报告。
     final mtu = connection is ios_ble.BLEConnectedDevice
         ? connection.negotiatedMtu
         : 512;

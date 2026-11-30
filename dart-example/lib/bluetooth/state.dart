@@ -5,11 +5,11 @@ class BluetoothState {
 
   /// bluetooth state
   bool bluetoothState = false;
-  var bluetooth;
+  dynamic bluetooth;
   var notifiedDevices = [];
   var results = [];
   StreamSubscription? streamBluetoothState;
   StreamSubscription? streamBleDiscovered;
 
-  BluetoothState() {}
+  BluetoothState();
 }

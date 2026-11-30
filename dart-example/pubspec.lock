@@ -57,21 +57,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.13.1"
-  ble_plugin:
-    dependency: transitive
-    description:
-      name: ble_plugin
-      sha256: aca3665ed51a4e4ac1773094cb676772a9c4321acc94dce5d3833e6f1e578502
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.3.5"
   bluetooth_low_energy:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: bluetooth_low_energy
-      sha256: ac70d6f95c54df943b40d58b0be6cce1ed49ae8b76219d03386cb6c56e06ba5a
-      url: "https://pub.dev"
-    source: hosted
+      path: bluetooth_low_energy
+      ref: b67f7fee69ac720cfd90fd0efb9cda1ce48c42b2
+      resolved-ref: b67f7fee69ac720cfd90fd0efb9cda1ce48c42b2
+      url: "https://github.com/0xfe10/bluetooth_low_energy.git"
+    source: git
     version: "6.2.1"
   bluetooth_low_energy_android:
     dependency: transitive
@@ -84,10 +77,11 @@ packages:
   bluetooth_low_energy_darwin:
     dependency: transitive
     description:
-      name: bluetooth_low_energy_darwin
-      sha256: "63243add2f57ad201f09d42878a31bad6e5b93291c6ae3c36de24b5213178a0d"
-      url: "https://pub.dev"
-    source: hosted
+      path: bluetooth_low_energy_darwin
+      ref: a006ee609ac8449650991be0aa0d91e9a4c8feb2
+      resolved-ref: a006ee609ac8449650991be0aa0d91e9a4c8feb2
+      url: "https://github.com/0xfe10/bluetooth_low_energy.git"
+    source: git
     version: "6.2.1"
   bluetooth_low_energy_linux:
     dependency: transitive
@@ -133,10 +127,10 @@ packages:
     dependency: transitive
     description:
       name: characters
-      sha256: f71061c654a3380576a52b451dd5532377954cf9dbd272a78fc8479606670803
+      sha256: faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b
       url: "https://pub.dev"
     source: hosted
-    version: "1.4.0"
+    version: "1.4.1"
   clock:
     dependency: transitive
     description:
@@ -214,14 +208,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  flutter_bluetooth_serial:
-    dependency: transitive
-    description:
-      name: flutter_bluetooth_serial
-      sha256: "85ae82c4099b2b1facdc54e75e1bcfa88dc7f719e55dc886bb0b648cb16636b1"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.4.0"
   flutter_lints:
     dependency: "direct dev"
     description:
@@ -230,6 +216,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.3"
+  flutter_nsd:
+    dependency: transitive
+    description:
+      name: flutter_nsd
+      sha256: "06d9b77aa2aa1325c9137a2be8de0ce6bac80ce4e20f1dafb9542d854ff0fdc9"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.6.0"
   flutter_smart_dialog:
     dependency: "direct main"
     description:
@@ -238,6 +232,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.5.4+2"
+  flutter_spp_bluetooth_serial:
+    dependency: transitive
+    description:
+      name: flutter_spp_bluetooth_serial
+      sha256: e453e09a03b0ffba4fe5dfb03bf02935b3cc90d7b7d414decd223fab74de3064
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.7"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -348,26 +350,26 @@ packages:
     dependency: transitive
     description:
       name: matcher
-      sha256: dc58c723c3c24bf8d3e2d3ad3f2f9d7bd9cf43ec6feaa64181775e60190153f2
+      sha256: "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
       url: "https://pub.dev"
     source: hosted
-    version: "0.12.17"
+    version: "0.12.20"
   material_color_utilities:
     dependency: transitive
     description:
       name: material_color_utilities
-      sha256: f7142bb1154231d7ea5f96bc7bde4bda2a0945d2806bb11670e30b850d56bdec
+      sha256: "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.11.1"
+    version: "0.13.0"
   meta:
     dependency: transitive
     description:
       name: meta
-      sha256: "23f08335362185a5ea2ad3a4e597f1375e78bce8a040df5c600c8d3552ef2394"
+      sha256: "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
       url: "https://pub.dev"
     source: hosted
-    version: "1.17.0"
+    version: "1.19.0"
   path:
     dependency: transitive
     description:
@@ -451,107 +453,129 @@ packages:
   psdk_bluetooth_ble:
     dependency: "direct main"
     description:
-      name: psdk_bluetooth_ble
-      sha256: "781080c2006fb9244730acab479a6cc502875a91b34c090f7accde6e961c177e"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/devices/bluetooth_ble"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_bluetooth_classic:
     dependency: "direct main"
     description:
-      name: psdk_bluetooth_classic
-      sha256: "9bcce9af4dc787232c6d5501a5ae52c746182ada36729b378769c7cc274b097b"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/devices/bluetooth_classic"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_bluetooth_traits:
     dependency: "direct main"
     description:
-      name: psdk_bluetooth_traits
-      sha256: "6896dc2110fe71c6fb4ae334390d0750462fe53ae7e5a78c47c70a2268bccc2b"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/devices/bluetooth_traits"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_bluetooth_windows:
     dependency: "direct main"
     description:
-      name: psdk_bluetooth_windows
-      sha256: "99ab8ceb667005c220e5bea186e0028318dad844b6ddb8ad84572fb764e65d48"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/devices/bluetooth_windows"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_device_adapter:
     dependency: "direct main"
     description:
-      name: psdk_device_adapter
-      sha256: fc4e585da4e27f27bf40aa232f72f5aa6df7aa1cc0eeb75f81836ee5bcde542e
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/packages/device_adapter"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
+  psdk_frame_cloud:
+    dependency: "direct overridden"
+    description:
+      path: "dart/packages/frame_cloud"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_frame_father:
     dependency: "direct main"
     description:
-      name: psdk_frame_father
-      sha256: bb3df42a7d0ef56dcb6c0146604518c07870871e764c73fd4410a27191e41760
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/packages/frame_father"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_fruit_cpcl:
     dependency: "direct main"
     description:
-      name: psdk_fruit_cpcl
-      sha256: "08a341695b43bc40c75f174f2b8b4ca42828837cb8070af0205cc1ea0563ce72"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/fruits/cpcl"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_fruit_esc:
     dependency: "direct main"
     description:
-      name: psdk_fruit_esc
-      sha256: a68200cf7c6460ab3d22d488eab42461ea905b6ca92838dd09cdbdd01087dddd
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/fruits/esc"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_fruit_tspl:
     dependency: "direct main"
     description:
-      name: psdk_fruit_tspl
-      sha256: "9e5aed356737da5756254b3828284762a4996640ad8f127dff0a5f0afcd91e6b"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/fruits/tspl"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_imageb:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: psdk_imageb
-      sha256: "9200b773390ab195514b5ad6bc678c39dc489e8203c3f740c5bf1e07ea7d7e52"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/algorithms/imageb"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_network:
     dependency: "direct main"
     description:
-      name: psdk_network
-      sha256: "2c95116f64cc37b07c9740aba09882fd363a8f5b458305daf48d0a9f551296fd"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/devices/network"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_usb_android:
     dependency: "direct main"
     description:
-      name: psdk_usb_android
-      sha256: f43f2322802b642bb6de7ae3fc5dcb0bdaa6b99ffc2fc2a2b47ce47d30558add
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/devices/usb_android"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   psdk_usb_windows:
     dependency: "direct main"
     description:
-      name: psdk_usb_windows
-      sha256: "2a31f4a4578820d46249385465e6a1fcf9342841ef2872c84898b57b11ec9d9e"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.1.4"
+      path: "dart/devices/usb_windows"
+      ref: main
+      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      url: "https://github.com/prtmax/psdk.git"
+    source: git
+    version: "0.1.12"
   sky_engine:
     dependency: transitive
     description: flutter
@@ -601,18 +625,18 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: ab2726c1a94d3176a45960b6234466ec367179b87dd74f1611adb1f3b5fb9d55
+      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.7"
+    version: "0.7.12"
   vector_math:
     dependency: transitive
     description:
       name: vector_math
-      sha256: d530bd74fea330e6e364cda7a85019c434070188383e1cd8d9777ee586914c5b
+      sha256: fa49e1674cb84acb900141714e6c6e1f9ae099827c24d141430ff6819db4e1bc
       url: "https://pub.dev"
     source: hosted
-    version: "2.2.0"
+    version: "2.4.4"
   vm_service:
     dependency: transitive
     description:
@@ -654,5 +678,5 @@ packages:
     source: hosted
     version: "6.6.1"
 sdks:
-  dart: ">=3.9.2 <4.0.0"
+  dart: ">=3.11.0-0 <4.0.0"
   flutter: ">=3.35.0"

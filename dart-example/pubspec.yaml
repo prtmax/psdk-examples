@@ -40,19 +40,90 @@ dependencies:
   adaptive_dialog: ^2.8.0
   permission_handler: ^12.0.1
   flutter_smart_dialog: 4.5.4+2
-  psdk_fruit_tspl: ^0.1.4
-  psdk_fruit_esc: ^0.1.4
-  psdk_fruit_cpcl: ^0.1.4
-  psdk_bluetooth_classic: ^0.1.4
-  psdk_bluetooth_ble: ^0.1.4
-  psdk_bluetooth_windows: ^0.1.4
-  psdk_bluetooth_traits: ^0.1.4
-  psdk_device_adapter: ^0.1.4
-  psdk_frame_father: ^0.1.4
-  psdk_network: ^0.1.4
-  psdk_usb_android: ^0.1.4
-  psdk_usb_windows: ^0.1.4
+  psdk_fruit_tspl:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/fruits/tspl
+  psdk_fruit_esc:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/fruits/esc
+  psdk_fruit_cpcl:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/fruits/cpcl
+  psdk_bluetooth_classic:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/devices/bluetooth_classic
+  psdk_bluetooth_ble:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/devices/bluetooth_ble
+  psdk_bluetooth_windows:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/devices/bluetooth_windows
+  psdk_bluetooth_traits: &psdk_bluetooth_traits_source
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/devices/bluetooth_traits
+  psdk_device_adapter: &psdk_device_adapter_source
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/packages/device_adapter
+  psdk_frame_father: &psdk_frame_father_source
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/packages/frame_father
+  psdk_network:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/devices/network
+  psdk_usb_android:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/devices/usb_android
+  psdk_usb_windows:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/devices/usb_windows
+
 dependency_overrides:
+  # Use one BLE source for the BLE and Windows SDK packages.
+  bluetooth_low_energy:
+    git:
+      url: https://github.com/0xfe10/bluetooth_low_energy.git
+      ref: b67f7fee69ac720cfd90fd0efb9cda1ce48c42b2
+      path: bluetooth_low_energy
+
+  # SDK packages still declare hosted dependencies on each other.
+  psdk_bluetooth_traits: *psdk_bluetooth_traits_source
+  psdk_device_adapter: *psdk_device_adapter_source
+  psdk_frame_cloud:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/packages/frame_cloud
+  psdk_frame_father: *psdk_frame_father_source
+  psdk_imageb:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: main
+      path: dart/algorithms/imageb
+
   win32: ^5.5.0
   permission_handler: ^12.0.1
 

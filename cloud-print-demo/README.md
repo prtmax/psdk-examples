@@ -25,7 +25,7 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
 ## Operating Modes & Protocol Inspector
 
 - **Simulation Mode (Default)**: Exercises the `psdk` encoders, decoders, drivers, and `PureDartColorCoreEngine` offline against in-process transport-boundary loopback stubs.
-- **真机模式**：Android / Windows 通过 `psdk_bluetooth_windows`（底层 `bluetooth_low_energy`）扫描连接；iOS 保留 `psdk_bluetooth_ble`（底层 `ble_plugin`）。局域网与云打印使用 `Network.scoped`、`CloudWanPrinterDriver`。
+- **真机模式**：Android / Windows 通过 `psdk_bluetooth_windows`（底层 `bluetooth_low_energy`）扫描连接；iOS 通过 `psdk_bluetooth_ble`（底层 `bluetooth_low_energy`）。局域网与云打印使用 `Network.scoped`、`CloudWanPrinterDriver`。
 - **中文界面**：页面、按钮、模式切换、故障及预检提示统一中文；协议名称与原始报文保留。
 - **蓝牙设备列表**：点击扫描立即打开弹窗，边扫描边显示有名称的设备；隐藏空名称及纯空格名称。选中设备或关闭弹窗会停止扫描，扫描结束后可重试。
 - **Wi-Fi 名称自动填写**：真机模式的所有配网页面自动读取当前连接的 Wi-Fi 名称，可手动修改，也可点输入框右侧图标重新读取；读取失败会提示原因，不覆盖读取期间的手动输入。手机需允许定位权限并开启定位服务；模拟模式保留示例名称。
@@ -33,7 +33,7 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
 
 ## Run & Verify
 
-From a sibling checkout (`psdk/` and `psdk-examples/` sharing the same parent directory):
+Run from a checkout of `psdk-examples`. Flutter fetches PSDK from the [`main` branch](https://github.com/prtmax/psdk/tree/main).
 
 ```sh
 cd cloud-print-demo
@@ -43,7 +43,5 @@ flutter analyze
 flutter test
 flutter run
 ```
-
-> Inside a Git worktree (`.worktrees/<name>/cloud-print-demo/`), create a gitignored `pubspec_overrides.yaml` pointing the 14 `psdk_*` packages to `../../../../psdk/dart/...`; see [DEV_GUIDE.md](./DEV_GUIDE.md).
 
 配网名称说明：现有 SDK 将 `BLUETOOTH SETSSID` / `GETLINKSTATE` 这组命令标记为 `WifiProvisionProtocol.bluetoothAtText`。demo 仅展示“蓝牙 Wi-Fi 配网”，不提供协议切换。H100 仍走其独立的 `ACL cmd=24` 配网，并在真机模式下同时使用 UDP 22368、UDP 4201 组播、mDNS / SoftAP 发现。

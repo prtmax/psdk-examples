@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../toolkit/Ip_port_connection_widget.dart';
+import '../toolkit/ip_port_connection_widget.dart';
 import 'logic.dart';
 import 'state.dart';
 
 class TcpPage extends StatelessWidget {
   final TcpLogic logic = Get.put(TcpLogic());
   final TcpState state = Get.find<TcpLogic>().state;
+
+  TcpPage({super.key});
 
   @override
   Widget build(BuildContext context) {

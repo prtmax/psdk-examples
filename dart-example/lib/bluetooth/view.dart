@@ -14,6 +14,8 @@ class BluetoothPage extends StatelessWidget {
   final BluetoothLogic logic = Get.put(BluetoothLogic());
   final BluetoothState state = Get.find<BluetoothLogic>().state;
 
+  BluetoothPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<BluetoothLogic>(builder: (logic) {

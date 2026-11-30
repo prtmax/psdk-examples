@@ -135,46 +135,36 @@ Uint8List onePixelPng() {
 }
 
 void main() {
-  test('readme_documentsLocalPsdkBootstrapContract', () {
+  test('readme_documentsGitPsdkBootstrap', () {
     final readme = readProjectFile('README.md');
 
-    expect(readme, contains('/same-parent/psdk'));
-    expect(readme, contains('../../../psdk'));
-    expect(readme, contains('adjust the path dependencies'));
+    expect(readme, contains('https://github.com/prtmax/psdk/tree/main'));
+    expect(readme, contains('flutter pub get'));
   });
 
-  test('androidManifest_scopesBluetoothPermissionsByApiLevel', () {
+  test('androidManifest_declaresBluetoothPermissions', () {
     final manifest = readProjectFile(
       'android/app/src/main/AndroidManifest.xml',
     );
 
-    expect(
-      manifest,
-      contains(
-        'android:name="android.permission.ACCESS_FINE_LOCATION"\n'
-        '        android:maxSdkVersion="30"',
-      ),
-    );
-    expect(
-      manifest,
-      contains(
-        'android:name="android.permission.BLUETOOTH"\n'
-        '        android:maxSdkVersion="30"',
-      ),
-    );
-    expect(
-      manifest,
-      contains(
-        'android:name="android.permission.BLUETOOTH_ADMIN"\n'
-        '        android:maxSdkVersion="30"',
-      ),
-    );
-    expect(manifest, contains('android.permission.BLUETOOTH_SCAN'));
-    expect(
-      manifest,
-      contains('android:usesPermissionFlags="neverForLocation"'),
-    );
+    for (final permission in ['BLUETOOTH', 'BLUETOOTH_ADMIN']) {
+      expect(
+        manifest,
+        matches(
+          '<uses-permission[^>]*android:name="android.permission.$permission"'
+          '[^>]*android:maxSdkVersion="36"',
+        ),
+      );
+    }
+    expect(manifest, contains('android.permission.ACCESS_FINE_LOCATION'));
     expect(manifest, contains('android.permission.BLUETOOTH_CONNECT'));
+    expect(
+      manifest,
+      matches(
+        '<uses-permission[^>]*android:name="android.permission.BLUETOOTH_SCAN"'
+        '[^>]*android:usesPermissionFlags="neverForLocation"',
+      ),
+    );
   });
 
   test('androidBuild_usesProjectOwnedIdentifierAndNoDebugReleaseSigning', () {
@@ -493,13 +483,15 @@ void main() {
     expect(controller.requestLogs.first.bytes, isNotEmpty);
   });
 
-  test('controller_simulatesRfidStatusReportAfterEscPrint', () {
-    final controller = readProjectFile('lib/src/emapi_demo_controller.dart');
-    final printBody = methodBody(controller, 'performEscPrint');
+  test('controller_simulatesRfidStatusReportAfterEscPrint', () async {
+    final controller = EmapiDemoController()..simulationMode = true;
+    addTearDown(controller.dispose);
 
-    expect(printBody, contains('EmapiRfidStatusReport'));
-    expect(printBody, contains('nfcPaperRecognition'));
-    expect(printBody, contains('remainingPaperLength'));
+    await controller.performEscPrint(imageBytes: onePixelPng());
+
+    final reports = controller.reportLogs.map((entry) => entry.message);
+    expect(reports, anyElement(contains('NFC 纸张识别：1')));
+    expect(reports, anyElement(contains('纸张剩余长度：123456')));
   });
 
   test('controller_wifiTransferUsesWifiDownloadProtocolOnly', () {
@@ -556,7 +548,9 @@ void main() {
     expect(controller, contains('void setMtuOverride('));
     expect(
       controller,
-      contains('EmapiPrinter(connection: _tracingConnection!, mtu: mtuOverride)'),
+      matches(
+        r'EmapiPrinter\(\s*connection: _tracingConnection!,\s*mtu: mtuOverride,',
+      ),
     );
     expect(controller, contains('knownMtu = mtuOverride ?? info.mtu'));
     expect(settings, contains('协议 MTU'));
@@ -623,18 +617,17 @@ void main() {
     expect(chunks.length, (2000 / payloadCapacity).ceil());
   });
 
-  test('pubspec_dependsOnEscFruitFromLocalPsdkOrMatchingGitRef', () {
+  test('pubspec_dependsOnEscFruitFromPsdkMain', () {
     final pubspec = readProjectFile('pubspec.yaml');
 
-    expect(pubspec, contains('psdk_fruit_esc:'));
     expect(
       pubspec,
-      anyOf(
-        contains('path: ../../../psdk/dart/fruits/esc'),
-        allOf(
-          contains('path: dart/fruits/esc'),
-          contains('ref: feat-emapi-protocol-sdk'),
-        ),
+      contains(
+        '  psdk_fruit_esc:\n'
+        '    git:\n'
+        '      url: https://github.com/prtmax/psdk.git\n'
+        '      ref: main\n'
+        '      path: dart/fruits/esc\n',
       ),
     );
   });

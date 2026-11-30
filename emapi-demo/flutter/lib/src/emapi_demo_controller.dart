@@ -53,7 +53,6 @@ class EmapiDemoController extends ChangeNotifier {
   int _rawReadSequence = 0;
   int _rawWriteSequence = 0;
   DateTime? _lastLinkEventAt;
-  String? _pendingTxTransportNote;
 
   bool get busy {
     return connecting || pendingActionLabel != null;
@@ -77,7 +76,6 @@ class EmapiDemoController extends ChangeNotifier {
     _rawReadSequence = 0;
     _rawWriteSequence = 0;
     _lastLinkEventAt = null;
-    _pendingTxTransportNote = null;
     _notify();
   }
 
@@ -168,7 +166,6 @@ class EmapiDemoController extends ChangeNotifier {
             onRead: _handleRawInboundData,
             onWrite: _handleRawOutboundData,
             onWriteComplete: _handleRawOutboundResult,
-            onSocketSplit: _rememberSppSocketSplit,
           );
           _printer = EmapiPrinter(
             connection: _tracingConnection!,
@@ -198,7 +195,6 @@ class EmapiDemoController extends ChangeNotifier {
     _connectedDevice = null;
     _tracingConnection = null;
     _printer = null;
-    _pendingTxTransportNote = null;
     connected = false;
     connectedDeviceName = null;
     latestUpgradeStatus = null;
@@ -475,6 +471,16 @@ class EmapiDemoController extends ChangeNotifier {
       _queryPrintStatusCommand,
       () async {
         if (simulationMode) {
+          _emitSimulatedReport(
+            EmapiPrinterStatusReport(
+              _simulatedPrinterStatusReportCommand,
+              paperStatus: 1,
+              coverStatus: 0,
+              batteryState: 0,
+              overheat: 0,
+              batteryLevelStage: 4,
+            ),
+          );
           return formatPrintStatus(
             const EmapiPrintStatus(
               paperStatus: 1,
@@ -682,6 +688,21 @@ class EmapiDemoController extends ChangeNotifier {
             _printResultWaiter = null;
           }
         }
+      }
+      if (simulationMode) {
+        _emitSimulatedReport(
+          EmapiPrinterStatusReport(
+            _simulatedPrinterStatusReportCommand,
+            nfcPaperRecognition: 1,
+          ),
+        );
+        _emitSimulatedReport(
+          EmapiRfidStatusReport(
+            _simulatedRfidStatusReportCommand,
+            paperModel: 'SIM-L801',
+            remainingPaperLength: 123456,
+          ),
+        );
       }
       return '${simulationMode ? '模拟模式：' : ''}ESC 图片打印 $copies 份已完成';
     }, simulatedResponseBytes: () => escBytes);
@@ -1050,8 +1071,6 @@ class EmapiDemoController extends ChangeNotifier {
     List<EmapiCommand> decodedCommands,
     Object? parseError,
   ) {
-    final transportNote = _pendingTxTransportNote;
-    _pendingTxTransportNote = null;
     if (!rawSendLoggingEnabled) {
       return;
     }
@@ -1065,20 +1084,10 @@ class EmapiDemoController extends ChangeNotifier {
       details: [
         ...decodedCommands.map(_describeEmapiCommand),
         ?payloadHead,
-        ?transportNote,
         if (decodedCommands.isEmpty && parseError == null) '未形成完整帧（可能被拆分）',
         if (parseError != null) '解析异常：${_formatDiagnosticError(parseError)}',
       ],
     );
-  }
-
-  void _rememberSppSocketSplit(int frameBytes, int chunkSize, int chunkCount) {
-    if (chunkCount <= 1) {
-      _pendingTxTransportNote = null;
-      return;
-    }
-    _pendingTxTransportNote =
-        'SPP socket 试验拆包：$frameBytes B → $chunkCount 包，每包 ≤$chunkSize B';
   }
 
   void _handleRawOutboundResult(Duration elapsed, Object? error) {
@@ -1149,11 +1158,7 @@ class EmapiDemoController extends ChangeNotifier {
     ];
     linkLogs.insert(
       0,
-      EmapiDemoLogEntry(
-        title: title,
-        message: lines.join('\n'),
-        bytes: bytes,
-      ),
+      EmapiDemoLogEntry(title: title, message: lines.join('\n'), bytes: bytes),
     );
     _notify();
   }
@@ -1167,12 +1172,7 @@ class EmapiDemoController extends ChangeNotifier {
     if (!_linkLoggingEnabled) {
       return;
     }
-    _addLinkLog(
-      title: '操作节点',
-      direction: '●',
-      details: [message],
-      bytes: null,
-    );
+    _addLinkLog(title: '操作节点', direction: '●', details: [message], bytes: null);
   }
 
   String _describeEmapiCommand(EmapiCommand command) {
@@ -1362,17 +1362,8 @@ const Map<int, String> _parentNames = {
 };
 
 const Map<int, Map<int, String>> _childNames = {
-  0x01: {
-    0x01: '查询打印机基本参数',
-    0x04: '打印机休眠关机',
-    0x05: '设置关机时间',
-  },
-  0x02: {
-    0x01: '打印机参数',
-    0x04: '查询打印状态',
-    0x06: '打印业务数据下发传输',
-    0x0C: '打印自检页',
-  },
+  0x01: {0x01: '查询打印机基本参数', 0x04: '打印机休眠关机', 0x05: '设置关机时间'},
+  0x02: {0x01: '打印机参数', 0x04: '查询打印状态', 0x06: '打印业务数据下发传输', 0x0C: '打印自检页'},
   0x05: {
     0x01: '查询 RFID UID',
     0x02: '查询 RFID 卡信息',
@@ -1396,12 +1387,7 @@ const Map<int, Map<int, String>> _childNames = {
     0x05: '蓝牙连接上报',
     0x0A: 'RFID 状态上报',
   },
-  0x0A: {
-    0x01: '文件开始',
-    0x02: '文件传输',
-    0x03: '文件结束',
-    0x04: '文件升级',
-  },
+  0x0A: {0x01: '文件开始', 0x02: '文件传输', 0x03: '文件结束', 0x04: '文件升级'},
 };
 
 enum _TraceDirection { outbound, inbound }
@@ -1419,8 +1405,6 @@ class _TracingEmapiConnection implements EmapiConnection {
     this.onRead,
     this.onWrite,
     this.onWriteComplete,
-    this.onSocketSplit,
-    this.socketChunkSize,
   });
 
   final EmapiConnection _inner;
@@ -1437,12 +1421,6 @@ class _TracingEmapiConnection implements EmapiConnection {
   )?
   onWrite;
   final void Function(Duration elapsed, Object? error)? onWriteComplete;
-  final void Function(int frameBytes, int chunkSize, int chunkCount)?
-  onSocketSplit;
-
-  /// When set, each EMAPI frame is still logged whole, then written to the
-  /// socket in pieces of at most this many bytes.
-  final int? socketChunkSize;
   final List<_TraceFrame> frames = [];
   final FrameParser _diagnosticParser = FrameParser();
   final FrameParser _diagnosticWriteParser = FrameParser();
@@ -1450,10 +1428,7 @@ class _TracingEmapiConnection implements EmapiConnection {
   @override
   Future<void> write(List<int> data) async {
     final bytes = Uint8List.fromList(data);
-    frames.add(
-      _TraceFrame(direction: _TraceDirection.outbound, bytes: bytes),
-    );
-    _notifySocketSplit(data);
+    frames.add(_TraceFrame(direction: _TraceDirection.outbound, bytes: bytes));
     if (onWrite != null) {
       List<EmapiCommand> decodedCommands = const [];
       Object? parseError;
@@ -1467,7 +1442,7 @@ class _TracingEmapiConnection implements EmapiConnection {
     final stopwatch = Stopwatch()..start();
     Object? writeError;
     try {
-      await _writeSocket(data);
+      await _inner.write(data);
     } catch (error) {
       writeError = error;
       rethrow;
@@ -1491,29 +1466,6 @@ class _TracingEmapiConnection implements EmapiConnection {
     }
     onRead?.call(bytes, decodedCommands, parseError);
     return data;
-  }
-
-  void _notifySocketSplit(List<int> data) {
-    final chunkSize = socketChunkSize;
-    if (chunkSize == null || chunkSize <= 0 || data.length <= chunkSize) {
-      return;
-    }
-    final chunkCount = (data.length + chunkSize - 1) ~/ chunkSize;
-    onSocketSplit?.call(data.length, chunkSize, chunkCount);
-  }
-
-  Future<void> _writeSocket(List<int> data) async {
-    final chunkSize = socketChunkSize;
-    if (chunkSize == null || chunkSize <= 0 || data.length <= chunkSize) {
-      await _inner.write(data);
-      return;
-    }
-    for (var offset = 0; offset < data.length; offset += chunkSize) {
-      final end = offset + chunkSize > data.length
-          ? data.length
-          : offset + chunkSize;
-      await _inner.write(data.sublist(offset, end));
-    }
   }
 }
 

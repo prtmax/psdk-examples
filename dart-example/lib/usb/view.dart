@@ -7,6 +7,8 @@ class UsbPage extends StatelessWidget {
   final UsbLogic logic = Get.put(UsbLogic());
   final UsbState state = Get.find<UsbLogic>().state;
 
+  UsbPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<UsbLogic>(builder: (logic) {
