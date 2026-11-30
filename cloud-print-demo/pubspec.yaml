@@ -13,7 +13,7 @@ dependencies:
   bluetooth_low_energy: &bluetooth_low_energy_source
     git:
       url: https://github.com/0xfe10/bluetooth_low_energy.git
-      ref: b67f7fee69ac720cfd90fd0efb9cda1ce48c42b2
+      ref: 616161c29a976cdbfa07af647e05e739de12c531
       path: bluetooth_low_energy
   network_info_plus: 7.0.0
   flutter_localizations:
