@@ -1,9 +1,17 @@
+import groovy.json.JsonSlurper
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Use the same PSDK checkout that Pub resolved for the Dart application.
+val packageConfig = rootProject.file("../.dart_tool/package_config.json")
+val packages = (JsonSlurper().parse(packageConfig) as Map<*, *>)["packages"] as List<*>
+val colorCore = packages.filterIsInstance<Map<*, *>>().single { it["name"] == "psdk_color_core" }
+val colorCoreRoot = file(packageConfig.toURI().resolve(colorCore["rootUri"] as String))
 
 android {
     namespace = "com.psdk.examples.cloud_print_demo"
@@ -38,7 +46,7 @@ android {
 
     externalNativeBuild {
         cmake {
-            path = file("../../../../psdk/clang/color_core/CMakeLists.txt")
+            path = colorCoreRoot.resolve("../../../clang/color_core/CMakeLists.txt").normalize()
         }
     }
 
@@ -57,13 +65,4 @@ kotlin {
 
 flutter {
     source = "../.."
-}
-
-// ble_plugin 1.5 pins API 31, below the AndroidX requirements of Flutter.
-val appCompileSdk = flutter.compileSdkVersion
-project(":ble_plugin") {
-    pluginManager.withPlugin("com.android.library") {
-        extensions.getByType<com.android.build.api.variant.LibraryAndroidComponentsExtension>()
-            .finalizeDsl { it.compileSdk = appCompileSdk }
-    }
 }

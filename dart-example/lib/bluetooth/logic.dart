@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -33,15 +34,12 @@ class BluetoothLogic extends GetxController {
     var connected = await state.bluetooth.isConnected();
     if (connected) {
       state.isConnected = true;
-      state.bluetoothState = await state.bluetooth.bluetoothIsEnabled();
-    } else {
-      var _state = await state.bluetooth.bluetoothIsEnabled();
-      state.bluetoothState = _state;
     }
+    state.bluetoothState = await state.bluetooth.bluetoothIsEnabled();
 
     state.streamBluetoothState =
-        state.bluetooth.listenBluetoothState.stream.listen((_state) {
-          state.bluetoothState = _state;
+        state.bluetooth.listenBluetoothState.stream.listen((enabled) {
+          state.bluetoothState = enabled;
           super.update();
         });
 
@@ -78,7 +76,7 @@ class BluetoothLogic extends GetxController {
           ].request();
     final allGranted = permissions.values.every((status) => status.isGranted);
     if (!allGranted) {
-      print('部分权限未授予');
+      debugPrint('部分权限未授予');
     }
     state.notifiedDevices.clear();
     state.results.clear();

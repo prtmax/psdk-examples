@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 /// Location oof screen
 class TipWithIconScreen extends StatelessWidget {
-  IconData icon;
-  double iconSize;
-  Color iconColor;
-  String tipText;
-  Color textColor;
-  IconData? actionIcon;
-  Color? actionIconColor;
-  Function()? onTap;
+  final IconData icon;
+  final double iconSize;
+  final Color iconColor;
+  final String tipText;
+  final Color textColor;
+  final IconData? actionIcon;
+  final Color? actionIconColor;
+  final Function()? onTap;
 
-  TipWithIconScreen({
+  TipWithIconScreen({super.key,
     this.icon = Icons.info,
     this.iconSize = 200,
     this.iconColor = Colors.lightBlue,
@@ -35,7 +34,7 @@ class TipWithIconScreen extends StatelessWidget {
             color: this.iconColor,
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(15, 0, 15, 0),
+            padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
             child: Text(
               this.tipText,
               style: Theme.of(context)
@@ -47,9 +46,7 @@ class TipWithIconScreen extends StatelessWidget {
           if (this.onTap != null)
             IconButton(
               icon: Icon(this.actionIcon ?? Icons.replay),
-              color: this.actionIconColor == null
-                  ? Theme.of(context).primaryColor
-                  : this.actionIconColor,
+              color: this.actionIconColor ?? Theme.of(context).primaryColor,
               onPressed: this.onTap,
             ),
         ],

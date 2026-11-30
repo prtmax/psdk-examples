@@ -356,7 +356,7 @@ class _MyHomePageState extends State<MyHomePage> {
           doCPCLModel();
           break;
         case 2:
-          print("esc");
+          debugPrint('esc');
           break;
       }
     } catch (e) {
@@ -554,12 +554,6 @@ class _MyHomePageState extends State<MyHomePage> {
       PaperTypeItem(name: "折叠打孔纸", type: Type.holePaper),
     ];
 
-    ///口袋机型纸张类型
-    final List<PaperTypeItem> paperTypesQ3 = [
-      PaperTypeItem(name: "标签纸", type: TypeQ3.noDryAdhesivePaper),
-      PaperTypeItem(name: "连续纸", type: TypeQ3.continuousReelPaper),
-      PaperTypeItem(name: "透明黑标纸", type: TypeQ3.transparentBlackLabelPaper),
-    ];
     PaperTypeItem selectedPaper = paperTypes[0];
 
     await Get.dialog(
@@ -567,22 +561,24 @@ class _MyHomePageState extends State<MyHomePage> {
         builder: (BuildContext dialogContext, StateSetter dialogSetState) {
           return AlertDialog(
             title: const Text('选择纸张类型'),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: paperTypes.map((paper) {
-                return RadioListTile<PaperTypeItem>(
-                  title: Text(paper.name),
-                  value: paper,
-                  groupValue: selectedPaper,
-                  onChanged: (value) {
-                    if (value != null) {
-                      dialogSetState(() {
-                        selectedPaper = value;
-                      });
-                    }
-                  },
-                );
-              }).toList(),
+            content: RadioGroup<PaperTypeItem>(
+              groupValue: selectedPaper,
+              onChanged: (value) {
+                if (value != null) {
+                  dialogSetState(() {
+                    selectedPaper = value;
+                  });
+                }
+              },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: paperTypes.map((paper) {
+                  return RadioListTile<PaperTypeItem>(
+                    title: Text(paper.name),
+                    value: paper,
+                  );
+                }).toList(),
+              ),
             ),
             actions: [
               TextButton(

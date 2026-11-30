@@ -65,7 +65,7 @@ git clone https://github.com/prtmax/psdk-examples.git
 cd psdk-examples/emapi-demo/flutter
 ```
 
-所有 PSDK 依赖已发布到 pub.dev，无需额外拉取 `psdk` 主仓库。
+Flutter 会从 [`prtmax/psdk` 的 `main` 分支](https://github.com/prtmax/psdk/tree/main) 获取 PSDK 依赖。
 
 ### 4.2 安装依赖
 
@@ -313,11 +313,7 @@ Demo 提供三栏日志面板，实时展示通信细节：
 
 ### Q1: `flutter pub get` 报找不到 psdk_* 包？
 
-所有 PSDK 包已发布到 pub.dev。请检查 `pubspec.yaml` 中依赖版本号是否正确，确保网络能正常访问 pub.dev。如遇临时网络问题可设置国内镜像：
-
-```bash
-export PUB_HOSTED_URL=https://pub.flutter-io.cn
-```
+请确认 Git 已安装，网络能访问 GitHub，并检查 `pubspec.yaml` 中的 Git 仓库地址、`ref: main` 和包目录。
 
 ### Q2: Android 扫描不到蓝牙设备？
 
@@ -359,17 +355,17 @@ iOS 平台已原生支持（BLE），无需额外配置。
 补充说明：
 
 - 该模式让应用在后台继续处理 CoreBluetooth 事件，OTA 传输可以跨前后台继续进行。
-- 它**不能**覆盖应用被用户上滑强杀（terminated）的情况；进程结束后传输无法续传（当前底层 `ble_plugin` 未提供 CoreBluetooth 状态恢复，无法在进程重启后自动续传）。
+- 它**不能**覆盖应用被用户上滑强杀（terminated）的情况；进程结束后传输无法续传。
 - 建议在 OTA 期间提示用户保持应用在前台，避免误杀进程。
 
 ---
 
 ## 12. 相关资源
 
-- PSDK 包一览（pub.dev）：
-  - [`psdk_fruit_emapi`](https://pub.dev/packages/psdk_fruit_emapi) — EMAPI 协议门面
-  - [`psdk_fruit_esc`](https://pub.dev/packages/psdk_fruit_esc) — ESC/POS 指令生成
-  - [`psdk_device_adapter`](https://pub.dev/packages/psdk_device_adapter) — 设备连接抽象
-  - [`psdk_bluetooth_classic`](https://pub.dev/packages/psdk_bluetooth_classic) — Android 经典蓝牙
-  - [`psdk_bluetooth_ble`](https://pub.dev/packages/psdk_bluetooth_ble) — BLE 蓝牙
+- PSDK 包一览（GitHub）：
+  - [`psdk_fruit_emapi`](https://github.com/prtmax/psdk/tree/main/dart/fruits/emapi) — EMAPI 协议门面
+  - [`psdk_fruit_esc`](https://github.com/prtmax/psdk/tree/main/dart/fruits/esc) — ESC/POS 指令生成
+  - [`psdk_device_adapter`](https://github.com/prtmax/psdk/tree/main/dart/packages/device_adapter) — 设备连接抽象
+  - [`psdk_bluetooth_classic`](https://github.com/prtmax/psdk/tree/main/dart/devices/bluetooth_classic) — Android 经典蓝牙
+  - [`psdk_bluetooth_ble`](https://github.com/prtmax/psdk/tree/main/dart/devices/bluetooth_ble) — BLE 蓝牙
 - Flutter 官方文档：[https://flutter.dev/docs](https://flutter.dev/docs)

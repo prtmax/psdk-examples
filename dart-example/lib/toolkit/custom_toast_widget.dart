@@ -15,13 +15,13 @@ class CustomToastWidget extends StatelessWidget {
     return Align(
       alignment: alignment,
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 30, vertical: 50),
-        padding: EdgeInsets.symmetric(horizontal: 25, vertical: 10),
+        margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 50),
+        padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 10),
         decoration: BoxDecoration(
           color: Colors.black,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Text('$msg', style: TextStyle(color: Colors.white)),
+        child: Text(msg, style: const TextStyle(color: Colors.white)),
       ),
     );
   }

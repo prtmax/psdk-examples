@@ -21,7 +21,7 @@ class CustomSeparatorWidget extends StatelessWidget {
       indent: indent,
       endIndent: endIndent,
       color: color,
-    );;
+    );
   }
 }
 

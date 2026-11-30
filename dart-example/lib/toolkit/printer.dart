@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:psdk_device_adapter/psdk_device_adapter.dart';
 import 'package:psdk_frame_father/father/types/hex_output.dart';
@@ -176,7 +176,7 @@ class Printer {
       case ReadMark.OPERATE_PRINT:
         readMark = ReadMark.NONE;
         if (HexOutput.def().format(bytes).toLowerCase().contains("4f4b") || HexOutput.def().format(bytes).toLowerCase().contains("aa")) {
-          print('-------------ok------------');
+          debugPrint('-------------ok------------');
 
           ///打印完成 可以在这里下发第二份数据
         }

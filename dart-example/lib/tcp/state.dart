@@ -1,5 +1,5 @@
 
 class TcpState {
 
-  TcpState() {}
+  TcpState();
 }
