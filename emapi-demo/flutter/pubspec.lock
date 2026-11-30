@@ -30,25 +30,26 @@ packages:
     dependency: "direct overridden"
     description:
       path: bluetooth_low_energy
-      ref: b67f7fee69ac720cfd90fd0efb9cda1ce48c42b2
-      resolved-ref: b67f7fee69ac720cfd90fd0efb9cda1ce48c42b2
+      ref: "616161c29a976cdbfa07af647e05e739de12c531"
+      resolved-ref: "616161c29a976cdbfa07af647e05e739de12c531"
       url: "https://github.com/0xfe10/bluetooth_low_energy.git"
     source: git
     version: "6.2.1"
   bluetooth_low_energy_android:
     dependency: transitive
     description:
-      name: bluetooth_low_energy_android
-      sha256: "1a1ad8aa3016b6ae843eeaa86c0f4eab7eda6669c06066a6da2494ffe6350853"
-      url: "https://pub.dev"
-    source: hosted
+      path: bluetooth_low_energy_android
+      ref: "616161c29a976cdbfa07af647e05e739de12c531"
+      resolved-ref: "616161c29a976cdbfa07af647e05e739de12c531"
+      url: "https://github.com/0xfe10/bluetooth_low_energy.git"
+    source: git
     version: "6.2.1"
   bluetooth_low_energy_darwin:
     dependency: transitive
     description:
       path: bluetooth_low_energy_darwin
-      ref: a006ee609ac8449650991be0aa0d91e9a4c8feb2
-      resolved-ref: a006ee609ac8449650991be0aa0d91e9a4c8feb2
+      ref: "616161c29a976cdbfa07af647e05e739de12c531"
+      resolved-ref: "616161c29a976cdbfa07af647e05e739de12c531"
       url: "https://github.com/0xfe10/bluetooth_low_energy.git"
     source: git
     version: "6.2.1"
@@ -528,7 +529,7 @@ packages:
     description:
       path: "dart/devices/bluetooth_ble"
       ref: main
-      resolved-ref: "71f80fae91aae1aade09afa4c35bee8800476c12"
+      resolved-ref: "3560240fe5d4c1b539cfcb436d7aa11642710955"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
