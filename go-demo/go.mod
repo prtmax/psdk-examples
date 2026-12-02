@@ -2,7 +2,7 @@ module psdk-go-demo
 
 go 1.18
 
-require psdk v0.0.0
+require github.com/prtmax/psdk-go v0.0.0
 
 require (
 	github.com/go-ole/go-ole v1.2.6 // indirect
@@ -19,4 +19,4 @@ require (
 )
 
 // 本地psdk库路径
-replace psdk => ../../psdk/go
+replace github.com/prtmax/psdk-go => ../../psdk/go
