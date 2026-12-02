@@ -33,6 +33,14 @@ class IosObjectiveCContractsTest(unittest.TestCase):
         self.assertRegex(loop, r"continue\s*;")
         self.assertIn("handleReport:report", loop)
 
+    def test_printer_report_reader_forwards_to_its_existing_session(self):
+        reader = read_source("EMAPIIOSDemo/EMAPIPrinter+DemoReportReading.m")
+        self.assertIn("@implementation EMAPIPrinter (EMAPIDemoReportReading)", reader)
+        body = method_body(reader, "- (EMAPIReport *)readNextReportWithError:")
+        self.assertEqual(body.strip(), "return [self.session readNextReportWithError:error];")
+        project = read_source("EMAPIIOSDemo.xcodeproj/project.pbxproj")
+        self.assertIn("EMAPIPrinter+DemoReportReading.m in Sources", project)
+
     def test_report_loop_stops_on_disconnect_and_avoids_report_handler_duplicates(self):
         controller = read_source("EMAPIIOSDemo/EMAPIDemoController.m")
         connect = method_body(controller, "- (void)connectDevice:")

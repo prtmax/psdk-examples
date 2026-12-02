@@ -1,0 +1,16 @@
+PODS:
+  - PSDKAppleSources (0.0.1)
+
+DEPENDENCIES:
+  - PSDKAppleSources (from `../PSDKAppleSources.podspec`)
+
+EXTERNAL SOURCES:
+  PSDKAppleSources:
+    :podspec: "../PSDKAppleSources.podspec"
+
+SPEC CHECKSUMS:
+  PSDKAppleSources: 36a09c5bb4e94b6cd127776a16e8e04fb42ee681
+
+PODFILE CHECKSUM: fa072cda46564872816878e2d77db7eb5c257dea
+
+COCOAPODS: 1.16.2
