@@ -1,73 +1,73 @@
 <script setup lang="ts">
 import {CBar, CBox, CCodeRotation, CCodeType, CFont, CForm, CImage, CLine, CPage, CPCL, CText} from "@psdk/cpcl";
 import {FakeConnectedDevice, Lifecycle} from "@psdk/frame-father";
-import {ref} from "vue";
+import {onBeforeUnmount, ref, shallowRef} from "vue";
+import labelUrl from "../../static/yunda.png";
+import {openPrinter} from "../fsc-printer.js";
 import {TBarCode, TBox, TCodeType, TFont, TImage, TLine, TPage, TRotation, TSPL, TText} from "@psdk/tspl";
 import {EImage, ESC} from "@psdk/esc";
 import {useSnackbar} from "vuetify-use-dialog";
 
 const createSnackbar = useSnackbar()
-let characteristic
-let connectedDevice
+const channel = shallowRef()
+const printing = ref(false)
+let unmounted = false
 const cmd = ref('tspl');
 const dialog = ref(false);
 const items = [{type: 'tspl',}, {type: 'cpcl',}, {type: 'esc',}];
 
-// 蓝牙方法
 async function discovery() {
-  navigator.bluetooth.requestDevice({
-    acceptAllDevices: true,
-    // 蓝牙uuid
-    optionalServices: ['49535343-fe7d-4ae5-8fa9-9fafd205e455'],
-  })
-      .then(async (device) => {
-        dialog.value = true;
-        console.log("Name:1 " + device.name, device);
-        connectedDevice = device;
-        // 连接设备
-        let server = await device.gatt.connect();
-        console.log(`server2`, server);
-        // 获取蓝牙uuid相关内容
-        let service = await server.getPrimaryService('49535343-fe7d-4ae5-8fa9-9fafd205e455');
-        console.log(`service3`, service);
-        // 获取可以读写字符流的服务
-        characteristic = await service.getCharacteristic('49535343-8841-43f4-a8d4-ecbe34729bb3');
-        console.log(`characteristic4`, characteristic);
-        createSnackbar({text: "连接成功"})
-        dialog.value = false;
-      })
-      .catch(function (error) {
-        // 监听错误
-        console.log("Something went wrong. " + error);
-        createSnackbar({text: "连接失败" + error})
-        dialog.value = false;
-      });
-}
-
-
-function closeBluetooth() {
+  if (dialog.value || channel.value) return
+  dialog.value = true
   try {
-    if (connectedDevice != null) {
-      connectedDevice.gatt.disconnect();
-      connectedDevice = null;
-      characteristic = null;
+    const printer = await openPrinter(() => {
+      void closeBluetooth()
+      createSnackbar({text: "蓝牙已断开"})
+    })
+    if (unmounted || printer.state !== 'connected') {
+      await printer.close()
+      return
     }
-
-  } catch (e) {
-    console.error(e);
+    channel.value = printer
+    createSnackbar({text: "连接成功"})
+  } catch (error) {
+    if (!unmounted) createSnackbar({text: "连接失败" + error})
+  } finally {
+    dialog.value = false
   }
 }
 
-async function writeModel() {
-  if (cmd.value == "tspl") {
-    if (characteristic != null) {
-      await write(0, writeTsplModel(), characteristic, 20);
-    }
-  } else if (cmd.value == "cpcl") {
-    if (characteristic != null) {
-      await write(0, writeCpclModel(), characteristic, 20);
-    }
+async function closeBluetooth() {
+  const printer = channel.value
+  channel.value = undefined
+  try {
+    await printer?.close()
+  } catch (error) {
+    if (!unmounted) createSnackbar({text: "断开失败" + error})
   }
+}
+
+onBeforeUnmount(() => {
+  unmounted = true
+  void closeBluetooth()
+})
+
+async function printJob(buildPayload) {
+  const printer = channel.value
+  if (!printer || printing.value) return
+  printing.value = true
+  try {
+    const payload = await buildPayload(cmd.value)
+    await printer.write(payload)
+  } catch (error) {
+    if (!unmounted) createSnackbar({text: "打印失败" + error})
+  } finally {
+    printing.value = false
+  }
+}
+
+function writeModel() {
+  return printJob(mode => mode === 'tspl' ? writeTsplModel() : writeCpclModel())
 }
 
 function writeCpclModel() {
@@ -346,10 +346,9 @@ function writeCpclModel() {
         }))
         .form(new CForm())
         .print();
-    console.log(cpcl.command().string());
     return cpcl.command().binary();
   } catch (e) {
-    console.error(e);
+    throw new Error("生成CPCL指令失败：" + e);
   }
 }
 
@@ -628,10 +627,9 @@ function writeTsplModel() {
           font: TFont.TSS24
         }))
         .print();
-    console.log(tspl.command().string());
     return tspl.command().binary();
   } catch (e) {
-    console.error(e);
+    throw new Error("生成TSPL指令失败：" + e);
   }
 }
 
@@ -651,17 +649,17 @@ function createOffScreenCanvas(image) {
   return offscreenCanvas;
 }
 
-async function printImage() {
+async function imagePayload(mode) {
   // 创建一个图片
   const image = new Image();
   // 等待图片加载
-  await new Promise(resolve => {
-    image.onload = resolve;
-    image.src = "/static/yunda.png";
+  await new Promise<void>((resolve, reject) => {
+    image.onload = () => resolve();
+    image.onerror = () => reject(new Error("图片加载失败"));
+    image.src = labelUrl;
   });
   const canvas = createOffScreenCanvas(image);
-  console.log("toDataURL - ", canvas.toDataURL()) // 输出的图片
-  if (cmd.value == "tspl") {
+  if (mode == "tspl") {
     const lifecycle = new Lifecycle(new FakeConnectedDevice());
     const tspl = TSPL.generic(lifecycle)
         .page(new TPage({
@@ -679,8 +677,8 @@ async function printImage() {
         )
         .print();
 
-    await write(0, tspl.command().binary(), characteristic, 20);
-  } else if (cmd.value == "cpcl") {
+    return tspl.command().binary();
+  } else if (mode == "cpcl") {
     const lifecycle = new Lifecycle(new FakeConnectedDevice());
     const cpcl = CPCL.generic(lifecycle)
         .page(new CPage({
@@ -696,7 +694,7 @@ async function printImage() {
             })
         )
         .print();
-    await write(0, cpcl.command().binary(), characteristic, 20);
+    return cpcl.command().binary();
   } else {
     const lifecycle = new Lifecycle(new FakeConnectedDevice());
     const esc = ESC.generic(lifecycle)
@@ -710,23 +708,9 @@ async function printImage() {
         )
         .lineDot(40)
         .stopJob();
-    await write(0, esc.command().binary(), characteristic, 20);
+    return esc.command().binary();
   }
 }
-
-async function write(index, data, printCharacteristic, size) {
-  if (index + size < data.length) {
-    await printCharacteristic.writeValue(data.slice(index, index + size));
-    index += size;
-    await write(index, data, printCharacteristic, size);
-  } else {
-// Send the last bytes
-    if (index < data.length) {
-      await printCharacteristic.writeValue(data.slice(index, data.length));
-    }
-  }
-}
-
 
 </script>
 
@@ -749,8 +733,8 @@ async function write(index, data, printCharacteristic, size) {
     <span>{{ item.type }}</span>
   </label>
 
-  <button @click="discovery" class="button">开始搜索</button>
-  <button @click="closeBluetooth" class="button">断开连接</button>
-  <button @click="writeModel" class="button">打印76*130模版</button>
-  <button @click="printImage" class="button">打印图片</button>
+  <button @click="discovery" :disabled="dialog || !!channel" class="button">开始搜索</button>
+  <button @click="closeBluetooth" :disabled="!channel" class="button">断开连接</button>
+  <button @click="writeModel" :disabled="!channel || printing || cmd === 'esc'" class="button">打印76*130模版</button>
+  <button @click="printJob(imagePayload)" :disabled="!channel || printing" class="button">打印图片</button>
 </template>
