@@ -150,6 +150,15 @@ class SimulatedLanBleDevice extends ConnectedDevice<Object> {
       return;
     }
 
+    if (upper == 'DIAGNOSTIC REPORT WIFIROLE') {
+      _emitBytes(
+        Uint8List.fromList(utf8.encode('WIFIROLE:AP\r\n')),
+        'BLE 配网',
+        'WIFIROLE 回复：AP',
+      );
+      return;
+    }
+
     if (upper == 'DIAGNOSTIC REPORT APSSID') {
       final reply = 'APSSID:$apSsid\r\n';
       _emitBytes(

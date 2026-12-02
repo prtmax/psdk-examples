@@ -48,7 +48,7 @@ flutter/
 
 | 项目 | 版本要求 |
 |------|----------|
-| Flutter SDK | ≥ 3.10（Dart SDK ≥ 3.10） |
+| Flutter SDK | 已验证 Flutter 3.47.4（Dart SDK 3.13.3） |
 | Android | minSdk 21, targetSdk 34+ |
 | iOS | ≥ 13.0 |
 
@@ -65,7 +65,7 @@ git clone https://github.com/prtmax/psdk-examples.git
 cd psdk-examples/emapi-demo/flutter
 ```
 
-Flutter 会从 [`prtmax/psdk` 的 `main` 分支](https://github.com/prtmax/psdk/tree/main) 获取 PSDK 依赖。
+Flutter 会从 [`prtmax/psdk` 的固定提交](https://github.com/prtmax/psdk/tree/79f80d60be2a161aefe7292acdb3ca5b7c6e6597) 获取 PSDK 依赖。
 
 ### 4.2 安装依赖
 
@@ -313,7 +313,7 @@ Demo 提供三栏日志面板，实时展示通信细节：
 
 ### Q1: `flutter pub get` 报找不到 psdk_* 包？
 
-请确认 Git 已安装，网络能访问 GitHub，并检查 `pubspec.yaml` 中的 Git 仓库地址、`ref: main` 和包目录。
+请确认 Git 已安装，网络能访问 GitHub，并检查 `pubspec.yaml` 中的 Git 仓库地址、`ref` 指定的提交 和包目录。
 
 ### Q2: Android 扫描不到蓝牙设备？
 

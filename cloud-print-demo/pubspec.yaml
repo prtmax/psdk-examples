@@ -20,80 +20,85 @@ dependencies:
     sdk: flutter
   permission_handler: ^12.0.1
 
+  psdk_allblue:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: &psdk_revision 79f80d60be2a161aefe7292acdb3ca5b7c6e6597
+      path: dart/integrations/allblue
   psdk_color_core: &psdk_color_core_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/algorithms/color_core
   psdk_bluetooth_windows:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_windows
   psdk_bluetooth_ble:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_ble
   psdk_bluetooth_traits: &psdk_bluetooth_traits_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_traits
   psdk_cloud_wan:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/cloud_wan
   psdk_device_adapter: &psdk_device_adapter_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/device_adapter
   psdk_frame_cloud: &psdk_frame_cloud_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/frame_cloud
   psdk_frame_father: &psdk_frame_father_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/frame_father
   psdk_fruit_esc: &psdk_fruit_esc_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/esc
   psdk_fruit_inkjet:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/inkjet
   psdk_fruit_sublimation:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/sublimation
   psdk_fruit_tspl:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/tspl
   psdk_fruit_wifi: &psdk_fruit_wifi_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/wifi
   psdk_imageb: &psdk_imageb_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/algorithms/imageb
   psdk_network:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/network
 
 dependency_overrides:

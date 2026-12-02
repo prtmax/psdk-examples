@@ -4,7 +4,7 @@ A new Flutter project.
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+Run `flutter pub get` and `flutter run` with Flutter 3.47.4 (Dart 3.13.3) to use the verified toolchain. The `psdk_revision` in `pubspec.yaml` selects the Bluetooth and USB providers and their ALLBlue 0.1.1 binding.
 
 A few resources to get you started if this is your first Flutter project:
 

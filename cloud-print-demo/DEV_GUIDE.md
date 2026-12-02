@@ -28,7 +28,7 @@
 
 ## 2. Dependency Resolution
 
-`flutter pub get` fetches the Dart SDK packages from [`prtmax/psdk` main](https://github.com/prtmax/psdk/tree/main). The overrides in `pubspec.yaml` keep transitive PSDK packages on the same Git source and give both Bluetooth adapters the fork and revision declared by `psdk_bluetooth_ble`. The Android app builds the native color library from the resolved PSDK checkout.
+`flutter pub get` fetches the Dart SDK packages from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/79f80d60be2a161aefe7292acdb3ca5b7c6e6597). The overrides in `pubspec.yaml` keep transitive PSDK packages on the same Git source and give both Bluetooth adapters the fork and revision declared by `psdk_bluetooth_ble`. The Android app builds the native color library from the resolved PSDK checkout.
 
 ## 3. Simulation vs Real Device Mode
 

@@ -40,65 +40,70 @@ dependencies:
   adaptive_dialog: ^2.8.0
   permission_handler: ^12.0.1
   flutter_smart_dialog: 4.5.4+2
+  psdk_allblue:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: &psdk_revision 79f80d60be2a161aefe7292acdb3ca5b7c6e6597
+      path: dart/integrations/allblue
   psdk_fruit_tspl:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/tspl
   psdk_fruit_esc:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/esc
   psdk_fruit_cpcl:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/cpcl
   psdk_bluetooth_classic:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_classic
   psdk_bluetooth_ble:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_ble
   psdk_bluetooth_windows:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_windows
   psdk_bluetooth_traits: &psdk_bluetooth_traits_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_traits
   psdk_device_adapter: &psdk_device_adapter_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/device_adapter
   psdk_frame_father: &psdk_frame_father_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/frame_father
   psdk_network:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/network
   psdk_usb_android:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/usb_android
   psdk_usb_windows:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/usb_windows
 
 dependency_overrides:
@@ -115,13 +120,13 @@ dependency_overrides:
   psdk_frame_cloud:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/frame_cloud
   psdk_frame_father: *psdk_frame_father_source
   psdk_imageb:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/algorithms/imageb
 
   win32: ^5.5.0

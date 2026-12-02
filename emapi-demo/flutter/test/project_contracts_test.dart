@@ -138,7 +138,10 @@ void main() {
   test('readme_documentsGitPsdkBootstrap', () {
     final readme = readProjectFile('README.md');
 
-    expect(readme, contains('https://github.com/prtmax/psdk/tree/main'));
+    expect(
+      readme,
+      matches(r'https://github\.com/prtmax/psdk/tree/[0-9a-f]{40}'),
+    );
     expect(readme, contains('flutter pub get'));
   });
 
@@ -617,7 +620,7 @@ void main() {
     expect(chunks.length, (2000 / payloadCapacity).ceil());
   });
 
-  test('pubspec_dependsOnEscFruitFromPsdkMain', () {
+  test('pubspec_dependsOnEscFruitFromPinnedPsdk', () {
     final pubspec = readProjectFile('pubspec.yaml');
 
     expect(
@@ -626,7 +629,7 @@ void main() {
         '  psdk_fruit_esc:\n'
         '    git:\n'
         '      url: https://github.com/prtmax/psdk.git\n'
-        '      ref: main\n'
+        '      ref: *psdk_revision\n'
         '      path: dart/fruits/esc\n',
       ),
     );
