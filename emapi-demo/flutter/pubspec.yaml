@@ -33,50 +33,55 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   permission_handler: ^12.0.1
+  psdk_allblue:
+    git:
+      url: https://github.com/prtmax/psdk.git
+      ref: &psdk_revision 79f80d60be2a161aefe7292acdb3ca5b7c6e6597
+      path: dart/integrations/allblue
   psdk_bluetooth_ble:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_ble
   psdk_bluetooth_classic:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_classic
   psdk_bluetooth_traits: &psdk_bluetooth_traits_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_traits
   psdk_bluetooth_windows:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/devices/bluetooth_windows
   psdk_device_adapter: &psdk_device_adapter_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/device_adapter
   psdk_fruit_emapi:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/emapi
   psdk_fruit_esc:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/fruits/esc
   psdk_imageb: &psdk_imageb_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/algorithms/imageb
   psdk_dithering:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/algorithms/dithering
 
   file_picker: ^11.0.2
@@ -96,19 +101,14 @@ dependency_overrides:
   psdk_frame_cloud:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/frame_cloud
   psdk_frame_father:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: main
+      ref: *psdk_revision
       path: dart/packages/frame_father
   psdk_imageb: *psdk_imageb_source
-
-  archive:
-    git:
-      url: https://github.com/prtmax/archive.git
-      ref: fix/agp8-namespace-support
 
 dev_dependencies:
   flutter_test:

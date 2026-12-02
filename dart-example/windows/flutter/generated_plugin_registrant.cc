@@ -10,6 +10,7 @@
 #include <dynamic_color/dynamic_color_plugin_c_api.h>
 #include <flutter_nsd/flutter_nsd_plugin.h>
 #include <permission_handler_windows/permission_handler_windows_plugin.h>
+#include <psdk_allblue/psdk_allblue_plugin.h>
 
 void RegisterPlugins(flutter::PluginRegistry* registry) {
   BluetoothLowEnergyWindowsPluginCApiRegisterWithRegistrar(
@@ -20,4 +21,6 @@ void RegisterPlugins(flutter::PluginRegistry* registry) {
       registry->GetRegistrarForPlugin("FlutterNsdPlugin"));
   PermissionHandlerWindowsPluginRegisterWithRegistrar(
       registry->GetRegistrarForPlugin("PermissionHandlerWindowsPlugin"));
+  PsdkAllbluePluginRegisterWithRegistrar(
+      registry->GetRegistrarForPlugin("PsdkAllbluePlugin"));
 }

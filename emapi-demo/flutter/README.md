@@ -8,7 +8,7 @@ This demo targets Android (Classic + BLE) and iOS (BLE) Bluetooth.
 
 ## Run
 
-Flutter fetches all PSDK packages from [`prtmax/psdk` main](https://github.com/prtmax/psdk/tree/main).
+Flutter fetches all PSDK packages from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/79f80d60be2a161aefe7292acdb3ca5b7c6e6597). The demo uses the ALLBlue 0.1.1 Bluetooth binding and was verified with Flutter 3.47.4 (Dart 3.13.3).
 
 ```sh
 flutter pub get
