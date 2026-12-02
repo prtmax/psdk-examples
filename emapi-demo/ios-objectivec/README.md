@@ -9,7 +9,7 @@ print entry points.
 
 1. From this directory run `pod install --deployment` with read access to
    prtmax/psdk. CocoaPods fetches PSDK revision
-   `34d518b6edd718c60b17e1bb77e736b245d7291e` using the
+   `4997a5c3973d1fdb0ff626bf5b0889bb3f320832` using the
    [Apple demos' shared source specification](../../ios-native-swift/PSDKAppleSources.podspec).
 2. Open `EMAPIIOSDemo.xcworkspace`. The workspace builds and embeds the SDK's
    `emapi`, `esc`, `father` and `adapter` framework targets. The app deployment
