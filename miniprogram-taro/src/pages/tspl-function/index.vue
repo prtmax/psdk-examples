@@ -45,30 +45,35 @@ export default {
         x: 20,
         y: 10,
         content: "《题西林壁》",
+        isBold: true,
         font: TFont.TSS32
       }))
       .text(new TText({
         x: 10,
         y: 40,
         content: "横看成岭侧成峰，",
+        isBold: true,
         font: TFont.TSS32
       }))
       .text(new TText({
         x: 20,
         y: 80,
         content: "远近高低各不同。",
+        isBold: true,
         font: TFont.TSS32
       }))
       .text(new TText({
         x: 20,
         y: 120,
         content: "不识庐山真面目，",
+        isBold: true,
         font: TFont.TSS32
       }))
       .text(new TText({
         x: 20,
         y: 160,
         content: "只缘身在此山中。",
+        isBold: true,
         font: TFont.TSS32
       }))
       .print()
@@ -98,7 +103,7 @@ export default {
           x: 80,
           y: 20,
           compress: true,
-          image: canvas
+          image: ctx.getImageData(0, 0, canvas.width, canvas.height)
         })
       )
       .print()

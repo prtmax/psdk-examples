@@ -4,8 +4,8 @@ import wasmUrl from '@allbluex/web/allblue_wasm.wasm?url'
 
 configureWasm(wasmUrl)
 
-// The 0.1.0 FSC opener filters by advertised service and requires notifications.
-// Bind its channel to the user's selection so write-only FSC printers work too.
+// Some printers do not advertise FSC or expose a notification characteristic.
+// Bind the channel to the user's selection so write-only FSC printers work too.
 export async function openPrinter(onDisconnect) {
   if (!navigator.bluetooth) {
     throw new UnsupportedError('Web Bluetooth is unavailable')
@@ -35,7 +35,8 @@ export async function openPrinter(onDisconnect) {
         }
         device.addEventListener('gattserverdisconnected', disconnected)
       },
-      sendPacket(packet) {
+      sendPacket(bytes) {
+        const packet = bytes.slice()
         if (write.properties?.write && write.writeValueWithResponse) {
           return write.writeValueWithResponse(packet)
         }

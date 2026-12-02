@@ -10,10 +10,13 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@psdk/cpcl": "^0.7.20",
-    "@psdk/device-ble-uniapp": "^0.7.20",
-    "@psdk/esc": "^0.7.20",
-    "@psdk/tspl": "^0.7.20",
+    "@allbluex/miniapp": "^0.2.0",
+    "@psdk/cpcl": "0.7.22",
+    "@psdk/device-ble-uniapp": "file:vendor/psdk-device-ble-uniapp-0.7.22.tgz",
+    "@psdk/device-miniapp-ble": "file:vendor/psdk-device-miniapp-ble-0.7.22.tgz",
+    "@psdk/esc": "0.7.22",
+    "@psdk/frame-father": "0.7.22",
+    "@psdk/tspl": "0.7.22",
     "i": "^0.3.7",
     "npm": "^9.5.1"
   }

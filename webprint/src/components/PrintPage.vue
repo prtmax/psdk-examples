@@ -137,7 +137,7 @@ function writeCpclModel() {
         .bar(new CBar({
           x: 120,
           y: 88 + 12,
-          lineWidth: 1,
+          lineWidth: 2,
           height: 80,
           content: "1234567890",
           codeRotation: CCodeRotation.ROTATION_0,
@@ -271,7 +271,7 @@ function writeCpclModel() {
         .bar(new CBar({
           x: 320,
           y: 696 - 4,
-          lineWidth: 1,
+          lineWidth: 2,
           height: 56,
           content: "1234567890",
           codeRotation: CCodeRotation.ROTATION_0,
@@ -659,6 +659,7 @@ async function imagePayload(mode) {
     image.src = labelUrl;
   });
   const canvas = createOffScreenCanvas(image);
+  const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
   if (mode == "tspl") {
     const lifecycle = new Lifecycle(new FakeConnectedDevice());
     const tspl = TSPL.generic(lifecycle)
@@ -672,7 +673,7 @@ async function imagePayload(mode) {
               x: 0,
               y: 0,
               compress: true,
-              image: canvas
+              image: pixels
             })
         )
         .print();
@@ -690,7 +691,7 @@ async function imagePayload(mode) {
               x: 0,
               y: 0,
               compress: true,
-              image: canvas
+              image: pixels
             })
         )
         .print();
@@ -702,7 +703,7 @@ async function imagePayload(mode) {
         .wakeup()
         .image(
             new EImage({
-              image: canvas,
+              image: pixels,
               compress: true,
             })
         )

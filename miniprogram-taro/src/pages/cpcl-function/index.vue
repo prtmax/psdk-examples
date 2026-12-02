@@ -102,7 +102,7 @@ export default {
           x: 0,
           y: 0,
           compress: true,
-          image: canvas
+          image: ctx.getImageData(0, 0, canvas.width, canvas.height)
         })
       )
       .print()
