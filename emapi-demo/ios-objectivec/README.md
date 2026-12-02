@@ -5,47 +5,34 @@ EMAPI demo under `emapi-demo/flutter` with scan/settings/function screens,
 request/result/report logs, simulation mode, WiFi file transfer, OTA, and ESC
 print entry points.
 
-## SDK Layout
+## Build on macOS
 
-The demo references local PSDK Objective-C headers from:
-
-```text
-../../../psdk/objectivec/fruits/emapi
-../../../psdk/objectivec/fruits/esc
-../../../psdk/objectivec/device/adapter
-```
-
-If your checkout layout is different, update the Xcode header and framework
-search paths before building. The current execution environment may not include
-final CocoaPods, compiled iOS SDK artifacts, or a Bluetooth connected-device
-adapter. The sample keeps those boundaries isolated in `EMAPIDemoController`
-and `EMAPIDemoESCBuilder`.
-
-## Run
-
-Create or open an iOS Objective-C app target with the files in
-`EMAPIIOSDemo/`, then add the local EMAPI SDK sources or published framework
-when available. Required iOS permissions:
-
-```xml
-<key>NSBluetoothAlwaysUsageDescription</key>
-<string>用于扫描并连接 EMAPI 蓝牙打印机</string>
-<key>NSPhotoLibraryUsageDescription</key>
-<string>用于选择 ESC 打印图片</string>
-```
-
-Once dependencies are available, validate with:
+1. From this directory run `pod install --deployment` with read access to
+   prtmax/psdk. CocoaPods fetches PSDK revision
+   `34d518b6edd718c60b17e1bb77e736b245d7291e` using the
+   [Apple demos' shared source specification](../../ios-native-swift/PSDKAppleSources.podspec).
+2. Open `EMAPIIOSDemo.xcworkspace`. The workspace builds and embeds the SDK's
+   `emapi`, `esc`, `father` and `adapter` framework targets. The app deployment
+   target is iOS 13.0.
+3. Select the `EMAPIIOSDemo` scheme. To check compilation and linkage:
 
 ```sh
-pod install
-xcodebuild -workspace EMAPIIOSDemo.xcworkspace -scheme EMAPIIOSDemo -configuration Debug -sdk iphonesimulator build
+xcodebuild -workspace EMAPIIOSDemo.xcworkspace -scheme EMAPIIOSDemo \
+  -destination 'generic/platform=iOS Simulator' -jobs 2 CODE_SIGNING_ALLOWED=NO build
 ```
 
+At this revision `EMAPISession` implements `readNextReportWithError:`.
+The demo supplies the existing printer selector by forwarding to the
+printer's own session. Check this adapter when changing the SDK pin.
+
 ## Notes
+
+- The Info.plist includes `NSBluetoothAlwaysUsageDescription` for discovery
+  and `NSPhotoLibraryUsageDescription` for choosing an ESC print image.
 
 - Simulation mode generates a simulated Bluetooth printer and simulated EMAPI
   command/report results without hardware.
 - Real-device EMAPI operations call the Objective-C `EMAPIPrinter` facade
-  directly.
-- ESC image conversion is isolated in `EMAPIDemoESCBuilder`; replace the local
-  placeholder branch only if the Objective-C ESC package is unavailable.
+  directly and require an injected connected device. The demo scan screen
+  currently has no hardware discovery implementation.
+- `EMAPIDemoESCBuilder` uses the pinned ESC headers for image conversion.
