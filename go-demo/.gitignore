@@ -1,11 +1,9 @@
 # Go 编译输出
 go-demo
 go-demo.exe
+/psdk-go-demo
 *.exe
 *.out
-
-# Go 依赖文件
-go.sum
 
 # IDE 文件
 .vscode/

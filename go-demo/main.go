@@ -5,12 +5,11 @@ import (
 	"log"
 	"time"
 
-	"psdk/frame/device/adapter/basic"
-	"psdk/frame/device/bluetooth/manager"
-	"psdk/frame/device/bluetooth/types"
-	"psdk/fruits/tspl"
-
-	tsplTypes "psdk/fruits/tspl/types"
+	"github.com/prtmax/psdk-go/frame/device/adapter/basic"
+	"github.com/prtmax/psdk-go/frame/device/bluetooth/manager"
+	"github.com/prtmax/psdk-go/frame/device/bluetooth/types"
+	"github.com/prtmax/psdk-go/fruits/tspl"
+	tsplTypes "github.com/prtmax/psdk-go/fruits/tspl/types"
 )
 
 func main() {
@@ -33,55 +32,31 @@ func main() {
 	fmt.Printf("📱 目标设备: %s\n", targetDevice.Address)
 
 	// 3. 创建简单的连接监听器
-	var connected bool
-	listener := &SimpleListener{connected: &connected}
+	listener := &SimpleListener{}
 
 	// 4. 创建蓝牙连接
 	fmt.Println("🔗 创建蓝牙连接...")
 	conn, err := bm.CreateConnection(targetDevice, listener)
 	if err != nil {
-		log.Printf("⚠️  创建连接失败，继续演示命令生成: %v", err)
-	} else {
-		fmt.Println("✅ 连接对象创建成功")
+		log.Printf("⚠️  创建连接失败: %v", err)
+		return
+	}
+	fmt.Println("✅ 连接对象创建成功")
 
-		// 5. 尝试连接到设备
-		fmt.Println("🔗 尝试连接到打印机...")
-		err = conn.Connect(types.ServiceUUID)
-		if err != nil {
-			fmt.Printf("⚠️  连接失败，但继续演示命令生成: %v\n", err)
-		} else {
-			time.Sleep(time.Second * 2) // 等待连接建立
-			if connected {
-				fmt.Println("✅ 蓝牙连接成功！")
-			}
-		}
+	// 5. 尝试连接到设备
+	fmt.Println("🔗 尝试连接到打印机...")
+	err = conn.Connect(types.ServiceUUID)
+	if err != nil {
+		fmt.Printf("⚠️  连接失败，但继续演示命令生成: %v\n", err)
 	}
 
 	// 6. 创建TSPL打印实例
 	fmt.Println("🖨️  创建TSPL打印实例...")
-	tsplPrinter := tspl.Generic(conn)
-	fmt.Println("✅ TSPL打印实例创建成功")
 
 	// 7. 构建TSPL打印命令（使用快捷方法）
 	fmt.Println("📝 构建TSPL打印命令（使用快捷方法）...")
 
-	// 清理指令缓存
-	tsplPrinter.Clear()
-
-	tsplPrinter.
-		SetSize(4, 6).     // 设定页面大小
-		SetDirection(0).   // 设定打印方向
-		SetGap(0.08, 0.0). // 设定标签间距
-		SetSpeed(6).       // 设定打印速度
-		SetDensity(6)      // 设定打印浓度
-
-	tsplPrinter.
-		AddBarCode(10, 10, "128", "1234567890", 90).                    // 添加条码
-		AddTextWithMulti(10, 160, "TEST PRINT", tsplTypes.TSS24, 3, 3). // 添加文字（带放大）
-		AddCircle(10, 260, 60, 6).                                      // 添加圆形
-		AddQRCodeWithLevel(10, 330, "www.qrprt.com", 4, "H").           // 添加二维码（带纠错等级）
-		PrintSingle().                                                  // 打印单份
-		Cut()                                                           // 切纸
+	tsplPrinter := buildLabel(conn)
 
 	fmt.Println("✅ TSPL命令构建完成")
 
@@ -140,20 +115,38 @@ func main() {
 	fmt.Println("🎉 PSDK Go Demo 完成！")
 }
 
-// SimpleListener 简单的连接监听器
-type SimpleListener struct {
-	connected *bool
+func buildLabel(device basic.ConnectedDevice) *tspl.GenericTSPL {
+	tsplPrinter := tspl.Generic(device)
+	// 清理指令缓存
+	tsplPrinter.Clear()
+
+	tsplPrinter.
+		SetSize(4, 6).     // 设定页面大小
+		SetDirection(0).   // 设定打印方向
+		SetGap(0.08, 0.0). // 设定标签间距
+		SetSpeed(6).       // 设定打印速度
+		SetDensity(6)      // 设定打印浓度
+
+	tsplPrinter.
+		AddBarCode(10, 10, "128", "1234567890", 90).                    // 添加条码
+		AddTextWithMulti(10, 160, "TEST PRINT", tsplTypes.TSS24, 3, 3). // 添加文字（带放大）
+		AddCircle(10, 260, 60, 6).                                      // 添加圆形
+		AddQRCodeWithLevel(10, 330, "www.qrprt.com", 4, "H").           // 添加二维码（带纠错等级）
+		PrintSingle().                                                  // 打印单份
+		Cut()                                                           // 切纸
+	return tsplPrinter
 }
+
+// SimpleListener 简单的连接监听器
+type SimpleListener struct{}
 
 // OnConnectSuccess 连接成功回调
 func (l *SimpleListener) OnConnectSuccess(device basic.ConnectedDevice) {
-	*l.connected = true
 	fmt.Printf("✅ 蓝牙连接成功: %s\n", device.DeviceName())
 }
 
 // OnConnectFail 连接失败回调
 func (l *SimpleListener) OnConnectFail(message string, err error) {
-	*l.connected = false
 	fmt.Printf("❌ 蓝牙连接失败: %s, 错误: %v\n", message, err)
 }
 
