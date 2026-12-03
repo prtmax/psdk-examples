@@ -33,14 +33,14 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
 
 ## Run & Verify
 
-Run from a checkout of `psdk-examples`. Flutter fetches PSDK from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/79f80d60be2a161aefe7292acdb3ca5b7c6e6597). The demo uses the ALLBlue 0.1.1 Bluetooth binding and was verified with Flutter 3.47.4 (Dart 3.13.3).
+Run from a checkout of `psdk-examples`. Flutter fetches PSDK from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/dc6531f8388040b1d6fb857b7e59660aeebb49b7). With Flutter 3.47.4 (Dart 3.13.3), the lockfile resolves the `psdk_allblue` Bluetooth binding and its optional network dependency, `allblue_net`, against ALLBlue 0.2.0.
 
 ```sh
 cd cloud-print-demo
 flutter pub get
 dart format --output=none --set-exit-if-changed .
 flutter analyze
-flutter test
+flutter test --concurrency=1
 flutter run
 ```
 

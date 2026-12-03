@@ -23,7 +23,7 @@ dependencies:
   psdk_allblue:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision 79f80d60be2a161aefe7292acdb3ca5b7c6e6597
+      ref: &psdk_revision dc6531f8388040b1d6fb857b7e59660aeebb49b7
       path: dart/integrations/allblue
   psdk_color_core: &psdk_color_core_source
     git:
