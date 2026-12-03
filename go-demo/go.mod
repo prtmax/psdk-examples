@@ -2,7 +2,7 @@ module psdk-go-demo
 
 go 1.18
 
-require github.com/prtmax/psdk-go v0.0.2-0.20261202232012-f2fd33f38842
+require github.com/prtmax/psdk-go v0.0.2-0.20261203062447-6d69855d2fa3
 
 require (
 	github.com/go-ole/go-ole v1.2.6 // indirect

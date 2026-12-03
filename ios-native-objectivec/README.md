@@ -5,8 +5,8 @@ Open `AYPrinterDemo/AYPrinterDemo.xcworkspace` and select the
 `AYSDK.framework`, which provides `AYBleHelper`, `AYPrinter`, the command
 builders and the `BleHelperDelegate` callbacks used in the sample.
 
-PSDK revision `dc6531f8388040b1d6fb857b7e59660aeebb49b7` ships its
-ALLBlue v0.2.0 bridge in other device targets. It contains no AYSDK product
+PSDK revision `79f6632bcf5f1a2b2a69bc862201746a67711c15` ships its
+ALLBlue v0.2.1 bridge in other device targets. It contains no AYSDK product
 or implementation of these AY classes. Updating this demo's BLE transport
 requires a compatible vendor build of AYSDK. The checked-in binary can be
 tested with the existing selectors on an iPhone and printer.
