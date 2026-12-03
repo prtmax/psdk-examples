@@ -9,7 +9,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@allbluex/miniapp": "^0.2.0",
+    "@allbluex/miniapp": "^0.2.1",
     "@psdk/cpcl": "0.7.22",
     "@psdk/device-ble-wechat": "file:vendor/psdk-device-ble-wechat-0.7.22.tgz",
     "@psdk/device-miniapp-ble": "file:vendor/psdk-device-miniapp-ble-0.7.22.tgz",

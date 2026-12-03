@@ -1,8 +1,8 @@
 # Mini-program BLE packages
 
-These npm archives come from the JavaScript workspace of `prtmax/psdk` at commit `ae7a9d5934cd30b634f23b1fea78b70e4e82e6f6`. The registry's `@psdk/device-ble-*@0.7.22` packages predate the ALLBlue transport, and the shared `@psdk/device-miniapp-ble` package is unpublished. Each demo carries the two archives it needs in its own `vendor/` directory, so it can also be installed standalone. The command encoders and Bluetooth traits use their published PSDK 0.7.22 packages.
+These npm archives come from the JavaScript workspace of `prtmax/psdk` at commit `79f6632bcf5f1a2b2a69bc862201746a67711c15`. The registry's `@psdk/device-ble-*@0.7.22` packages predate the ALLBlue transport, and the shared `@psdk/device-miniapp-ble` package is unpublished. Each demo carries the two archives it needs in its own `vendor/` directory, so it can also be installed standalone. The command encoders and Bluetooth traits use their published PSDK 0.7.22 packages.
 
-WeChat uses PSDK's self-contained ES5 entry, also copied into the demo's checked-in `miniprogram_npm` tree for direct import in DevTools. UniApp and Taro use CommonJS. The shared entry bundles ALLBlue MiniApp/Core 0.2.0 at an ES2018 syntax target for sandbox compilers. Taro resolves its host API from the application.
+WeChat uses PSDK's self-contained ES5 entry, also copied into the demo's checked-in `miniprogram_npm` tree for direct import in DevTools. UniApp and Taro use CommonJS. The shared entry bundles ALLBlue MiniApp/Core 0.2.1 at an ES2018 syntax target for sandbox compilers. Taro resolves its host API from the application.
 
 ## Rebuild
 
@@ -38,4 +38,4 @@ cp device/ble-wechat/dist/index.js \
   "$examples/miniprogram-wx/miniprogram_npm/@psdk/device-ble-wechat/index.js"
 ```
 
-[PSDK source at the pinned revision](https://github.com/prtmax/psdk/tree/ae7a9d5934cd30b634f23b1fea78b70e4e82e6f6/js) · [ALLBlue license](../miniprogram-wx/vendor/ALLBlue-LICENSE)
+[PSDK source at the pinned revision](https://github.com/prtmax/psdk/tree/79f6632bcf5f1a2b2a69bc862201746a67711c15/js) · [ALLBlue license](../miniprogram-wx/vendor/ALLBlue-LICENSE)
