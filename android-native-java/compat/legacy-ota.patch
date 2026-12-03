@@ -1,0 +1,13 @@
+--- a/java/frame/ota/src/main/java/comprinter/psdk/frame/ota/types/tspl/UpdatePrinterTSPL.java
++++ b/java/frame/ota/src/main/java/comprinter/psdk/frame/ota/types/tspl/UpdatePrinterTSPL.java
+@@ -19,6 +19,10 @@
+   private final Handler mHandler;
+   private final byte[] fileData;
+   private final DataOperate ud = new DataOperate();
++
++  public UpdatePrinterTSPL(ConnectedDevice connectedDevice) {
++    this(connectedDevice, null, null);
++  }
+
+   public UpdatePrinterTSPL(ConnectedDevice connectedDevice, byte[] fileData, Handler mHandler) {
+     this.fileData = fileData;

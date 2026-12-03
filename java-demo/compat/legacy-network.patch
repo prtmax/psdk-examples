@@ -1,0 +1,26 @@
+--- a/java/device/network/src/main/java/com/printer/psdk/device/net/Network.java
++++ b/java/device/network/src/main/java/com/printer/psdk/device/net/Network.java
+@@ -17,6 +17,23 @@
+   private DataOutputStream mOutputStream = null;
+   private Socket mConnection = null;
+   private boolean isOpen = false;
++
++  private final int defaultPort;
++  private final String defaultAddress;
++
++  public Network() {
++    this("", 0);
++  }
++
++  public Network(String address, int port) {
++    this.address = address;
++    this.defaultAddress = address;
++    this.defaultPort = port;
++  }
++
++  public NetConnectedDevice connect() {
++    return connect(defaultAddress, defaultPort);
++  }
+
+   public static synchronized Network getInstance() {
+     if (instance == null) {

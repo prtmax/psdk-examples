@@ -74,6 +74,7 @@ android {
 }
 
 dependencies {
+    implementation(if (gradle.extra.has("allBlueAndroid")) (gradle.extra["allBlueAndroid"] as groovy.lang.Closure<*>).call(project) else files("gradle/allblue-android-0.2.0.aar"))
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar","*.aar"))))
     implementation(libs.appcompat)
     implementation(libs.material)

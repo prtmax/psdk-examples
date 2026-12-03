@@ -1,0 +1,12 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.allblue</groupId>
+  <artifactId>allblue-api</artifactId>
+  <version>0.2.0</version>
+  <distributionManagement>
+    <relocation>
+      <groupId>com.github.fewensa.allblue</groupId>
+      <version>v0.2.0</version>
+    </relocation>
+  </distributionManagement>
+</project>

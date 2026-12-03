@@ -9,3 +9,6 @@ dependencyResolutionManagement {
 }
 rootProject.name = "emapi-android-demo"
 include ':app'
+
+def allBlueSettings = file('../allblue.settings.gradle')
+if (allBlueSettings.isFile()) apply from: allBlueSettings

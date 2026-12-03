@@ -9,3 +9,6 @@ dependencyResolutionManagement {
 }
 rootProject.name = "esc-xxy-classic-buletooth-demo"
 include ':app'
+
+def allBlueSettings = file('../allblue.settings.gradle')
+if (allBlueSettings.isFile()) apply from: allBlueSettings

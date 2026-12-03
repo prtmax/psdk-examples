@@ -1,0 +1,64 @@
+--- a/java/fruits/tspl/src/main/java/com/printer/psdk/tspl/args/TImage.java
++++ b/java/fruits/tspl/src/main/java/com/printer/psdk/tspl/args/TImage.java
+@@ -11,6 +11,9 @@
+ import com.printer.psdk.imagep.common.types.ProcessedImage;
+ import com.printer.psdk.imagep.common.types.ProcessedResult;
+ import com.printer.psdk.tspl.mark.ImageMode;
++import android.graphics.Bitmap;
++import android.graphics.BitmapFactory;
++import com.printer.psdk.imagep.android.AndroidSourceImage;
+ import lombok.Builder;
+ import lombok.Data;
+
+@@ -47,6 +50,22 @@
+    */
+   @Builder.Default
+   private int grayThreshold = 190;
++
++  public static class TImageBuilder<T extends ISourceImage> {
++    public TImageBuilder<T> image(T image) {
++      this.image = image;
++      return this;
++    }
++
++    public TImageBuilder<AndroidSourceImage> image(byte[] encoded) {
++      Bitmap bitmap = BitmapFactory.decodeByteArray(encoded, 0, encoded.length);
++      if (bitmap == null) throw new IllegalArgumentException("Invalid encoded image");
++      // Replacing the sole T-valued field retypes this builder while keeping its options.
++      @SuppressWarnings("unchecked")
++      TImageBuilder<AndroidSourceImage> android = (TImageBuilder<AndroidSourceImage>) (TImageBuilder<?>) this;
++      return android.image(new AndroidSourceImage(bitmap));
++    }
++  }
+
+   @Override
+   public String header() {
+--- a/java/fruits/tspl/pom.xml
++++ b/java/fruits/tspl/pom.xml
+@@ -13,6 +13,11 @@
+
+
+   <dependencies>
++    <dependency>
++      <groupId>android</groupId>
++      <artifactId>android</artifactId>
++      <scope>provided</scope>
++    </dependency>
+     <dependency>
+       <groupId>com.printer.psdk</groupId>
+       <artifactId>frame-father</artifactId>
+--- a/java/fruits/tspl/src/main/java/com/printer/psdk/tspl/args/TBarCode.java
++++ b/java/fruits/tspl/src/main/java/com/printer/psdk/tspl/args/TBarCode.java
+@@ -57,6 +57,12 @@
+    */
+   private String content;
+
++  public static class TBarCodeBuilder {
++    public TBarCodeBuilder cellwidth(int width) {
++      return cellWidth(width);
++    }
++  }
++
+   @Override
+   public String header() {
+     return "BARCODE";

@@ -9,7 +9,7 @@ import java.nio.file.Files;
 
 public class EmapiAndroidDemoContractTest {
     @Test
-    public void mainActivity_containsFlutterParityLabels() throws Exception {
+    public void mainActivity_preservesAndroidLabels() throws Exception {
         String source = read("src/main/java/com/printer/psdk/examples/emapi/MainActivity.java");
         String[] labels = {
             "EMAPI Android Demo", "设置", "断开", "蓝牙设备", "模拟测试台", "开始扫描", "扫描中", "停止", "设备列表",
@@ -17,7 +17,7 @@ public class EmapiAndroidDemoContractTest {
             "设置关机时间", "RFID UID", "RFID 信息", "纸张长度", "RFID 失败处理", "配网信息",
             "WIFI 状态", "热点信息", "WiFi 文件传输", "基本参数", "打印状态", "ESC 打印", "OTA 升级",
             "WiFi 文件传输", "选择文件", "开始传输", "选择 OTA 文件", "开始 OTA 升级", "选择图片", "开始打印",
-            "连续", "间隙", "黑标", "普通", "双重", "灰阶", "图像压缩"
+            "连续", "间隙", "黑标", "普通", "双色", "灰阶", "图像压缩"
         };
         for (String label : labels) {
             Assert.assertTrue("Missing label: " + label, source.contains(label));
