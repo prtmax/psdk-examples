@@ -27,3 +27,6 @@ include(":app")
 //include(":sdk")
 //project(":sdk").name = "CardPrinter_SDK"
 //include(":aars")
+
+val allBlueSettings = file("../allblue.settings.gradle")
+if (allBlueSettings.isFile) apply(from = allBlueSettings)

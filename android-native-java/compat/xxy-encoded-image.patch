@@ -1,0 +1,48 @@
+--- a/java/fruits/esc/src/main/java/com/printer/psdk/esc/args/EImage.java
++++ b/java/fruits/esc/src/main/java/com/printer/psdk/esc/args/EImage.java
+@@ -1,5 +1,8 @@
+ package com.printer.psdk.esc.args;
+
++import android.graphics.Bitmap;
++import android.graphics.BitmapFactory;
++import com.printer.psdk.imagep.android.AndroidSourceImage;
+ import com.printer.psdk.frame.father.command.print.CommandClause;
+ import com.printer.psdk.frame.father.command.single.BinaryCommand;
+ import com.printer.psdk.imagep.common.exts.IprtPrinterProcesser;
+@@ -35,6 +38,22 @@
+    */
+   @Builder.Default
+   private int grayThreshold = 190;
++
++  public static class EImageBuilder<T extends ISourceImage> {
++    public EImageBuilder<T> image(T image) {
++      this.image = image;
++      return this;
++    }
++
++    public EImageBuilder<AndroidSourceImage> image(byte[] encoded) {
++      Bitmap bitmap = BitmapFactory.decodeByteArray(encoded, 0, encoded.length);
++      if (bitmap == null) throw new IllegalArgumentException("Invalid encoded image");
++      // Replacing the sole T-valued field retypes this builder while keeping its options.
++      @SuppressWarnings("unchecked")
++      EImageBuilder<AndroidSourceImage> android = (EImageBuilder<AndroidSourceImage>) (EImageBuilder<?>) this;
++      return android.image(new AndroidSourceImage(bitmap));
++    }
++  }
+
+   @Override
+   public byte[] header() {
+--- a/java/fruits/esc/pom.xml
++++ b/java/fruits/esc/pom.xml
+@@ -12,6 +12,11 @@
+   <artifactId>fruit-esc</artifactId>
+
+   <dependencies>
++    <dependency>
++      <groupId>android</groupId>
++      <artifactId>android</artifactId>
++      <scope>provided</scope>
++    </dependency>
+     <dependency>
+       <groupId>com.printer.psdk</groupId>
+       <artifactId>frame-father</artifactId>

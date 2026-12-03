@@ -5,7 +5,7 @@
 本项目是基于 喷墨打印机 PSDK 的 Android 经典蓝牙示例程序，演示了如何通过蓝牙连接喷墨打印机并完成打印、状态查询、OTA 升级等操作。
 
 - **项目路径**: `https://github.com/prtmax/psdk-examples/tree/main/android-native-java/inkjet-classic-buletooth-demo`
-- **SDK 版本**: `compatible-external-inkjet-0.1.19-GA`
+- **SDK 版本**: `compatible-external-inkjet-0.1.18-GA`
 - **SDK 路径**: `psdk/java/compatible/external/inkjet`
 - **编译 SDK**: 32
 - **最低支持**: Android 5.0 (API 21)
@@ -18,7 +18,7 @@
 app/
 ├── build.gradle              # 应用构建配置
 ├── libs/
-│   └── fat-compatible-external-inkjet-0.1.19-GA.jar   # PSDK 依赖
+│   └── fat-compatible-external-inkjet-0.1.18-GA.jar   # PSDK 依赖
 └── src/main/
     ├── AndroidManifest.xml
     ├── res/
