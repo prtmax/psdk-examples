@@ -3,6 +3,10 @@
   "packOptions": {
     "ignore": [
       {
+        "value": "vendor",
+        "type": "folder"
+      },
+      {
         "value": ".eslintrc.js",
         "type": "file"
       }

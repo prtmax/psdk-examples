@@ -64,11 +64,11 @@ export default {
       .wakeup()
       .image(
         new EImage({
-          image: canvas,
+          image: ctx.getImageData(0, 0, canvas.width, canvas.height),
           compress: true
         })
       )
-      .lineDot({dot: 40})
+      .lineDot(0) // Preserve the original ESC J 0 feed after the image.
       .stopJob()
       .write()
 

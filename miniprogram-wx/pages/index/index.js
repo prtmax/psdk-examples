@@ -3,7 +3,6 @@ import {
 } from "@psdk/device-ble-wechat";
 import {
   FakeConnectedDevice,
-  ConnectedDevice,
   Lifecycle,
   Raw
 } from '@psdk/frame-father';
@@ -98,7 +97,7 @@ Page({
     escEvents: [],
     items: [{
         type: 'tspl',
-        checked: 'true',
+        checked: true,
       },
       {
         type: 'cpcl',
@@ -149,7 +148,7 @@ Page({
     let that = this;
 
     console.log(e);
-    wx.showLoading();
+    wx.showLoading({title: ''});
     // 连接设备
     try {
       that.data.connectedDevice = await bluetooth.connect(that.data.discoveredDevices[e.currentTarget.id]);
@@ -709,7 +708,7 @@ Page({
         height: 56,
         content: "1234567890",
         rotation: TRotation.ROTATION_0,
-        codeType: TCodeType.CODE128
+        codeType: TCodeType.CODE_128
       }))
       .text(new TText({
         x: 320 + 8,
