@@ -1,0 +1,17 @@
+--- a/java/compatible/generic/super-fat-java-sdk/pom.xml
++++ b/java/compatible/generic/super-fat-java-sdk/pom.xml
+@@ -55,12 +55,12 @@
+       <groupId>${allblue.group}</groupId>
+       <artifactId>allblue-java</artifactId>
+       <version>${allblue.version}</version>
+-      <scope>runtime</scope>
++      <scope>provided</scope>
+     </dependency>
+     <dependency>
+       <groupId>${allblue.group}</groupId>
+       <artifactId>allblue-hid</artifactId>
+       <version>${allblue.version}</version>
+-      <scope>runtime</scope>
++      <scope>provided</scope>
+     </dependency>
+   </dependencies>
