@@ -15,26 +15,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
-    <allblue.group>com.github.fewensa.allblue</allblue.group>
-    <allblue.version>v0.2.0</allblue.version>
+    <allblue.group>io.allblue</allblue.group>
+    <allblue.version>0.2.1</allblue.version>
   </properties>
-
-  <profiles>
-    <profile>
-      <id>allblue-github-packages</id>
-      <activation><property><name>env.GITHUB_TOKEN</name></property></activation>
-      <properties>
-        <allblue.group>io.allblue</allblue.group>
-        <allblue.version>0.2.0</allblue.version>
-      </properties>
-      <repositories>
-        <repository>
-          <id>allblue-github</id>
-          <url>https://maven.pkg.github.com/fewensa/allblue</url>
-        </repository>
-      </repositories>
-    </profile>
-  </profiles>
 
   <repositories>
     <repository>
@@ -42,8 +25,8 @@
       <url>https://repo.maven.apache.org/maven2</url>
     </repository>
     <repository>
-      <id>jitpack</id>
-      <url>https://jitpack.io</url>
+      <id>allblue-public</id>
+      <url>https://raw.githubusercontent.com/fewensa/allblue/maven-repo</url>
     </repository>
     <repository>
       <id>bundled-allblue</id>

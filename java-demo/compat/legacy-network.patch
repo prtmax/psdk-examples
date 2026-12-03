@@ -1,8 +1,8 @@
 --- a/java/device/network/src/main/java/com/printer/psdk/device/net/Network.java
 +++ b/java/device/network/src/main/java/com/printer/psdk/device/net/Network.java
-@@ -17,6 +17,23 @@
-   private DataOutputStream mOutputStream = null;
+@@ -18,6 +18,23 @@
    private Socket mConnection = null;
+   private AllBlueConnection allBlueConnection;
    private boolean isOpen = false;
 +
 +  private final int defaultPort;

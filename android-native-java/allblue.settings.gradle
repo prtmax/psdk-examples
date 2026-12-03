@@ -1,32 +1,13 @@
-// Each demo also carries the published AAR so its folder can be opened on its own.
-def actor = System.getenv('GITHUB_ACTOR')
-def token = System.getenv('GITHUB_TOKEN')
 dependencyResolutionManagement.repositories {
-    if (actor && token) {
-        exclusiveContent {
-            forRepository {
-                maven {
-                    url = uri('https://maven.pkg.github.com/fewensa/allblue')
-                    credentials { username = actor; password = token }
-                }
-            }
-            filter { includeGroup('io.allblue') }
-        }
-    }
     exclusiveContent {
-        forRepository { maven { url = uri('https://jitpack.io') } }
-        filter { includeGroup('com.github.fewensa.allblue') }
+        forRepository {
+            maven { url = uri('https://raw.githubusercontent.com/fewensa/allblue/maven-repo') }
+        }
+        filter { includeGroup('io.allblue') }
     }
 }
 
 gradle.ext.allBlueAndroid = { Project app ->
-    def coordinates = ['com.github.fewensa.allblue:allblue-android:v0.2.0@aar']
-    if (actor && token) coordinates.add(0, 'io.allblue:allblue-android:0.2.0@aar')
-    for (def coordinate : coordinates) {
-        def dependency = app.dependencies.create(coordinate)
-        def config = app.configurations.detachedConfiguration(dependency)
-        if (!config.resolvedConfiguration.lenientConfiguration.files.empty) return coordinate
-    }
-    app.logger.info('Using the bundled ALLBlue 0.2.0 Android release')
-    return app.files('gradle/allblue-android-0.2.0.aar')
+    if (gradle.startParameter.offline) return app.files('gradle/allblue-android-0.2.1.aar')
+    return 'io.allblue:allblue-android:0.2.1'
 }
