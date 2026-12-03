@@ -109,21 +109,21 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     }
     return to.concat(ar || Array.prototype.slice.call(from));
 };
-var zr = Object.create;
-var fe = Object.defineProperty;
-var Hr = Object.getOwnPropertyDescriptor;
-var Vr = Object.getOwnPropertyNames;
-var $r = Object.getPrototypeOf, Gr = Object.prototype.hasOwnProperty;
-var Jr = function (i, e, t) { return e in i ? fe(i, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : i[e] = t; };
-var y = function (i, e) { return function () { return (e || i((e = { exports: {} }).exports, e), e.exports); }; }, Qr = function (i, e) { for (var t in e)
-    fe(i, t, { get: e[t], enumerable: !0 }); }, Nt = function (i, e, t, r) {
+var Jr = Object.create;
+var pe = Object.defineProperty;
+var Qr = Object.getOwnPropertyDescriptor;
+var Xr = Object.getOwnPropertyNames;
+var Kr = Object.getPrototypeOf, Yr = Object.prototype.hasOwnProperty;
+var Zr = function (i, e, t) { return e in i ? pe(i, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : i[e] = t; };
+var y = function (i, e) { return function () { return (e || i((e = { exports: {} }).exports, e), e.exports); }; }, ei = function (i, e) { for (var t in e)
+    pe(i, t, { get: e[t], enumerable: !0 }); }, Vt = function (i, e, t, r) {
     var e_1, _a;
     if (e && typeof e == "object" || typeof e == "function") {
         var _loop_1 = function (s) {
-            !Gr.call(i, s) && s !== t && fe(i, s, { get: function () { return e[s]; }, enumerable: !(r = Hr(e, s)) || r.enumerable });
+            !Yr.call(i, s) && s !== t && pe(i, s, { get: function () { return e[s]; }, enumerable: !(r = Qr(e, s)) || r.enumerable });
         };
         try {
-            for (var _b = __values(Vr(e)), _c = _b.next(); !_c.done; _c = _b.next()) {
+            for (var _b = __values(Xr(e)), _c = _b.next(); !_c.done; _c = _b.next()) {
                 var s = _c.value;
                 _loop_1(s);
             }
@@ -138,27 +138,15 @@ var y = function (i, e) { return function () { return (e || i((e = { exports: {}
     }
     return i;
 };
-var Se = function (i, e, t) { return (t = i != null ? zr($r(i)) : {}, Nt(e || !i || !i.__esModule ? fe(t, "default", { value: i, enumerable: !0 }) : t, i)); }, Xr = function (i) { return Nt(fe({}, "__esModule", { value: !0 }), i); };
-var u = function (i, e, t) { return Jr(i, typeof e != "symbol" ? e + "" : e, t); };
-var Ft = y(function (Rt) {
+var ke = function (i, e, t) { return (t = i != null ? Jr(Kr(i)) : {}, Vt(e || !i || !i.__esModule ? pe(t, "default", { value: i, enumerable: !0 }) : t, i)); }, ti = function (i) { return Vt(pe({}, "__esModule", { value: !0 }), i); };
+var u = function (i, e, t) { return Zr(i, typeof e != "symbol" ? e + "" : e, t); };
+var Ye = y(function (m) {
     "use strict";
-    Object.defineProperty(Rt, "__esModule", { value: !0 });
-});
-var zt = y(function (Ae) {
-    "use strict";
-    Object.defineProperty(Ae, "__esModule", { value: !0 });
-    Ae.transports = void 0;
-    Ae.transports = { all: 0, ble: 1, classic: 2, usb: 3, serial: 4, net: 5 };
-});
-var Vt = y(function (Ht) {
-    "use strict";
-    Object.defineProperty(Ht, "__esModule", { value: !0 });
-});
-var $t = y(function (E) {
-    "use strict";
-    Object.defineProperty(E, "__esModule", { value: !0 });
-    E.InternalError = E.IoError = E.BusyError = E.UnsupportedError = E.PacketTooBigError = E.DisconnectedError = E.TimeoutError = E.PermissionError = E.NotFoundError = E.InvalidArgumentError = E.ALLBlueError = void 0;
-    E.errorFromStatus = Yr;
+    Object.defineProperty(m, "__esModule", { value: !0 });
+    m.CancelledError = m.ErrorCode = m.InternalError = m.IoError = m.BusyError = m.UnsupportedError = m.PacketTooBigError = m.DisconnectedError = m.TimeoutError = m.PermissionError = m.NotFoundError = m.InvalidArgumentError = m.ALLBlueError = void 0;
+    m.abortError = $t;
+    m.throwIfAborted = ri;
+    m.errorFromStatus = si;
     var S = (function (_super) {
         __extends(S, _super);
         function S(t, r) {
@@ -170,79 +158,79 @@ var $t = y(function (E) {
         }
         return S;
     }(Error));
-    E.ALLBlueError = S;
-    var ke = (function (_super) {
-        __extends(ke, _super);
-        function ke(e) {
-            return _super.call(this, -1, e) || this;
-        }
-        return ke;
-    }(S));
-    E.InvalidArgumentError = ke;
-    var Le = (function (_super) {
-        __extends(Le, _super);
-        function Le(e) {
-            return _super.call(this, -2, e) || this;
-        }
-        return Le;
-    }(S));
-    E.NotFoundError = Le;
+    m.ALLBlueError = S;
     var Ie = (function (_super) {
         __extends(Ie, _super);
         function Ie(e) {
-            return _super.call(this, -3, e) || this;
+            return _super.call(this, -1, e) || this;
         }
         return Ie;
     }(S));
-    E.PermissionError = Ie;
+    m.InvalidArgumentError = Ie;
     var Ue = (function (_super) {
         __extends(Ue, _super);
         function Ue(e) {
-            return _super.call(this, -4, e) || this;
+            return _super.call(this, -2, e) || this;
         }
         return Ue;
     }(S));
-    E.TimeoutError = Ue;
+    m.NotFoundError = Ue;
     var Oe = (function (_super) {
         __extends(Oe, _super);
         function Oe(e) {
-            return _super.call(this, -5, e) || this;
+            return _super.call(this, -3, e) || this;
         }
         return Oe;
     }(S));
-    E.DisconnectedError = Oe;
+    m.PermissionError = Oe;
+    var we = (function (_super) {
+        __extends(we, _super);
+        function we(e) {
+            return _super.call(this, -4, e) || this;
+        }
+        return we;
+    }(S));
+    m.TimeoutError = we;
     var je = (function (_super) {
         __extends(je, _super);
         function je(e) {
-            return _super.call(this, -6, e) || this;
+            return _super.call(this, -5, e) || this;
         }
         return je;
     }(S));
-    E.PacketTooBigError = je;
+    m.DisconnectedError = je;
     var Te = (function (_super) {
         __extends(Te, _super);
         function Te(e) {
-            return _super.call(this, -7, e) || this;
+            return _super.call(this, -6, e) || this;
         }
         return Te;
     }(S));
-    E.UnsupportedError = Te;
+    m.PacketTooBigError = Te;
     var qe = (function (_super) {
         __extends(qe, _super);
         function qe(e) {
-            return _super.call(this, -8, e) || this;
+            return _super.call(this, -7, e) || this;
         }
         return qe;
     }(S));
-    E.BusyError = qe;
+    m.UnsupportedError = qe;
     var We = (function (_super) {
         __extends(We, _super);
         function We(e) {
-            return _super.call(this, -9, e) || this;
+            return _super.call(this, -8, e) || this;
         }
         return We;
     }(S));
-    E.IoError = We;
+    m.BusyError = We;
+    var Ne = (function (_super) {
+        __extends(Ne, _super);
+        function Ne(e) {
+            return _super.call(this, -9, e) || this;
+        }
+        return Ne;
+    }(S));
+    m.IoError = Ne;
     var xe = (function (_super) {
         __extends(xe, _super);
         function xe(e) {
@@ -250,60 +238,139 @@ var $t = y(function (E) {
         }
         return xe;
     }(S));
-    E.InternalError = xe;
-    var Kr = [ke, Le, Ie, Ue, Oe, je, Te, qe, We, xe];
-    function Yr(i, e) { var t = Kr[-i - 1]; return t ? new t(e) : new S(i, e); }
-});
-var Gt = y(function (re) {
-    "use strict";
-    Object.defineProperty(re, "__esModule", { value: !0 });
-    re.bleProfiles = re.writeModes = void 0;
-    re.writeModes = { default: 0, "single-packet": 1, chunked: 2, "ivt-ff03": 3, "custom-flow": 1e3 };
-    re.bleProfiles = { auto: 0, "ivt-ff00": 1, "fsc-uart": 2, custom: 1e3 };
-});
-var Jt = y(function (Xe) {
-    "use strict";
-    Object.defineProperty(Xe, "__esModule", { value: !0 });
-    Xe.netDevice = Zr;
-    function Zr(i) { var o; var e = i.host, t = i.port, r = i.protocol, s = i.bind, n = s === void 0 ? {} : { bind: s }; return { id: "".concat(r, "://").concat(e.includes(":") ? "[" + e + "]" : e, ":").concat(t), name: (o = i.hostname) != null ? o : null, transport: "net", detail: i, toEndpoint: function () { return r === "tcp" ? __assign({ transport: "net", protocol: r, host: e, port: t }, n) : __assign({ transport: "net", protocol: r, remoteHost: e, remotePort: t }, n); } }; }
-});
-var D = y(function (L) {
-    "use strict";
-    var ei = L && L.__createBinding || (Object.create ? function (i, e, t, r) { r === void 0 && (r = t); var s = Object.getOwnPropertyDescriptor(e, t); (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: !0, get: function () { return e[t]; } }), Object.defineProperty(i, r, s); } : function (i, e, t, r) { r === void 0 && (r = t), i[r] = e[t]; }), ie = L && L.__exportStar || function (i, e) { for (var t in i)
-        t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && ei(e, i, t); };
-    Object.defineProperty(L, "__esModule", { value: !0 });
-    ie(Ft(), L);
-    ie(zt(), L);
-    ie(Vt(), L);
-    ie($t(), L);
-    ie(Gt(), L);
-    ie(Jt(), L);
-});
-var V = y(function (q) {
-    "use strict";
-    Object.defineProperty(q, "__esModule", { value: !0 });
-    q.DeviceUnavailableError = q.PermissionDeniedError = void 0;
-    q.netError = ti;
-    q.invoke = ri;
-    var T = D(), Ne = (function (_super) {
-        __extends(Ne, _super);
-        function Ne() {
-            return _super !== null && _super.apply(this, arguments) || this;
+    m.InternalError = xe;
+    m.ErrorCode = { CANCELLED: -11 };
+    var ve = (function (_super) {
+        __extends(ve, _super);
+        function ve(t) {
+            if (t === void 0) { t = "Operation cancelled"; }
+            var _this = _super.call(this, m.ErrorCode.CANCELLED, t) || this;
+            u(_this, "code", m.ErrorCode.CANCELLED);
+            return _this;
         }
-        return Ne;
-    }(T.PermissionError));
-    q.PermissionDeniedError = Ne;
-    var Re = (function (_super) {
+        return ve;
+    }(S));
+    m.CancelledError = ve;
+    function $t(i) { var e = i == null ? void 0 : i.reason, t = e instanceof Error ? e.message : String(e != null ? e : "Operation cancelled"); if (e instanceof Error && e.name === "TimeoutError")
+        return new we(t); var r = new ve(t); return r.name = "AbortError", r.cause = e, r; }
+    function ri(i) { if (i != null && i.aborted)
+        throw $t(i); }
+    var ii = [Ie, Ue, Oe, we, je, Te, qe, We, Ne, xe, ve];
+    function si(i, e) { var t = ii[-i - 1]; return t ? new t(e) : new S(i, e); }
+});
+var Gt = y(function (et) {
+    "use strict";
+    Object.defineProperty(et, "__esModule", { value: !0 });
+    et.abortable = ni;
+    var Ze = Ye();
+    function ni(i, e, t, r) {
+        return __awaiter(this, void 0, void 0, function () {
+            var s, n;
+            var _this = this;
+            return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if ((0, Ze.throwIfAborted)(i), !i)
+                            return [2, e()];
+                        n = new Promise(function (o, c) { s = function () { c((0, Ze.abortError)(i)), t == null || t(); }, i.addEventListener("abort", s, { once: !0 }); });
+                        _a.label = 1;
+                    case 1:
+                        _a.trys.push([1, , 3, 4]);
+                        return [4, Promise.race([n, e().then(function (o) { return __awaiter(_this, void 0, void 0, function () { return __generator(this, function (_a) {
+                                    switch (_a.label) {
+                                        case 0:
+                                            if (!i.aborted) return [3, 2];
+                                            return [4, (r == null ? void 0 : r(o))];
+                                        case 1: throw _a.sent(), (0, Ze.abortError)(i);
+                                        case 2: return [2, o];
+                                    }
+                                }); }); })])];
+                    case 2: return [2, _a.sent()];
+                    case 3:
+                        i.removeEventListener("abort", s);
+                        return [7];
+                    case 4: return [2];
+                }
+            });
+        });
+    }
+});
+var Qt = y(function (Jt) {
+    "use strict";
+    Object.defineProperty(Jt, "__esModule", { value: !0 });
+});
+var Xt = y(function (Fe) {
+    "use strict";
+    Object.defineProperty(Fe, "__esModule", { value: !0 });
+    Fe.transports = void 0;
+    Fe.transports = { all: 0, ble: 1, classic: 2, usb: 3, serial: 4, net: 5 };
+});
+var Yt = y(function (Kt) {
+    "use strict";
+    Object.defineProperty(Kt, "__esModule", { value: !0 });
+});
+var Zt = y(function (ie) {
+    "use strict";
+    Object.defineProperty(ie, "__esModule", { value: !0 });
+    ie.bleProfiles = ie.writeModes = void 0;
+    ie.writeModes = { default: 0, "single-packet": 1, chunked: 2, "ivt-ff03": 3, "custom-flow": 1e3 };
+    ie.bleProfiles = { auto: 0, "ivt-ff00": 1, "fsc-uart": 2, custom: 1e3 };
+});
+var er = y(function (se) {
+    "use strict";
+    Object.defineProperty(se, "__esModule", { value: !0 });
+    se.wifiSecurityCodes = void 0;
+    se.wifiBandFromFrequencyMhz = oi;
+    se.netDevice = ci;
+    se.wifiSecurityCodes = { open: 0, wpa2Personal: 1, wpa3Personal: 2, unsupported: 3 };
+    function oi(i) { if (i !== void 0) {
+        if (i >= 2400 && i <= 2500)
+            return "2.4ghz";
+        if (i >= 4900 && i <= 5900)
+            return "5ghz";
+        if (i >= 5925 && i <= 7125)
+            return "6ghz";
+    } return "unknown"; }
+    function ci(i) { var e = i.host, t = i.port, r = i.protocol, s = i.bind, n = s === void 0 ? {} : { bind: s }; return { id: "".concat(r, "://").concat(e.includes(":") ? "[" + e + "]" : e, ":").concat(t), name: i.serviceInstanceName || i.hostname || null, transport: "net", detail: i, toEndpoint: function () { return r === "tcp" ? __assign({ transport: "net", protocol: r, host: e, port: t }, n) : __assign({ transport: "net", protocol: r, remoteHost: e, remotePort: t }, n); } }; }
+});
+var D = y(function (A) {
+    "use strict";
+    var ai = A && A.__createBinding || (Object.create ? function (i, e, t, r) { r === void 0 && (r = t); var s = Object.getOwnPropertyDescriptor(e, t); (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: !0, get: function () { return e[t]; } }), Object.defineProperty(i, r, s); } : function (i, e, t, r) { r === void 0 && (r = t), i[r] = e[t]; }), V = A && A.__exportStar || function (i, e) { for (var t in i)
+        t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && ai(e, i, t); };
+    Object.defineProperty(A, "__esModule", { value: !0 });
+    V(Gt(), A);
+    V(Qt(), A);
+    V(Xt(), A);
+    V(Yt(), A);
+    V(Ye(), A);
+    V(Zt(), A);
+    V(er(), A);
+});
+var $ = y(function (W) {
+    "use strict";
+    Object.defineProperty(W, "__esModule", { value: !0 });
+    W.DeviceUnavailableError = W.PermissionDeniedError = void 0;
+    W.netError = ui;
+    W.invoke = di;
+    var U = D(), Re = (function (_super) {
         __extends(Re, _super);
         function Re() {
             return _super !== null && _super.apply(this, arguments) || this;
         }
         return Re;
-    }(T.NotFoundError));
-    q.DeviceUnavailableError = Re;
-    function ti(i) { var s, n, o; if (i instanceof T.ALLBlueError)
-        return i; var e = i, t = (n = (s = e == null ? void 0 : e.errMsg) != null ? s : e == null ? void 0 : e.message) != null ? n : String(i), r = Number((o = e == null ? void 0 : e.errCode) != null ? o : e == null ? void 0 : e.errno); return r === 12001 || /not support|unsupported|not available on ios/i.test(t) ? new T.UnsupportedError(t) : r === 12004 ? new T.BusyError(t) : r === 12008 ? new T.InvalidArgumentError(t) : [12002, 12006, 12007, 12009, 12011, 12014].includes(r) || /permission|denied|auth deny|eacces/i.test(t) ? new Ne(t) : [12003, 60, 110, 10060].includes(r) || /timed?\s*out/i.test(t) ? new T.TimeoutError(t) : [12e3, 12005, 12013, 61, 111, 10061].includes(r) || /unreachable|refused|not found|wifi.*disabled/i.test(t) ? new Re(t) : [32, 54, 104, 107, 10054, 10057].includes(r) || /disconnect|closed|reset|not connected|broken pipe/i.test(t) ? new T.DisconnectedError(t) : new T.IoError(t); }
-    function ri(i, e) { return new Promise(function (t, r) { var s = !1; function n(c) { s || (s = !0, r(e(c))); } function o(c) { if (!s) {
+    }(U.PermissionError));
+    W.PermissionDeniedError = Re;
+    var ze = (function (_super) {
+        __extends(ze, _super);
+        function ze() {
+            return _super !== null && _super.apply(this, arguments) || this;
+        }
+        return ze;
+    }(U.NotFoundError));
+    W.DeviceUnavailableError = ze;
+    function ui(i) { var s, n, o; if (i instanceof U.ALLBlueError)
+        return i; var e = i, t = (n = (s = e == null ? void 0 : e.errMsg) != null ? s : e == null ? void 0 : e.message) != null ? n : String(i), r = Number((o = e == null ? void 0 : e.errCode) != null ? o : e == null ? void 0 : e.errno); return r === 12001 || /not support|unsupported|not available on ios/i.test(t) ? new U.UnsupportedError(t) : /(?:^|:)fail cancel(?:led)?$/i.test(t) ? new U.CancelledError(t) : r === 12004 ? new U.BusyError(t) : r === 12008 ? new U.InvalidArgumentError(t) : [12002, 12006, 12007, 12009, 12011, 12014].includes(r) || /permission|denied|auth deny|eacces/i.test(t) ? new Re(t) : [12003, 60, 110, 10060].includes(r) || /timed?\s*out/i.test(t) ? new U.TimeoutError(t) : [12e3, 12005, 12013, 61, 111, 10061].includes(r) || /unreachable|refused|not found|wifi.*disabled/i.test(t) ? new ze(t) : [32, 54, 104, 107, 10054, 10057].includes(r) || /disconnect|closed|reset|not connected|broken pipe/i.test(t) ? new U.DisconnectedError(t) : new U.IoError(t); }
+    function di(i, e) { return new Promise(function (t, r) { var s = !1; function n(c) { s || (s = !0, r(e(c))); } function o(c) { if (!s) {
         if (c && "errCode" in c && Number(c.errCode) !== 0 || c != null && c.errMsg && !/\bok\b/i.test(c.errMsg))
             return n(c);
         s = !0, t(c);
@@ -315,47 +382,47 @@ var V = y(function (q) {
         n(c);
     } }); }
 });
-var se = y(function (we) {
+var ne = y(function (be) {
     "use strict";
-    Object.defineProperty(we, "__esModule", { value: !0 });
-    we.host = si;
-    we.call = Qt;
-    we.adapter = oi;
-    var U = D(), ii = V();
-    function si(i) { var r, s, n; var e = globalThis, t = (n = (s = (r = i.api) != null ? r : e.wx) != null ? s : e.uni) != null ? n : e.Taro; if (!t)
-        throw new U.UnsupportedError("No mini-program host available"); return t; }
-    var pe = new WeakMap;
-    function ni(i, e) { var s, n, o; if (i instanceof U.ALLBlueError)
+    Object.defineProperty(be, "__esModule", { value: !0 });
+    be.host = hi;
+    be.call = tr;
+    be.adapter = pi;
+    var O = D(), li = $();
+    function hi(i) { var r, s, n; var e = globalThis, t = (n = (s = (r = i.api) != null ? r : e.wx) != null ? s : e.uni) != null ? n : e.Taro; if (!t)
+        throw new O.UnsupportedError("No mini-program host available"); return t; }
+    var me = new WeakMap;
+    function fi(i, e) { var s, n, o; if (i instanceof O.ALLBlueError)
         return i; var t = i, r = (n = (s = t == null ? void 0 : t.errMsg) != null ? s : t == null ? void 0 : t.message) != null ? n : String(i); switch (Number((o = t == null ? void 0 : t.errCode) != null ? o : t == null ? void 0 : t.errno)) {
-        case 1e4: return pe.delete(e), new U.IoError(r);
-        case 10001: return pe.delete(e), new U.PermissionError(r);
-        case 10003: return new U.IoError(r);
-        case 10012: return new U.TimeoutError(r);
+        case 1e4: return me.delete(e), new O.IoError(r);
+        case 10001: return me.delete(e), new O.PermissionError(r);
+        case 10003: return new O.IoError(r);
+        case 10012: return new O.TimeoutError(r);
         case 10004:
-        case 10005: return new U.NotFoundError(r);
-        case 10006: return new U.DisconnectedError(r);
-        default: return new U.IoError(r);
+        case 10005: return new O.NotFoundError(r);
+        case 10006: return new O.DisconnectedError(r);
+        default: return new O.IoError(r);
     } }
-    function Qt(i, e, t) { var r = i[e]; return r ? (0, ii.invoke)(function (s, n) { return r.call(i, __assign(__assign({}, t), { success: s, fail: n })); }, function (s) { return ni(s, i); }) : Promise.reject(new U.UnsupportedError("BLE host does not implement ".concat(e))); }
-    function oi(i) { var e = pe.get(i); return e || (e = Qt(i, "openBluetoothAdapter", {}).catch(function (t) { if (!/already open/i.test(t.message))
-        throw pe.delete(i), t; }), pe.set(i, e)), e; }
+    function tr(i, e, t) { var r = i[e]; return r ? (0, li.invoke)(function (s, n) { return r.call(i, __assign(__assign({}, t), { success: s, fail: n })); }, function (s) { return fi(s, i); }) : Promise.reject(new O.UnsupportedError("BLE host does not implement ".concat(e))); }
+    function pi(i) { var e = me.get(i); return e || (e = tr(i, "openBluetoothAdapter", {}).catch(function (t) { if (!/already open/i.test(t.message))
+        throw me.delete(i), t; }), me.set(i, e)), e; }
 });
-var Ke = y(function (O) {
+var tt = y(function (j) {
     "use strict";
-    Object.defineProperty(O, "__esModule", { value: !0 });
-    O.noResponse = O.notifies = void 0;
-    O.uuid = $;
-    O.resolveProfile = di;
-    var Xt = D(), Kt = se();
-    function $(i) { var e = i.toLowerCase().replace(/^0x/, ""); return /^[\da-f]{4}$/.test(e) ? "0000".concat(e, "-0000-1000-8000-00805f9b34fb") : e; }
-    var ci = function (i) { return i.properties.notify || i.properties.indicate; };
-    O.notifies = ci;
-    var ai = function (i) { return i.properties.writeWithoutResponse || i.properties.writeNoResponse; };
-    O.noResponse = ai;
-    var Yt = function (i) { return i.properties.write || (0, O.noResponse)(i); };
-    function ui(i, e, t, r) { var a, d, l, f, v; var s = function (p) { return e.find(function (b) { return $(b.uuid) === $(p); }); }, n, o, c = r.flowUuid ? s(r.flowUuid) : void 0; if (t === "ivt-ff00" ? (n = s((a = r.writeUuid) != null ? a : "ff02"), o = s((d = r.notifyUuid) != null ? d : "ff01"), c = s((l = r.flowUuid) != null ? l : "ff03")) : t === "fsc-uart" ? (n = r.writeUuid ? s(r.writeUuid) : (f = s("fff2")) != null ? f : s("fff3"), o = r.notifyUuid ? s(r.notifyUuid) : (v = s("fff1")) != null ? v : s("fff3")) : (n = r.writeUuid ? s(r.writeUuid) : e.find(Yt), o = r.notifyUuid ? s(r.notifyUuid) : e.find(function (p) { return p !== c && (0, O.notifies)(p); })), !(!n || !Yt(n)) && !(r.notifyUuid && !o || r.flowUuid && !c))
+    Object.defineProperty(j, "__esModule", { value: !0 });
+    j.noResponse = j.notifies = void 0;
+    j.uuid = G;
+    j.resolveProfile = bi;
+    var rr = D(), ir = ne();
+    function G(i) { var e = i.toLowerCase().replace(/^0x/, ""); return /^[\da-f]{4}$/.test(e) ? "0000".concat(e, "-0000-1000-8000-00805f9b34fb") : e; }
+    var wi = function (i) { return i.properties.notify || i.properties.indicate; };
+    j.notifies = wi;
+    var vi = function (i) { return i.properties.writeWithoutResponse || i.properties.writeNoResponse; };
+    j.noResponse = vi;
+    var sr = function (i) { return i.properties.write || (0, j.noResponse)(i); };
+    function mi(i, e, t, r) { var a, d, l, f, v; var s = function (p) { return e.find(function (g) { return G(g.uuid) === G(p); }); }, n, o, c = r.flowUuid ? s(r.flowUuid) : void 0; if (t === "ivt-ff00" ? (n = s((a = r.writeUuid) != null ? a : "ff02"), o = s((d = r.notifyUuid) != null ? d : "ff01"), c = s((l = r.flowUuid) != null ? l : "ff03")) : t === "fsc-uart" ? (n = r.writeUuid ? s(r.writeUuid) : (f = s("fff2")) != null ? f : s("fff3"), o = r.notifyUuid ? s(r.notifyUuid) : (v = s("fff1")) != null ? v : s("fff3")) : (n = r.writeUuid ? s(r.writeUuid) : e.find(sr), o = r.notifyUuid ? s(r.notifyUuid) : e.find(function (p) { return p !== c && (0, j.notifies)(p); })), !(!n || !sr(n)) && !(r.notifyUuid && !o || r.flowUuid && !c))
         return o != null || (o = e.find(function (p) { return p !== c && p.properties.read; })), { serviceId: i, write: n, input: o, flow: c, ivt: t === "ivt-ff00" }; }
-    function di(i, e, t, r) {
+    function bi(i, e, t, r) {
         return __awaiter(this, void 0, void 0, function () {
             var d, s, n, o, c, a, a_1, a_1_1, l, _loop_2, o_1, o_1_1, f, state_1, e_2_1, e_3_1;
             var e_3, _a, e_2, _b;
@@ -364,10 +431,10 @@ var Ke = y(function (O) {
                     case 0:
                         s = (d = t.profile) != null ? d : "auto";
                         if (s === "custom" && !t.serviceUuid)
-                            throw new Xt.InvalidArgumentError("Missing custom serviceUuid");
-                        return [4, r(function () { return (0, Kt.call)(i, "getBLEDeviceServices", { deviceId: e }); })];
+                            throw new rr.InvalidArgumentError("Missing custom serviceUuid");
+                        return [4, r(function () { return (0, ir.call)(i, "getBLEDeviceServices", { deviceId: e }); })];
                     case 1:
-                        n = (_c.sent()).services, o = n.filter(function (l) { return !t.serviceUuid || $(t.serviceUuid) === $(l.uuid); }), c = new Map, a = s === "auto" ? ["ivt-ff00", "fsc-uart", "custom"] : [s];
+                        n = (_c.sent()).services, o = n.filter(function (l) { return !t.serviceUuid || G(t.serviceUuid) === G(l.uuid); }), c = new Map, a = s === "auto" ? ["ivt-ff00", "fsc-uart", "custom"] : [s];
                         _c.label = 2;
                     case 2:
                         _c.trys.push([2, 13, 14, 15]);
@@ -381,18 +448,18 @@ var Ke = y(function (O) {
                             return __generator(this, function (_f) {
                                 switch (_f.label) {
                                     case 0:
-                                        if (l !== "custom" && $(f) !== $(l === "ivt-ff00" ? "ff00" : "fff0") && (s === "auto" || !t.serviceUuid))
+                                        if (l !== "custom" && G(f) !== G(l === "ivt-ff00" ? "ff00" : "fff0") && (s === "auto" || !t.serviceUuid))
                                             return [2, "continue"];
                                         v = c.get(f);
                                         _d = v;
                                         if (_d) return [3, 2];
-                                        return [4, r(function () { return (0, Kt.call)(i, "getBLEDeviceCharacteristics", { deviceId: e, serviceId: f }); })];
+                                        return [4, r(function () { return (0, ir.call)(i, "getBLEDeviceCharacteristics", { deviceId: e, serviceId: f }); })];
                                     case 1:
                                         _d = (v = (_f.sent()).characteristics, c.set(f, v));
                                         _f.label = 2;
                                     case 2:
                                         _d;
-                                        p = ui(f, v, l, t);
+                                        p = mi(f, v, l, t);
                                         if (p)
                                             return [2, { value: p }];
                                         return [2];
@@ -441,44 +508,44 @@ var Ke = y(function (O) {
                         }
                         finally { if (e_3) throw e_3.error; }
                         return [7];
-                    case 15: throw new Xt.NotFoundError("No matching writable BLE characteristic");
+                    case 15: throw new rr.NotFoundError("No matching writable BLE characteristic");
                 }
             });
         });
     }
 });
-var ne = y(function (ve) {
+var oe = y(function (ye) {
     "use strict";
-    Object.defineProperty(ve, "__esModule", { value: !0 });
-    ve.Ring = void 0;
-    ve.size = Ye;
-    var li = D();
-    function Ye(i, e) {
+    Object.defineProperty(ye, "__esModule", { value: !0 });
+    ye.Ring = void 0;
+    ye.size = rt;
+    var yi = D();
+    function rt(i, e) {
         if (e === void 0) { e = 0; }
         if (!Number.isSafeInteger(i) || i < e)
-            throw new li.InvalidArgumentError("Invalid byte count");
+            throw new yi.InvalidArgumentError("Invalid byte count");
         return i;
     }
-    var Ze = (function () {
-        function Ze(e) {
+    var it = (function () {
+        function it(e) {
             u(this, "bytes");
             u(this, "head", 0);
             u(this, "length", 0);
-            this.bytes = new Uint8Array(Ye(e, 1));
+            this.bytes = new Uint8Array(rt(e, 1));
         }
-        Ze.prototype.clear = function () { this.head = this.length = 0; };
-        Ze.prototype.append = function (e) { var t = this.bytes.length, r = (this.head + this.length) % t, s = e.subarray(-t), n = Math.min(t - r, s.length); this.bytes.set(s.subarray(0, n), r), this.bytes.set(s.subarray(n), 0); var o = this.length + s.length; this.head = (this.head + Math.max(0, o - t)) % t, this.length = Math.min(o, t); };
-        Ze.prototype.take = function (e) { var t = new Uint8Array(Math.min(Ye(e), this.length)), r = Math.min(this.bytes.length - this.head, t.length); return t.set(this.bytes.subarray(this.head, this.head + r)), t.set(this.bytes.subarray(0, t.length - r), r), this.head = (this.head + t.length) % this.bytes.length, this.length -= t.length, t; };
-        return Ze;
+        it.prototype.clear = function () { this.head = this.length = 0; };
+        it.prototype.append = function (e) { var t = this.bytes.length, r = (this.head + this.length) % t, s = e.subarray(-t), n = Math.min(t - r, s.length); this.bytes.set(s.subarray(0, n), r), this.bytes.set(s.subarray(n), 0); var o = this.length + s.length; this.head = (this.head + Math.max(0, o - t)) % t, this.length = Math.min(o, t); };
+        it.prototype.take = function (e) { var t = new Uint8Array(Math.min(rt(e), this.length)), r = Math.min(this.bytes.length - this.head, t.length); return t.set(this.bytes.subarray(this.head, this.head + r)), t.set(this.bytes.subarray(0, t.length - r), r), this.head = (this.head + t.length) % this.bytes.length, this.length -= t.length, t; };
+        return it;
     }());
-    ve.Ring = Ze;
+    ye.Ring = it;
 });
-var rt = y(function (tt) {
+var ot = y(function (nt) {
     "use strict";
-    Object.defineProperty(tt, "__esModule", { value: !0 });
-    tt.router = fi;
-    var hi = D(), et = (function () {
-        function et(e) {
+    Object.defineProperty(nt, "__esModule", { value: !0 });
+    nt.router = Ei;
+    var gi = D(), st = (function () {
+        function st(e) {
             var _this = this;
             u(this, "api");
             u(this, "receivers", new Map);
@@ -491,27 +558,27 @@ var rt = y(function (tt) {
             u(this, "mtu", function (e) { var t; return (t = _this.receivers.get(e.deviceId)) == null ? void 0 : t.mtu(e.mtu); });
             this.api = e;
         }
-        et.prototype.reserve = function (e) { if (this.reserved.has(e))
-            throw new hi.BusyError("Device already has an open connection"); this.reserved.add(e); };
-        et.prototype.attach = function (e, t, r) { this.receivers.set(e, t), !this.values && this.api.onBLECharacteristicValueChange && (this.api.onBLECharacteristicValueChange(this.value), this.values = !0), !this.states && this.api.onBLEConnectionStateChange && (this.api.onBLEConnectionStateChange(this.state), this.states = !0), r && !this.mtus && this.api.onBLEMTUChange && (this.api.onBLEMTUChange(this.mtu), this.mtus = !0); };
-        et.prototype.release = function (e) { this.reserved.delete(e), this.receivers.delete(e), !this.receivers.size && (this.values && this.api.offBLECharacteristicValueChange && (this.api.offBLECharacteristicValueChange(this.value), this.values = !1), this.states && this.api.offBLEConnectionStateChange && (this.api.offBLEConnectionStateChange(this.state), this.states = !1), this.mtus && this.api.offBLEMTUChange && (this.api.offBLEMTUChange(this.mtu), this.mtus = !1)); };
-        return et;
-    }()), Zt = new WeakMap;
-    function fi(i) { var e = Zt.get(i); return e || (e = new et(i), Zt.set(i, e)), e; }
+        st.prototype.reserve = function (e) { if (this.reserved.has(e))
+            throw new gi.BusyError("Device already has an open connection"); this.reserved.add(e); };
+        st.prototype.attach = function (e, t, r) { this.receivers.set(e, t), !this.values && this.api.onBLECharacteristicValueChange && (this.api.onBLECharacteristicValueChange(this.value), this.values = !0), !this.states && this.api.onBLEConnectionStateChange && (this.api.onBLEConnectionStateChange(this.state), this.states = !0), r && !this.mtus && this.api.onBLEMTUChange && (this.api.onBLEMTUChange(this.mtu), this.mtus = !0); };
+        st.prototype.release = function (e) { this.reserved.delete(e), this.receivers.delete(e), !this.receivers.size && (this.values && this.api.offBLECharacteristicValueChange && (this.api.offBLECharacteristicValueChange(this.value), this.values = !1), this.states && this.api.offBLEConnectionStateChange && (this.api.offBLEConnectionStateChange(this.state), this.states = !1), this.mtus && this.api.offBLEMTUChange && (this.api.offBLEMTUChange(this.mtu), this.mtus = !1)); };
+        return st;
+    }()), nr = new WeakMap;
+    function Ei(i) { var e = nr.get(i); return e || (e = new st(i), nr.set(i, e)), e; }
 });
-var me = y(function (oe) {
+var ge = y(function (ce) {
     "use strict";
-    Object.defineProperty(oe, "__esModule", { value: !0 });
-    oe.Broadcast = void 0;
-    oe.readable = er;
-    oe.writable = pi;
-    function er(i, e, t) {
+    Object.defineProperty(ce, "__esModule", { value: !0 });
+    ce.Broadcast = void 0;
+    ce.readable = or;
+    ce.writable = Ci;
+    function or(i, e, t) {
         var _a;
         if (t === void 0) { t = 1; }
         if (typeof globalThis.ReadableStream == "function")
             return new ReadableStream({ start: i, cancel: e }, { highWaterMark: t });
         var r = [], s = [], n = !1, o = !1, c, a = !1, d = { done: !0, value: void 0 }, l = { get desiredSize() { return t - r.length; }, enqueue: function (p) { if (n)
-                return; var b = s.shift(); b ? b.resolve({ done: !1, value: p }) : r.push(p); }, close: function () {
+                return; var g = s.shift(); g ? g.resolve({ done: !1, value: p }) : r.push(p); }, close: function () {
                 var e_4, _a;
                 n = !0;
                 try {
@@ -532,8 +599,8 @@ var me = y(function (oe) {
                 n = o = !0, c = p, r.length = 0;
                 try {
                     for (var _b = __values(s.splice(0)), _c = _b.next(); !_c.done; _c = _b.next()) {
-                        var b = _c.value;
-                        b.reject(p);
+                        var g = _c.value;
+                        g.reject(p);
                     }
                 }
                 catch (e_5_1) { e_5 = { error: e_5_1 }; }
@@ -569,15 +636,15 @@ var me = y(function (oe) {
                                 throw new TypeError("Reader released");
                             if (o)
                                 throw c;
-                            return [2, r.length ? { done: !1, value: r.shift() } : n ? d : new Promise(function (b, h) { return s.push({ resolve: b, reject: h }); })];
+                            return [2, r.length ? { done: !1, value: r.shift() } : n ? d : new Promise(function (g, h) { return s.push({ resolve: g, reject: h }); })];
                         }); });
                     }, cancel: f, releaseLock: function () {
                         var e_6, _a;
                         if (!p) {
                             try {
                                 for (var _b = __values(s.splice(0)), _c = _b.next(); !_c.done; _c = _b.next()) {
-                                    var b = _c.value;
-                                    b.reject(new TypeError("Reader released"));
+                                    var g = _c.value;
+                                    g.reject(new TypeError("Reader released"));
                                 }
                             }
                             catch (e_6_1) { e_6 = { error: e_6_1 }; }
@@ -589,7 +656,7 @@ var me = y(function (oe) {
                             }
                             p = !0, a = !1;
                         }
-                    } }; } }, _a[Symbol.asyncIterator] = function () { return __asyncGenerator(this, arguments, function _a() { var p, b; return __generator(this, function (_b) {
+                    } }; } }, _a[Symbol.asyncIterator] = function () { return __asyncGenerator(this, arguments, function _a() { var p, g; return __generator(this, function (_b) {
             switch (_b.label) {
                 case 0:
                     p = this.getReader();
@@ -599,11 +666,11 @@ var me = y(function (oe) {
                     _b.label = 2;
                 case 2: return [4, __await(p.read())];
                 case 3:
-                    b = _b.sent();
-                    if (!b.done) return [3, 5];
+                    g = _b.sent();
+                    if (!g.done) return [3, 5];
                     return [4, __await(void 0)];
                 case 4: return [2, _b.sent()];
-                case 5: return [4, __await(b.value)];
+                case 5: return [4, __await(g.value)];
                 case 6: return [4, _b.sent()];
                 case 7:
                     _b.sent();
@@ -625,25 +692,25 @@ var me = y(function (oe) {
         }
         return v;
     }
-    function pi(i, e) { if (typeof globalThis.WritableStream == "function")
+    function Ci(i, e) { if (typeof globalThis.WritableStream == "function")
         return new WritableStream({ write: i, close: e, abort: e }); var t = !1; return { get locked() { return t; }, close: e, abort: e, getWriter: function () { if (t)
             throw new TypeError("Stream is locked"); t = !0; var r = !1; return { ready: Promise.resolve(), write: function (s) { return r ? Promise.reject(new TypeError("Writer released")) : i(s); }, close: e, abort: e, releaseLock: function () { r || (t = !1), r = !0; } }; } }; }
-    var it = (function () {
-        function it(e) {
+    var ct = (function () {
+        function ct(e) {
             if (e === void 0) { e = function (t) { return t instanceof Uint8Array ? t.slice() : t; }; }
             u(this, "copy");
             u(this, "sinks", new Map);
             u(this, "ended", !1);
             this.copy = e;
         }
-        it.prototype.watch = function (e, t, r) {
+        ct.prototype.watch = function (e, t, r) {
             var _this = this;
             if (t === void 0) { t = 64; }
             var s = function () { };
-            return er(function (n) { s = function () { e == null || e.removeEventListener("abort", o), _this.sinks.delete(n); }; var o = function () { s(), n.close(); }; if (r !== void 0 && !(e != null && e.aborted) && n.enqueue(r), _this.ended || e != null && e.aborted)
+            return or(function (n) { s = function () { e == null || e.removeEventListener("abort", o), _this.sinks.delete(n); }; var o = function () { s(), n.close(); }; if (r !== void 0 && !(e != null && e.aborted) && n.enqueue(r), _this.ended || e != null && e.aborted)
                 return o(); _this.sinks.set(n, o), e == null || e.addEventListener("abort", o); }, function () { return s(); }, t);
         };
-        it.prototype.send = function (e) {
+        ct.prototype.send = function (e) {
             var e_7, _a;
             var t;
             try {
@@ -660,7 +727,7 @@ var me = y(function (oe) {
                 finally { if (e_7) throw e_7.error; }
             }
         };
-        it.prototype.close = function () {
+        ct.prototype.close = function () {
             var e_8, _a;
             this.ended = !0;
             try {
@@ -677,41 +744,38 @@ var me = y(function (oe) {
                 finally { if (e_8) throw e_8.error; }
             }
         };
-        return it;
+        return ct;
     }());
-    oe.Broadcast = it;
+    ce.Broadcast = ct;
 });
-var G = y(function (ce) {
+var J = y(function (ae) {
     "use strict";
-    Object.defineProperty(ce, "__esModule", { value: !0 });
-    ce.Wakeup = void 0;
-    ce.check = st;
-    ce.bounded = rr;
-    var tr = D();
-    function st(i, e) {
+    Object.defineProperty(ae, "__esModule", { value: !0 });
+    ae.Wakeup = void 0;
+    ae.check = ut;
+    ae.bounded = cr;
+    var at = D();
+    function ut(i, e) {
         if (e === void 0) { e = 1 / 0; }
-        var t;
-        if (i != null && i.aborted)
-            throw (t = i.reason) != null ? t : Object.assign(new Error("Aborted"), { name: "AbortError" });
-        if (Date.now() >= e)
-            throw new tr.TimeoutError("Mini-program operation timed out");
+        if ((0, at.throwIfAborted)(i), Date.now() >= e)
+            throw new at.TimeoutError("Mini-program operation timed out");
     }
-    function rr(i, e, t) {
+    function cr(i, e, t) {
         if (t === void 0) { t = 1 / 0; }
-        return new Promise(function (r, s) { st(e, t); var n; function o() { clearTimeout(n), e == null || e.removeEventListener("abort", c); } function c() { o(); try {
-            st(e);
+        return new Promise(function (r, s) { ut(e, t); var n; function o() { clearTimeout(n), e == null || e.removeEventListener("abort", c); } function c() { o(); try {
+            ut(e);
         }
         catch (a) {
             s(a);
             return;
-        } s(new tr.TimeoutError("Mini-program operation timed out")); } e == null || e.addEventListener("abort", c), Number.isFinite(t) && (n = setTimeout(c, t - Date.now())); try {
+        } s(new at.TimeoutError("Mini-program operation timed out")); } e == null || e.addEventListener("abort", c), Number.isFinite(t) && (n = setTimeout(c, t - Date.now())); try {
             i().then(r, s).then(o);
         }
         catch (a) {
             o(), s(a);
         } });
     }
-    var nt = (function () {
+    var dt = (function () {
         function class_1() {
             u(this, "waits", new Set);
         }
@@ -740,7 +804,7 @@ var G = y(function (ce) {
                     switch (_a.label) {
                         case 0:
                             _a.trys.push([0, , 2, 3]);
-                            return [4, rr(function () { return new Promise(function (s) { r = s, _this.waits.add(s); }); }, e, t)];
+                            return [4, cr(function () { return new Promise(function (s) { r = s, _this.waits.add(s); }); }, e, t)];
                         case 1:
                             _a.sent();
                             return [3, 3];
@@ -754,13 +818,13 @@ var G = y(function (ce) {
         };
         return class_1;
     }());
-    ce.Wakeup = nt;
+    ae.Wakeup = dt;
 });
-var ut = y(function (Fe) {
+var pt = y(function (He) {
     "use strict";
-    Object.defineProperty(Fe, "__esModule", { value: !0 });
-    Fe.MiniAppBleChannel = void 0;
-    var ot = D(), ye = se(), W = Ke(), J = ne(), ir = rt(), ct = me(), x = G(), sr, wi = (sr = Symbol.asyncDispose) != null ? sr : Symbol.for("Symbol.asyncDispose"), at = (function () {
+    Object.defineProperty(He, "__esModule", { value: !0 });
+    He.MiniAppBleChannel = void 0;
+    var lt = D(), Ee = ne(), Q = tt(), X = oe(), ar = ot(), ht = ge(), N = J(), ur, _i = (ur = Symbol.asyncDispose) != null ? ur : Symbol.for("Symbol.asyncDispose"), ft = (function () {
         function class_2(e, t, r, s, n) {
             var _this = this;
             u(this, "api");
@@ -770,19 +834,19 @@ var ut = y(function (Fe) {
             u(this, "android");
             u(this, "status", "connected");
             u(this, "ring");
-            u(this, "data", new ct.Broadcast);
-            u(this, "states", new ct.Broadcast);
-            u(this, "reads", new x.Wakeup);
-            u(this, "permits", new x.Wakeup);
+            u(this, "data", new ht.Broadcast);
+            u(this, "states", new ht.Broadcast);
+            u(this, "reads", new N.Wakeup);
+            u(this, "permits", new N.Wakeup);
             u(this, "ivt", { credits: 0, mtu: void 0 });
             u(this, "custom");
-            u(this, "linkPayload", 20);
+            u(this, "linkPayload");
             u(this, "mtuEvents", 0);
             u(this, "writes", Promise.resolve());
             u(this, "closing");
             u(this, "writable");
             var o, c;
-            this.api = e, this.deviceId = t, this.ep = r, this.handles = s, this.android = n, this.ring = new J.Ring((o = r.ringCapacity) != null ? o : 65536), r.overrideChunkSize !== void 0 && (0, J.size)(r.overrideChunkSize, 1), this.configureFlow((c = r.customFlow) != null ? c : null), this.writable = (0, ct.writable)(function (a) { return _this.write(a); }, function () { return _this.close(); });
+            this.api = e, this.deviceId = t, this.ep = r, this.handles = s, this.android = n, this.ring = new X.Ring((o = r.ringCapacity) != null ? o : 65536), r.overrideChunkSize !== void 0 && (0, X.size)(r.overrideChunkSize, 1), this.configureFlow((c = r.customFlow) != null ? c : null), this.writable = (0, ht.writable)(function (a) { return _this.write(a); }, function () { return _this.close(); });
         }
         Object.defineProperty(class_2.prototype, "state", {
             get: function () { return this.status; },
@@ -791,7 +855,7 @@ var ut = y(function (Fe) {
         });
         class_2.prototype.address = function (e) { return { deviceId: this.deviceId, serviceId: this.handles.serviceId, characteristicId: e }; };
         class_2.prototype.connected = function () { if (this.state !== "connected")
-            throw new ot.DisconnectedError("BLE device disconnected"); };
+            throw new lt.DisconnectedError("BLE device disconnected"); };
         class_2.prototype.start = function (e, t) {
             return __awaiter(this, void 0, void 0, function () {
                 var n, o_2, c, a, _a, r, s, _loop_3, this_1, _b, _c, o, e_10_1;
@@ -800,9 +864,9 @@ var ut = y(function (Fe) {
                 return __generator(this, function (_f) {
                     switch (_f.label) {
                         case 0:
-                            if (!((0, ir.router)(this.api).attach(this.deviceId, this, this.android), this.android && this.api.setBLEMTU)) return [3, 2];
+                            if (!((0, ar.router)(this.api).attach(this.deviceId, this, this.android), this.android && this.api.setBLEMTU)) return [3, 2];
                             o_2 = Math.max(23, Math.min(512, Math.round(e) || 247)), c = this.mtuEvents;
-                            return [4, t(function () { return (0, ye.call)(_this.api, "setBLEMTU", { deviceId: _this.deviceId, mtu: o_2 }).catch(function () { return null; }); })];
+                            return [4, t(function () { return (0, Ee.call)(_this.api, "setBLEMTU", { deviceId: _this.deviceId, mtu: o_2 }).catch(function () { return null; }); })];
                         case 1:
                             a = _f.sent();
                             a && this.mtuEvents === c && this.mtu((n = a.mtu) != null ? n : o_2);
@@ -817,7 +881,7 @@ var ut = y(function (Fe) {
                                             this_1.connected();
                                             _g = o;
                                             if (!_g) return [3, 2];
-                                            return [4, t(function () { return (0, ye.call)(_this.api, "notifyBLECharacteristicValueChange", __assign(__assign({}, _this.address(o)), { state: !0 })); })];
+                                            return [4, t(function () { return (0, Ee.call)(_this.api, "notifyBLECharacteristicValueChange", __assign(__assign({}, _this.address(o)), { state: !0 })); })];
                                         case 1:
                                             _g = (_h.sent());
                                             _h.label = 2;
@@ -831,7 +895,7 @@ var ut = y(function (Fe) {
                             _f.label = 3;
                         case 3:
                             _f.trys.push([3, 8, 9, 10]);
-                            _b = __values(new Set([r == null ? void 0 : r.uuid, s && (0, W.notifies)(s) ? s.uuid : void 0])), _c = _b.next();
+                            _b = __values(new Set([r == null ? void 0 : r.uuid, s && (0, Q.notifies)(s) ? s.uuid : void 0])), _c = _b.next();
                             _f.label = 4;
                         case 4:
                             if (!!_c.done) return [3, 7];
@@ -862,8 +926,8 @@ var ut = y(function (Fe) {
             });
         };
         class_2.prototype.mtu = function (e) { this.android && Number.isInteger(e) && e >= 23 && (this.linkPayload = e - 3, this.mtuEvents++); };
-        class_2.prototype.value = function (e) { var o; if (this.state !== "connected" || (0, W.uuid)(e.serviceId) !== (0, W.uuid)(this.handles.serviceId))
-            return; var t = (0, W.uuid)(e.characteristicId), r = new Uint8Array(e.value), _a = this.handles, s = _a.flow, n = _a.input; if (s && t === (0, W.uuid)(s.uuid)) {
+        class_2.prototype.value = function (e) { var o; if (this.state !== "connected" || (0, Q.uuid)(e.serviceId) !== (0, Q.uuid)(this.handles.serviceId))
+            return; var t = (0, Q.uuid)(e.characteristicId), r = new Uint8Array(e.value), _a = this.handles, s = _a.flow, n = _a.input; if (s && t === (0, Q.uuid)(s.uuid)) {
             r[0] === 1 && r.length >= 2 && (this.ivt.credits += r[1]), r[0] === 2 && r.length >= 3 && (this.ivt.mtu = r[1] | r[2] << 8 || void 0);
             var c = this.custom;
             if (c)
@@ -875,9 +939,9 @@ var ut = y(function (Fe) {
                     this.close().catch(function () { });
                 }
             this.permits.wake();
-        } n && t === (0, W.uuid)(n.uuid) && r.length && (this.ring.append(r), this.data.send(r), this.reads.wake()); };
+        } n && t === (0, Q.uuid)(n.uuid) && r.length && (this.ring.append(r), this.data.send(r), this.reads.wake()); };
         class_2.prototype.mode = function (e) { var t = !e || e === "default" ? this.ep.writeMode : e; return (!t || t === "default") && (t = this.custom ? "custom-flow" : this.handles.ivt ? "ivt-ff03" : "chunked"), t === "ivt-ff03" && !this.handles.flow ? "chunked" : t; };
-        class_2.prototype.packetSize = function (e) { var r, s; var t = e === "ivt-ff03" ? this.ivt.mtu : e === "custom-flow" ? (r = this.custom) == null ? void 0 : r.mtu : void 0; return Math.min((s = this.ep.overrideChunkSize) != null ? s : 1 / 0, this.linkPayload, t != null ? t : 1 / 0); };
+        class_2.prototype.packetSize = function (e) { var s, n, o, c, a; var t = e === "ivt-ff03" ? this.ivt.mtu : e === "custom-flow" ? (s = this.custom) == null ? void 0 : s.mtu : void 0, r = (c = (o = (n = this.linkPayload) != null ? n : this.ep.overrideChunkSize) != null ? o : t) != null ? c : 20; return Math.min(r, (a = this.ep.overrideChunkSize) != null ? a : 1 / 0, t != null ? t : 1 / 0); };
         Object.defineProperty(class_2.prototype, "maxPacketSize", {
             get: function () { return this.packetSize(this.mode()); },
             enumerable: false,
@@ -885,44 +949,56 @@ var ut = y(function (Fe) {
         });
         class_2.prototype.write = function (e, _a) {
             var _this = this;
-            var _b = _a === void 0 ? {} : _a, t = _b.mode, r = _b.signal;
-            var s = this.writes.then(function () { return _this.send(e, _this.mode(t), r); });
-            return this.writes = s.catch(function () { }), (0, x.bounded)(function () { return s; }, r);
+            var _b = _a === void 0 ? {} : _a, t = _b.mode, r = _b.signal, _c = _b.writeType, s = _c === void 0 ? this.ep.writeType : _c;
+            var n = this.writes.then(function () { return (_this.connected(), (0, N.check)(r), t === "passthrough" ? _this.writePacket(e, s) : _this.send(e, _this.mode(t), s, r)); });
+            return this.writes = n.catch(function () { }), (0, N.bounded)(function () { return n; }, r);
         };
-        class_2.prototype.send = function (e, t, r) {
-            return __awaiter(this, void 0, void 0, function () { var n, s, o, c, a, d, l, f_1; return __generator(this, function (_a) {
+        class_2.prototype.writePacket = function (e, t) {
+            return __awaiter(this, void 0, void 0, function () { var r, s; return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
-                        if (this.connected(), (0, x.check)(r), t === "single-packet" && e.length > this.packetSize(t))
-                            throw new ot.PacketTooBigError("Payload exceeds MTU");
-                        s = 0;
+                        r = e.byteOffset === 0 && e.byteLength === e.buffer.byteLength && e.buffer instanceof ArrayBuffer ? e.buffer : e.slice().buffer, s = t != null ? t : this.ep.writeWithResponse === !1 ? "writeNoResponse" : "omit";
+                        return [4, (0, Ee.call)(this.api, "writeBLECharacteristicValue", __assign(__assign(__assign({}, this.address(this.handles.write.uuid)), { value: r }), s !== "omit" && { writeType: s }))];
+                    case 1:
+                        _a.sent();
+                        return [2];
+                }
+            }); });
+        };
+        class_2.prototype.send = function (e, t, r, s) {
+            return __awaiter(this, void 0, void 0, function () { var n, o, c, a_2; return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        if (t === "single-packet" && e.length > this.packetSize(t))
+                            throw new lt.PacketTooBigError("Payload exceeds MTU");
+                        n = 0;
                         _a.label = 1;
                     case 1:
-                        if (!(s < e.length)) return [3, 9];
-                        this.connected(), (0, x.check)(r);
+                        if (!(n < e.length)) return [3, 9];
+                        this.connected(), (0, N.check)(s);
                         o = t === "ivt-ff03" ? this.ivt : t === "custom-flow" ? this.custom : void 0;
                         if (t === "custom-flow" && !o)
-                            throw new ot.UnsupportedError("Custom flow is not configured");
+                            throw new lt.UnsupportedError("Custom flow is not configured");
                         if (!(o && o.credits <= 0)) return [3, 3];
-                        return [4, this.permits.wait(r)];
+                        return [4, this.permits.wait(s)];
                     case 2:
                         _a.sent();
                         return [3, 8];
                     case 3:
-                        c = e.subarray(s, s + this.packetSize(t)), a = c.byteOffset === 0 && c.byteLength === c.buffer.byteLength && c.buffer instanceof ArrayBuffer ? c.buffer : c.slice().buffer, d = this.handles.write, l = (n = this.ep.writeWithResponse) != null ? n : !(0, W.noResponse)(d);
+                        c = e.subarray(n, n + this.packetSize(t));
                         o && o.credits--;
                         _a.label = 4;
                     case 4:
                         _a.trys.push([4, 6, , 7]);
-                        return [4, (0, ye.call)(this.api, "writeBLECharacteristicValue", __assign(__assign({}, this.address(d.uuid)), { value: a, writeType: l ? "write" : "writeNoResponse" }))];
+                        return [4, this.writePacket(c, r)];
                     case 5:
                         _a.sent();
                         return [3, 7];
                     case 6:
-                        f_1 = _a.sent();
-                        throw o && o.credits++, f_1;
+                        a_2 = _a.sent();
+                        throw o && o.credits++, a_2;
                     case 7:
-                        s += c.length;
+                        n += c.length;
                         _a.label = 8;
                     case 8: return [3, 1];
                     case 9: return [2];
@@ -936,7 +1012,7 @@ var ut = y(function (Fe) {
                 return __generator(this, function (_a) {
                     switch (_a.label) {
                         case 0:
-                            (0, x.check)(r), (0, J.size)(e);
+                            (0, N.check)(r), (0, X.size)(e);
                             s = !0;
                             _loop_4 = function () {
                                 var n, _b;
@@ -945,9 +1021,9 @@ var ut = y(function (Fe) {
                                         case 0:
                                             this_2.connected();
                                             n = this_2.handles.input;
-                                            if (!(s && (n != null && n.properties.read) && !(0, W.notifies)(n))) return [3, 2];
+                                            if (!(s && (n != null && n.properties.read) && !(0, Q.notifies)(n))) return [3, 2];
                                             s = !1;
-                                            return [4, (0, x.bounded)(function () { return (0, ye.call)(_this.api, "readBLECharacteristicValue", _this.address(n.uuid)); }, r, t)];
+                                            return [4, (0, N.bounded)(function () { return (0, Ee.call)(_this.api, "readBLECharacteristicValue", _this.address(n.uuid)); }, r, t)];
                                         case 1:
                                             _b = (_c.sent());
                                             return [3, 4];
@@ -987,7 +1063,7 @@ var ut = y(function (Fe) {
                 return __generator(this, function (_d) {
                     switch (_d.label) {
                         case 0:
-                            s = new Uint8Array((0, J.size)(e)), n = Date.now() + t;
+                            s = new Uint8Array((0, X.size)(e)), n = Date.now() + t;
                             o = 0;
                             _d.label = 1;
                         case 1:
@@ -1019,60 +1095,60 @@ var ut = y(function (Fe) {
         };
         class_2.prototype.watch = function (_a) {
             var _b = _a === void 0 ? {} : _a, e = _b.signal, _c = _b.queueCapacity, t = _c === void 0 ? 64 : _c;
-            return this.data.watch(e, (0, J.size)(t, 1));
+            return this.data.watch(e, (0, X.size)(t, 1));
         };
         class_2.prototype.watchState = function (_a) {
             var _b = _a === void 0 ? {} : _a, e = _b.signal;
             return this.states.watch(e, 8, this.state);
         };
-        class_2.prototype.configureFlow = function (e) { this.custom = e ? { config: e, credits: (0, J.size)(e.initialCredits), mtu: e.initialMtu === void 0 ? void 0 : (0, J.size)(e.initialMtu, 1) } : void 0, this.permits.wake(); };
+        class_2.prototype.configureFlow = function (e) { this.custom = e ? { config: e, credits: (0, X.size)(e.initialCredits), mtu: e.initialMtu === void 0 ? void 0 : (0, X.size)(e.initialMtu, 1) } : void 0, this.permits.wake(); };
         class_2.prototype.setCustomFlow = function (e_11) {
             return __awaiter(this, arguments, void 0, function (e, _a) {
                 var _b = _a === void 0 ? {} : _a, t = _b.signal;
                 return __generator(this, function (_c) {
-                    (0, x.check)(t), this.connected(), this.configureFlow(e);
+                    (0, N.check)(t), this.connected(), this.configureFlow(e);
                     return [2];
                 });
             });
         };
-        class_2.prototype.disconnected = function () { this.status !== "disconnected" && (this.status = "disconnected", (0, ir.router)(this.api).release(this.deviceId), this.states.send(this.status), this.states.close(), this.data.close(), this.reads.wake(), this.permits.wake()); };
+        class_2.prototype.disconnected = function () { this.status !== "disconnected" && (this.status = "disconnected", (0, ar.router)(this.api).release(this.deviceId), this.states.send(this.status), this.states.close(), this.data.close(), this.reads.wake(), this.permits.wake()); };
         class_2.prototype.close = function () {
             var _this = this;
-            return this.closing ? this.closing : this.state === "disconnected" ? Promise.resolve() : (this.status = "disconnecting", this.states.send(this.status), this.reads.wake(), this.permits.wake(), this.closing = (0, ye.call)(this.api, "closeBLEConnection", { deviceId: this.deviceId }).then(function () { }).finally(function () { return _this.disconnected(); }), this.closing);
+            return this.closing ? this.closing : this.state === "disconnected" ? Promise.resolve() : (this.status = "disconnecting", this.states.send(this.status), this.reads.wake(), this.permits.wake(), this.closing = (0, Ee.call)(this.api, "closeBLEConnection", { deviceId: this.deviceId }).then(function () { }).finally(function () { return _this.disconnected(); }), this.closing);
         };
-        class_2.prototype[wi] = function () { return this.close(); };
+        class_2.prototype[_i] = function () { return this.close(); };
         return class_2;
     }());
-    Fe.MiniAppBleChannel = at;
+    He.MiniAppBleChannel = ft;
 });
-var dr = y(function (be) {
+var wr = y(function (Ce) {
     "use strict";
-    Object.defineProperty(be, "__esModule", { value: !0 });
-    be.devices = yi;
-    be.scan = ur;
-    be.discover = bi;
-    var vi = D(), ae = se(), mi = me(), nr = G();
-    function cr(i) { var o, c, a, d, l; var e = new Uint8Array((o = i.advertisData) != null ? o : new ArrayBuffer(0)), r = (c = (e.length >= 8 ? Array.from(e.subarray(2, 8), function (f) { return f.toString(16).padStart(2, "0"); }).join("") : /^(?:[\da-f]{12}|(?:[\da-f]{2}:){5}[\da-f]{2})$/i.test(i.deviceId) ? i.deviceId.replace(/:/g, "") : "").toUpperCase().match(/../g)) == null ? void 0 : c.join(":"), s = (a = i.advertisServiceUUIDs) != null ? a : [], n = { kind: "ble", rssi: (d = i.RSSI) != null ? d : 0, connectable: (l = i.connectable) != null ? l : !0, serviceUuids: s, advertisedServices: s, manufacturerData: e.length < 2 ? [] : [{ companyId: e[0] | e[1] << 8, data: e.slice(2) }] }; return __assign(__assign({ id: i.deviceId, deviceId: i.deviceId }, r && { macAddress: r }), { name: i.name || i.localName || "", transport: "ble", detail: n, toEndpoint: function () { return ({ transport: "ble", deviceId: i.deviceId }); } }); }
-    function ar(i) { return !(i != null && i.transport) || i.transport === "ble" || i.transport === "all"; }
-    function yi(i, e) {
+    Object.defineProperty(Ce, "__esModule", { value: !0 });
+    Ce.devices = Bi;
+    Ce.scan = pr;
+    Ce.discover = Di;
+    var Mi = D(), ue = ne(), Pi = ge(), dr = J();
+    function hr(i) { var o, c, a, d, l; var e = new Uint8Array((o = i.advertisData) != null ? o : new ArrayBuffer(0)), r = (c = (e.length >= 8 ? Array.from(e.subarray(2, 8), function (f) { return f.toString(16).padStart(2, "0"); }).join("") : /^(?:[\da-f]{12}|(?:[\da-f]{2}:){5}[\da-f]{2})$/i.test(i.deviceId) ? i.deviceId.replace(/:/g, "") : "").toUpperCase().match(/../g)) == null ? void 0 : c.join(":"), s = (a = i.advertisServiceUUIDs) != null ? a : [], n = { kind: "ble", rssi: (d = i.RSSI) != null ? d : 0, connectable: (l = i.connectable) != null ? l : !0, serviceUuids: s, advertisedServices: s, manufacturerData: e.length < 2 ? [] : [{ companyId: e[0] | e[1] << 8, data: e.slice(2) }] }; return __assign(__assign({ id: i.deviceId, deviceId: i.deviceId }, r && { macAddress: r }), { name: i.name || i.localName || "", transport: "ble", detail: n, toEndpoint: function () { return ({ transport: "ble", deviceId: i.deviceId }); } }); }
+    function fr(i) { return !(i != null && i.transport) || i.transport === "ble" || i.transport === "all"; }
+    function Bi(i, e) {
         return __awaiter(this, void 0, void 0, function () {
             var n, o, _a, t, r, s, _b, _c, c;
             var e_11, _d;
             return __generator(this, function (_f) {
                 switch (_f.label) {
                     case 0:
-                        if (!ar(e))
+                        if (!fr(e))
                             return [2, []];
-                        return [4, (0, nr.bounded)(function () { return (0, ae.adapter)(i); }, e == null ? void 0 : e.signal)];
+                        return [4, (0, dr.bounded)(function () { return (0, ue.adapter)(i); }, e == null ? void 0 : e.signal)];
                     case 1:
                         _f.sent();
-                        return [4, (0, nr.bounded)(function () { return Promise.all([i.getConnectedBluetoothDevices && (0, ae.call)(i, "getConnectedBluetoothDevices", { services: [] }), i.getBluetoothDevices && (0, ae.call)(i, "getBluetoothDevices", {})]); }, e == null ? void 0 : e.signal)];
+                        return [4, (0, dr.bounded)(function () { return Promise.all([i.getConnectedBluetoothDevices && (0, ue.call)(i, "getConnectedBluetoothDevices", { services: [] }), i.getBluetoothDevices && (0, ue.call)(i, "getBluetoothDevices", {})]); }, e == null ? void 0 : e.signal)];
                     case 2:
                         _a = __read.apply(void 0, [_f.sent(), 2]), t = _a[0], r = _a[1], s = new Map;
                         try {
                             for (_b = __values(__spreadArray(__spreadArray([], __read((n = t == null ? void 0 : t.devices) != null ? n : []), false), __read((o = r == null ? void 0 : r.devices) != null ? o : []), false)), _c = _b.next(); !_c.done; _c = _b.next()) {
                                 c = _c.value;
-                                s.set(c.deviceId, cr(c));
+                                s.set(c.deviceId, hr(c));
                             }
                         }
                         catch (e_11_1) { e_11 = { error: e_11_1 }; }
@@ -1087,7 +1163,7 @@ var dr = y(function (be) {
             });
         });
     }
-    var dt = (function () {
+    var wt = (function () {
         function class_3(e) {
             var _this = this;
             u(this, "api");
@@ -1121,16 +1197,16 @@ var dr = y(function (be) {
                     case 0:
                         _a = !(!this.subscribers.has(e) || this.active);
                         if (!_a) return [3, 2];
-                        return [4, (0, ae.adapter)(this.api)];
+                        return [4, (0, ue.adapter)(this.api)];
                     case 1:
                         _a = (_b.sent(), !!this.subscribers.has(e));
                         _b.label = 2;
                     case 2:
                         if (!_a) return [3, 4];
                         if (!this.api.onBluetoothDeviceFound)
-                            throw new vi.UnsupportedError("Discovery events unavailable");
+                            throw new Mi.UnsupportedError("Discovery events unavailable");
                         this.listening || (this.api.onBluetoothDeviceFound(this.receive), this.listening = !0), this.active = !0;
-                        return [4, (0, ae.call)(this.api, "startBluetoothDevicesDiscovery", { allowDuplicatesKey: !1, interval: 0, services: [] })];
+                        return [4, (0, ue.call)(this.api, "startBluetoothDevicesDiscovery", { allowDuplicatesKey: !1, interval: 0, services: [] })];
                     case 3:
                         _b.sent();
                         _b.label = 4;
@@ -1200,7 +1276,7 @@ var dr = y(function (be) {
                             _a = !(!this.active && !e);
                             if (!_a) return [3, 2];
                             this.active = !1;
-                            return [4, (0, ae.call)(this.api, "stopBluetoothDevicesDiscovery", {}).catch(function () { })];
+                            return [4, (0, ue.call)(this.api, "stopBluetoothDevicesDiscovery", {}).catch(function () { })];
                         case 1:
                             _a = (_b.sent());
                             _b.label = 2;
@@ -1212,16 +1288,16 @@ var dr = y(function (be) {
             });
         };
         return class_3;
-    }()), or = new WeakMap;
-    function ur(i) { var e = or.get(i); return e || (e = new dt(i), or.set(i, e)), e; }
-    function bi(i, e, t) { var r = ur(i), s = function () { }; return (0, mi.readable)(function (n) { var o = t == null ? void 0 : t.signal; if (o != null && o.aborted || !ar(t))
+    }()), lr = new WeakMap;
+    function pr(i) { var e = lr.get(i); return e || (e = new wt(i), lr.set(i, e)), e; }
+    function Di(i, e, t) { var r = pr(i), s = function () { }; return (0, Pi.readable)(function (n) { var o = t == null ? void 0 : t.signal; if (o != null && o.aborted || !fr(t))
         return n.close(); var c = { found: function (d) {
             var e_15, _a;
             try {
                 try {
                     for (var d_1 = __values(d), d_1_1 = d_1.next(); !d_1_1.done; d_1_1 = d_1.next()) {
                         var l = d_1_1.value;
-                        var f = cr(l);
+                        var f = hr(l);
                         !f.name && e.allowUnnamedDevices === !1 || t != null && t.filter && !t.filter(f) || n.enqueue(f);
                     }
                 }
@@ -1238,34 +1314,34 @@ var dr = y(function (be) {
             }
         }, end: function (d) { s(), d !== void 0 ? n.error(d) : n.close(); } }, a = function () { return c.end(); }; s = function () { return (o == null || o.removeEventListener("abort", a), r.remove(c)); }, o == null || o.addEventListener("abort", a), r.add(c); }, function () { return s(); }); }
 });
-var ft = y(function (ue) {
+var bt = y(function (de) {
     "use strict";
-    Object.defineProperty(ue, "__esModule", { value: !0 });
-    ue.NetChannel = void 0;
-    ue.address = Ei;
-    ue.exactBuffer = hr;
-    var ge = D(), lt = V(), N = ne(), ze = me(), Q = G(), lr, gi = (lr = Symbol.asyncDispose) != null ? lr : Symbol.for("Symbol.asyncDispose");
-    function Ei(i, e) { if (!(i != null && i.trim()) || !Number.isInteger(e) || e < 1 || e > 65535)
-        throw new ge.InvalidArgumentError("A host and a valid destination port are required"); }
-    function hr(i) { return i.buffer instanceof ArrayBuffer && i.byteOffset === 0 && i.byteLength === i.buffer.byteLength ? i.buffer : new Uint8Array(i).buffer; }
-    var ht = (function () {
+    Object.defineProperty(de, "__esModule", { value: !0 });
+    de.NetChannel = void 0;
+    de.address = Li;
+    de.exactBuffer = mr;
+    var _e = D(), vt = $(), x = oe(), Ve = ge(), K = J(), vr, Si = (vr = Symbol.asyncDispose) != null ? vr : Symbol.for("Symbol.asyncDispose");
+    function Li(i, e) { if (!(i != null && i.trim()) || !Number.isInteger(e) || e < 1 || e > 65535)
+        throw new _e.InvalidArgumentError("A host and a valid destination port are required"); }
+    function mr(i) { return i.buffer instanceof ArrayBuffer && i.byteOffset === 0 && i.byteLength === i.buffer.byteLength ? i.buffer : new Uint8Array(i).buffer; }
+    var mt = (function () {
         function class_4(e, t, r, s, n) {
             var _this = this;
             u(this, "socket");
             u(this, "limit");
             u(this, "datagram");
             u(this, "status", "connecting");
-            u(this, "failure", new ge.DisconnectedError("Socket disconnected"));
+            u(this, "failure", new _e.DisconnectedError("Socket disconnected"));
             u(this, "ring");
-            u(this, "data", new ze.Broadcast);
-            u(this, "packets", new ze.Broadcast(function (e) { return ({ data: e.data.slice() }); }));
-            u(this, "states", new ze.Broadcast);
-            u(this, "reads", new Q.Wakeup);
-            u(this, "permits", new Q.Wakeup);
+            u(this, "data", new Ve.Broadcast);
+            u(this, "packets", new Ve.Broadcast(function (e) { return ({ data: e.data.slice() }); }));
+            u(this, "states", new Ve.Broadcast);
+            u(this, "reads", new K.Wakeup);
+            u(this, "permits", new K.Wakeup);
             u(this, "pending", new Set);
             u(this, "flow");
             u(this, "writes", Promise.resolve());
-            u(this, "writable", (0, ze.writable)(function (e) { return _this.write(e); }, function () { return _this.close(); }));
+            u(this, "writable", (0, Ve.writable)(function (e) { return _this.write(e); }, function () { return _this.close(); }));
             u(this, "onMessage", function (_a) {
                 var e = _a.message;
                 var r;
@@ -1275,13 +1351,13 @@ var ft = y(function (ue) {
                 if (_this.ring.append(t), _this.data.send(t), _this.packets.send({ data: t }), _this.reads.wake(), !!_this.flow)
                     try {
                         var s_1 = _this.flow.config.parsePacket(t);
-                        _this.flow.credits = Math.max(0, _this.flow.credits + ((r = s_1.creditDelta) != null ? r : 0)), s_1.newMtu !== void 0 && (_this.flow.mtu = (0, N.size)(s_1.newMtu, 1)), _this.permits.wake();
+                        _this.flow.credits = Math.max(0, _this.flow.credits + ((r = s_1.creditDelta) != null ? r : 0)), s_1.newMtu !== void 0 && (_this.flow.mtu = (0, x.size)(s_1.newMtu, 1)), _this.permits.wake();
                     }
                     catch (s) {
                         _this.onError(s);
                     }
             });
-            u(this, "onError", function (e) { _this.failure = (0, lt.netError)(e), _this.close().catch(function () { }); });
+            u(this, "onError", function (e) { _this.failure = (0, vt.netError)(e), _this.close().catch(function () { }); });
             u(this, "onClose", function () {
                 var e_16, _a;
                 var e, t, r, s, n, o;
@@ -1303,7 +1379,7 @@ var ft = y(function (ue) {
                     _this.pending.clear();
                 }
             });
-            this.socket = e, this.limit = r, this.datagram = s, this.ring = new N.Ring(t != null ? t : 65536), this.configure(n != null ? n : null);
+            this.socket = e, this.limit = r, this.datagram = s, this.ring = new x.Ring(t != null ? t : 65536), this.configure(n != null ? n : null);
         }
         class_4.prototype.listen = function () { this.socket.onError(this.onError), this.socket.onClose(this.onClose), this.socket.onMessage(this.onMessage); };
         class_4.prototype.connected = function () { if (this.status === "disconnected")
@@ -1326,12 +1402,12 @@ var ft = y(function (ue) {
         });
         class_4.prototype.ensureConnected = function () { if (this.status !== "connected")
             throw this.failure; };
-        class_4.prototype.configure = function (e) { this.flow = e ? { config: e, credits: (0, N.size)(e.initialCredits), mtu: e.initialMtu === void 0 ? void 0 : (0, N.size)(e.initialMtu, 1) } : void 0, this.permits.wake(); };
+        class_4.prototype.configure = function (e) { this.flow = e ? { config: e, credits: (0, x.size)(e.initialCredits), mtu: e.initialMtu === void 0 ? void 0 : (0, x.size)(e.initialMtu, 1) } : void 0, this.permits.wake(); };
         class_4.prototype.setCustomFlow = function (e_17) {
             return __awaiter(this, arguments, void 0, function (e, _a) {
                 var _b = _a === void 0 ? {} : _a, t = _b.signal;
                 return __generator(this, function (_c) {
-                    (0, Q.check)(t), this.ensureConnected(), this.configure(e);
+                    (0, K.check)(t), this.ensureConnected(), this.configure(e);
                     return [2];
                 });
             });
@@ -1340,7 +1416,7 @@ var ft = y(function (ue) {
             var _this = this;
             if (t === void 0) { t = {}; }
             var r = this.writes.then(function () { return _this.send(e, t); });
-            return this.writes = r.catch(function () { }), (0, Q.bounded)(function () { return r; }, t.signal);
+            return this.writes = r.catch(function () { }), (0, K.bounded)(function () { return r; }, t.signal);
         };
         class_4.prototype.send = function (e_17, _a) {
             return __awaiter(this, arguments, void 0, function (e, _b) {
@@ -1351,20 +1427,20 @@ var ft = y(function (ue) {
                     switch (_d.label) {
                         case 0:
                             if (r === "ivt-ff03")
-                                throw new ge.UnsupportedError("IVT flow requires BLE");
+                                throw new _e.UnsupportedError("IVT flow requires BLE");
                             s = 0;
                             _loop_5 = function () {
                                 var o, c, a, d_2;
                                 return __generator(this, function (_f) {
                                     switch (_f.label) {
                                         case 0:
-                                            (0, Q.check)(t), this_3.ensureConnected();
+                                            (0, K.check)(t), this_3.ensureConnected();
                                             o = r === "default" || r === "custom-flow" ? this_3.flow : void 0;
                                             if (!o && r === "custom-flow")
-                                                throw new ge.UnsupportedError("Custom flow is not configured");
+                                                throw new _e.UnsupportedError("Custom flow is not configured");
                                             c = Math.min(this_3.limit, (n = o == null ? void 0 : o.mtu) != null ? n : 1 / 0);
                                             if ((this_3.datagram || r === "single-packet") && e.length > c)
-                                                throw new ge.PacketTooBigError("Payload exceeds the packet limit");
+                                                throw new _e.PacketTooBigError("Payload exceeds the packet limit");
                                             if (!(o && o.credits <= 0)) return [3, 2];
                                             return [4, this_3.permits.wait(t)];
                                         case 1:
@@ -1377,14 +1453,14 @@ var ft = y(function (ue) {
                                         case 3:
                                             _f.trys.push([3, 5, , 6]);
                                             return [4, this_3.whileOpen(function () { return __awaiter(_this, void 0, void 0, function () { return __generator(this, function (_a) {
-                                                    return [2, this.transmit(hr(a))];
+                                                    return [2, this.transmit(mr(a))];
                                                 }); }); })];
                                         case 4:
                                             _f.sent();
                                             return [3, 6];
                                         case 5:
                                             d_2 = _f.sent();
-                                            throw o && o.credits++, (0, lt.netError)(d_2);
+                                            throw o && o.credits++, (0, vt.netError)(d_2);
                                         case 6:
                                             if (s += a.length, s === e.length)
                                                 return [2, { value: void 0 }];
@@ -1412,7 +1488,7 @@ var ft = y(function (ue) {
             return __awaiter(this, void 0, void 0, function () { return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
-                        (0, Q.check)(r), (0, N.size)(e);
+                        (0, K.check)(r), (0, x.size)(e);
                         _a.label = 1;
                     case 1:
                         if (!(e > 0 && !this.ring.length)) return [3, 4];
@@ -1438,8 +1514,8 @@ var ft = y(function (ue) {
                 return __generator(this, function (_d) {
                     switch (_d.label) {
                         case 0:
-                            (0, Q.check)(r);
-                            s = new Uint8Array((0, N.size)(e)), n = Date.now() + t;
+                            (0, K.check)(r);
+                            s = new Uint8Array((0, x.size)(e)), n = Date.now() + t;
                             o = 0;
                             _d.label = 1;
                         case 1:
@@ -1471,11 +1547,11 @@ var ft = y(function (ue) {
         };
         class_4.prototype.watch = function (_a) {
             var _b = _a === void 0 ? {} : _a, e = _b.signal, _c = _b.queueCapacity, t = _c === void 0 ? 64 : _c;
-            return this.data.watch(e, (0, N.size)(t, 1));
+            return this.data.watch(e, (0, x.size)(t, 1));
         };
         class_4.prototype.watchPackets = function (_a) {
             var _b = _a === void 0 ? {} : _a, e = _b.signal, _c = _b.queueCapacity, t = _c === void 0 ? 64 : _c;
-            return this.packets.watch(e, (0, N.size)(t, 1));
+            return this.packets.watch(e, (0, x.size)(t, 1));
         };
         class_4.prototype.watchState = function (_a) {
             var _b = _a === void 0 ? {} : _a, e = _b.signal;
@@ -1489,7 +1565,7 @@ var ft = y(function (ue) {
                         this.socket.close();
                     }
                     catch (e) {
-                        throw (0, lt.netError)(e);
+                        throw (0, vt.netError)(e);
                     }
                     finally {
                         this.onClose();
@@ -1498,18 +1574,18 @@ var ft = y(function (ue) {
                 return [2];
             }); });
         };
-        class_4.prototype[gi] = function () { return this.close(); };
+        class_4.prototype[Si] = function () { return this.close(); };
         return class_4;
     }());
-    ue.NetChannel = ht;
+    de.NetChannel = mt;
 });
-var gt = y(function (He) {
+var Pt = y(function ($e) {
     "use strict";
-    Object.defineProperty(He, "__esModule", { value: !0 });
-    He.MiniAppWifiHotspot = void 0;
-    var X = D(), pt = se(), fr = V(), wt = ne(), I = G();
-    function Ee(i, e, t) { var r = i[e]; return r ? (0, fr.invoke)(function (s, n) { return r.call(i, __assign(__assign({}, t), { success: s, fail: n })); }, fr.netError) : Promise.reject(new X.UnsupportedError("Host does not implement ".concat(e))); }
-    var yt = (function () {
+    Object.defineProperty($e, "__esModule", { value: !0 });
+    $e.MiniAppWifiHotspot = void 0;
+    var q = D(), yt = ne(), br = $(), gt = oe(), I = J();
+    function Me(i, e, t) { var r = i[e]; return r ? (0, br.invoke)(function (s, n) { return r.call(i, __assign(__assign({}, t), { success: s, fail: n })); }, br.netError) : Promise.reject(new q.UnsupportedError("Host does not implement ".concat(e))); }
+    var _t = (function () {
         function class_5(e) {
             u(this, "api");
             u(this, "users", 0);
@@ -1525,7 +1601,7 @@ var gt = y(function (He) {
                         case 0:
                             _a = this.users;
                             if (_a) return [3, 2];
-                            return [4, Ee(this.api, "startWifi", {})];
+                            return [4, Me(this.api, "startWifi", {})];
                         case 1:
                             _a = (_b.sent());
                             _b.label = 2;
@@ -1538,7 +1614,7 @@ var gt = y(function (He) {
                         case 0:
                             _a = e && --this.users === 0;
                             if (!_a) return [3, 2];
-                            return [4, Ee(this.api, "stopWifi", {})];
+                            return [4, Me(this.api, "stopWifi", {})];
                         case 1:
                             _a = (_b.sent());
                             _b.label = 2;
@@ -1549,34 +1625,51 @@ var gt = y(function (He) {
                 }); }); }); } };
         };
         return class_5;
-    }()), pr = new WeakMap;
-    function vt(i) { var e = pr.get(i); return e || (e = new yt(i), pr.set(i, e)), e.acquire(); }
-    function vr(i) { return __assign(__assign(__assign(__assign({ ssid: i.SSID }, i.BSSID !== void 0 && { bssid: i.BSSID }), i.secure !== void 0 && { secure: i.secure }), i.signalStrength !== void 0 && { signalStrength: i.signalStrength }), i.frequency !== void 0 && { frequency: i.frequency }); }
-    function mr(i) { return __assign(__assign(__assign(__assign({}, vr(i)), { binding: __assign({ bindWifi: !0 }, i.BSSID && { bssid: i.BSSID }) }), i.gatewayIp && { gatewayIp: i.gatewayIp }), i.localIp && { localIp: i.localIp }); }
-    function wr(i, e) {
+    }()), yr = new WeakMap;
+    function Et(i) { var e = yr.get(i); return e || (e = new _t(i), yr.set(i, e)), e.acquire(); }
+    function Er(i) { var s, n; var e = i.signalStrength, t = (s = i.RSSI) != null ? s : e === void 0 || !Number.isFinite(e) || e > 100 ? void 0 : e < 0 ? e : Math.round(e / 2 - 100), r = (n = i.seenTimestampMs) != null ? n : i.timestamp; return __assign(__assign(__assign(__assign(__assign(__assign(__assign({ ssid: i.SSID, band: (0, q.wifiBandFromFrequencyMhz)(i.frequency) }, t !== void 0 && Number.isFinite(t) && { rssiDbm: t }), r !== void 0 && Number.isSafeInteger(r) && r >= 0 && { seenTimestampMs: r }), i.BSSID !== void 0 && { bssid: i.BSSID }), i.security !== void 0 && { security: i.security }), i.secure !== void 0 && { secure: i.secure }), i.signalStrength !== void 0 && { signalStrength: i.signalStrength }), i.frequency !== void 0 && { frequency: i.frequency, frequencyMhz: i.frequency }); }
+    function Cr(i) { return __assign(__assign(__assign(__assign({}, Er(i)), { binding: __assign({ bindWifi: !0 }, i.BSSID && { bssid: i.BSSID }) }), i.gatewayIp && { gatewayIp: i.gatewayIp }), i.localIp && { localIp: i.localIp }); }
+    function gr(i, e) {
         return __awaiter(this, void 0, void 0, function () { var t, t_1; return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
                     _a.trys.push([0, 2, , 3]);
-                    return [4, Ee(i, "getConnectedWifi", e === void 0 ? {} : { partialInfo: e })];
+                    return [4, Me(i, "getConnectedWifi", e === void 0 ? {} : { partialInfo: e })];
                 case 1:
                     t = _a.sent();
-                    return [2, t.wifi ? mr(t.wifi) : null];
+                    return [2, t.wifi ? Cr(t.wifi) : null];
                 case 2:
                     t_1 = _a.sent();
-                    if (t_1 instanceof X.DisconnectedError)
+                    if (t_1 instanceof q.DisconnectedError)
                         return [2, null];
                     throw t_1;
                 case 3: return [2];
             }
         }); });
     }
-    var bt = (function () {
+    var Mt = (function () {
         function class_6(e) {
             if (e === void 0) { e = {}; }
             u(this, "config");
+            u(this, "pending", new Set);
             this.config = e;
         }
+        class_6.prototype.cancelConnect = function () {
+            var e_17, _a;
+            try {
+                for (var _b = __values(this.pending), _c = _b.next(); !_c.done; _c = _b.next()) {
+                    var e = _c.value;
+                    e.abort();
+                }
+            }
+            catch (e_17_1) { e_17 = { error: e_17_1 }; }
+            finally {
+                try {
+                    if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
+                }
+                finally { if (e_17) throw e_17.error; }
+            }
+        };
         class_6.prototype.scan = function () {
             return __awaiter(this, arguments, void 0, function (_a) {
                 var a, d, l, f, v, r, s, n, o, c;
@@ -1585,36 +1678,36 @@ var gt = y(function (He) {
                 return __generator(this, function (_d) {
                     switch (_d.label) {
                         case 0:
-                            r = (0, pt.host)(this.config), s = (f = (d = this.config.platform) != null ? d : (a = r.getDeviceInfo) == null ? void 0 : a.call(r).platform) != null ? f : (l = r.getSystemInfoSync) == null ? void 0 : l.call(r).platform;
+                            r = (0, yt.host)(this.config), s = (f = (d = this.config.platform) != null ? d : (a = r.getDeviceInfo) == null ? void 0 : a.call(r).platform) != null ? f : (l = r.getSystemInfoSync) == null ? void 0 : l.call(r).platform;
                             if ((s == null ? void 0 : s.toLowerCase()) === "ios")
-                                throw new X.UnsupportedError("iOS does not expose nearby Wi-Fi scans");
-                            n = Date.now() + (0, wt.size)(t);
+                                throw new q.UnsupportedError("iOS does not expose nearby Wi-Fi scans");
+                            n = Date.now() + (0, gt.size)(t);
                             (0, I.check)(e, n);
-                            o = vt(r);
+                            o = Et(r);
                             _d.label = 1;
                         case 1:
                             _d.trys.push([1, , 4, 6]);
                             return [4, (0, I.bounded)(function () { return o.ready; }, e, n)];
                         case 2:
                             _d.sent();
-                            return [4, (0, I.bounded)(function () { return __awaiter(_this, void 0, void 0, function () { var b, h; return __generator(this, function (_a) {
+                            return [4, (0, I.bounded)(function () { return __awaiter(_this, void 0, void 0, function () { var g, h; return __generator(this, function (_a) {
                                     switch (_a.label) {
                                         case 0:
-                                            b = new Promise(function (w) { var m; c = function (B) { return w(B.wifiList); }, (m = r.onGetWifiList) == null || m.call(r, c); });
-                                            return [4, Ee(r, "getWifiList", {})];
+                                            g = new Promise(function (w) { var b; c = function (B) { return w(B.wifiList); }, (b = r.onGetWifiList) == null || b.call(r, c); });
+                                            return [4, Me(r, "getWifiList", {})];
                                         case 1:
                                             h = _a.sent();
                                             if (h != null && h.wifiList)
                                                 return [2, h.wifiList];
                                             if (!r.onGetWifiList)
-                                                throw new X.UnsupportedError("Wi-Fi list events are unavailable");
-                                            return [2, b];
+                                                throw new q.UnsupportedError("Wi-Fi list events are unavailable");
+                                            return [2, g];
                                     }
                                 }); }); }, e, n)];
-                        case 3: return [2, (_d.sent()).map(vr)];
+                        case 3: return [2, (_d.sent()).map(Er)];
                         case 4:
                             c && ((v = r.offGetWifiList) == null || v.call(r, c));
-                            return [4, mt(o, e, n)];
+                            return [4, Ct(o, e, n)];
                         case 5:
                             _d.sent();
                             return [7];
@@ -1630,18 +1723,18 @@ var gt = y(function (He) {
                 return __generator(this, function (_d) {
                     switch (_d.label) {
                         case 0:
-                            r = (0, pt.host)(this.config), s = Date.now() + (0, wt.size)(t);
+                            r = (0, yt.host)(this.config), s = Date.now() + (0, gt.size)(t);
                             (0, I.check)(e, s);
-                            n = vt(r);
+                            n = Et(r);
                             _d.label = 1;
                         case 1:
                             _d.trys.push([1, , 4, 6]);
                             return [4, (0, I.bounded)(function () { return n.ready; }, e, s)];
                         case 2:
                             _d.sent();
-                            return [4, (0, I.bounded)(function () { return wr(r); }, e, s)];
+                            return [4, (0, I.bounded)(function () { return gr(r); }, e, s)];
                         case 3: return [2, _d.sent()];
-                        case 4: return [4, mt(n, e, s)];
+                        case 4: return [4, Ct(n, e, s)];
                         case 5:
                             _d.sent();
                             return [7];
@@ -1650,48 +1743,68 @@ var gt = y(function (He) {
                 });
             });
         };
-        class_6.prototype.connect = function (_a) {
+        class_6.prototype.connect = function (e) {
+            return __awaiter(this, void 0, void 0, function () { var t, r, s; return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        t = new AbortController, r = e.signal, s = function () { return t.abort(r == null ? void 0 : r.reason); };
+                        r != null && r.aborted && s(), r == null || r.addEventListener("abort", s, { once: !0 }), this.pending.add(t);
+                        _a.label = 1;
+                    case 1:
+                        _a.trys.push([1, , 3, 4]);
+                        return [4, this.join(__assign(__assign({}, e), { signal: t.signal }))];
+                    case 2: return [2, _a.sent()];
+                    case 3:
+                        this.pending.delete(t), r == null || r.removeEventListener("abort", s);
+                        return [7];
+                    case 4: return [2];
+                }
+            }); });
+        };
+        class_6.prototype.join = function (_a) {
             return __awaiter(this, arguments, void 0, function (_b) {
-                var o, c, a, d, l, _c, d_3;
-                var e = _b.ssid, t = _b.passphrase, r = _b.partialInfo, s = _b.signal, _d = _b.timeoutMs, n = _d === void 0 ? 3e4 : _d;
+                var c, a, d, l, f, _c, l_1;
+                var e = _b.ssid, t = _b.security, r = _b.passphrase, s = _b.partialInfo, n = _b.signal, _d = _b.timeoutMs, o = _d === void 0 ? 3e4 : _d;
                 return __generator(this, function (_f) {
                     switch (_f.label) {
                         case 0:
+                            if ((0, I.check)(n), t === "unsupported")
+                                throw new q.UnsupportedError("Unsupported Wi-Fi security");
                             if (typeof e != "string") {
                                 if (e.kind === "prefix")
-                                    throw new X.UnsupportedError("The host requires an exact SSID");
+                                    throw new q.UnsupportedError("The host requires an exact SSID");
                                 e = e.value;
                             }
                             if (!e)
-                                throw new X.InvalidArgumentError("A hotspot SSID is required");
-                            o = (0, pt.host)(this.config), c = Date.now() + (0, wt.size)(n);
-                            (0, I.check)(s, c);
-                            a = vt(o);
+                                throw new q.InvalidArgumentError("A hotspot SSID is required");
+                            c = (0, yt.host)(this.config), a = Date.now() + (0, gt.size)(o);
+                            (0, I.check)(n, a);
+                            d = Et(c);
                             _f.label = 1;
                         case 1:
                             _f.trys.push([1, 7, , 9]);
-                            return [4, (0, I.bounded)(function () { return a.ready; }, s, c)];
+                            return [4, (0, I.bounded)(function () { return d.ready; }, n, a)];
                         case 2:
                             _f.sent();
-                            return [4, (0, I.bounded)(function () { return Ee(o, "connectWifi", __assign({ SSID: e, password: t != null ? t : "" }, r !== void 0 && { partialInfo: r })); }, s, c)];
+                            return [4, (0, I.bounded)(function () { return Me(c, "connectWifi", __assign({ SSID: e, password: r != null ? r : "" }, s !== void 0 && { partialInfo: s })); }, n, a)];
                         case 3:
-                            d = _f.sent();
-                            if (!(d != null && d.wifi)) return [3, 4];
-                            _c = mr(d.wifi);
+                            l = _f.sent();
+                            if (!(l != null && l.wifi)) return [3, 4];
+                            _c = Cr(l.wifi);
                             return [3, 6];
-                        case 4: return [4, (0, I.bounded)(function () { return wr(o, r); }, s, c)];
+                        case 4: return [4, (0, I.bounded)(function () { return gr(c, s); }, n, a)];
                         case 5:
                             _c = _f.sent();
                             _f.label = 6;
                         case 6:
-                            l = _c;
-                            if (!l)
-                                throw new X.DisconnectedError("No connected Wi-Fi network");
-                            return [2, { info: l, close: a.release }];
+                            f = _c;
+                            if (!f)
+                                throw new q.DisconnectedError("No connected Wi-Fi network");
+                            return [2, { info: f, close: d.release }];
                         case 7:
-                            d_3 = _f.sent();
-                            return [4, mt(a, s, c)];
-                        case 8: throw _f.sent(), d_3;
+                            l_1 = _f.sent();
+                            return [4, Ct(d, n, a)];
+                        case 8: throw _f.sent(), l_1;
                         case 9: return [2];
                     }
                 });
@@ -1699,8 +1812,8 @@ var gt = y(function (He) {
         };
         return class_6;
     }());
-    He.MiniAppWifiHotspot = bt;
-    function mt(i, e, t) {
+    $e.MiniAppWifiHotspot = Mt;
+    function Ct(i, e, t) {
         return __awaiter(this, void 0, void 0, function () { var r, _a; return __generator(this, function (_b) {
             switch (_b.label) {
                 case 0:
@@ -1719,30 +1832,30 @@ var gt = y(function (He) {
         }); });
     }
 });
-var $e = y(function (R) {
+var Je = y(function (F) {
     "use strict";
-    Object.defineProperty(R, "__esModule", { value: !0 });
-    R.MiniAppUdpDriver = R.MiniAppTcpDriver = void 0;
-    R.bindUdp = br;
-    R.udpSocket = gr;
-    var de = D(), _e = V(), Ve = ft(), _i = gt(), yr = ne(), Et = G();
-    function br(i, e, t) {
+    Object.defineProperty(F, "__esModule", { value: !0 });
+    F.MiniAppUdpDriver = F.MiniAppTcpDriver = void 0;
+    F.bindUdp = Mr;
+    F.udpSocket = Pr;
+    var le = D(), Pe = $(), Ge = bt(), Ai = Pt(), _r = oe(), Bt = J();
+    function Mr(i, e, t) {
         if (t === void 0) { t = !1; }
         var r;
         if (e !== void 0 && (!Number.isInteger(e) || e < 0 || e > 65535))
-            throw new de.InvalidArgumentError("Invalid local UDP port");
+            throw new le.InvalidArgumentError("Invalid local UDP port");
         if (i.bind(e) < 0)
-            throw new de.IoError("UDP bind failed");
+            throw new le.IoError("UDP bind failed");
         t && ((r = i.setBroadcast) == null || r.call(i, !0));
     }
-    function gr(i) { if (!i.createUDPSocket)
-        throw new de.UnsupportedError("Host does not implement createUDPSocket"); try {
+    function Pr(i) { if (!i.createUDPSocket)
+        throw new le.UnsupportedError("Host does not implement createUDPSocket"); try {
         return i.createUDPSocket();
     }
     catch (e) {
-        throw (0, _e.netError)(e);
+        throw (0, Pe.netError)(e);
     } }
-    var _t = (function (_super) {
+    var Dt = (function (_super) {
         __extends(i, _super);
         function i(t, r) {
             var _this = _super.call(this, t, r.ringCapacity, 65536, !1, r.customFlow) || this;
@@ -1752,20 +1865,20 @@ var $e = y(function (R) {
         }
         i.open = function (t_2, r_1) {
             return __awaiter(this, arguments, void 0, function (t, r, _a) {
-                var d, l, f, v, p, b, o, c, a, h_2, w, _b, h_1, _c;
+                var d, l, f, v, p, g, o, c, a, h_2, w, _b, h_1, _c;
                 var _d = _a === void 0 ? {} : _a, s = _d.signal, n = _d.platform;
                 return __generator(this, function (_f) {
                     switch (_f.label) {
                         case 0:
-                            (0, Ve.address)(r.host, r.port);
-                            o = Date.now() + (0, yr.size)((d = r.connectTimeoutMs) != null ? d : 5e3);
-                            if ((0, Et.check)(s, o), !t.createTCPSocket)
-                                throw new de.UnsupportedError("Host does not implement createTCPSocket");
+                            (0, Ge.address)(r.host, r.port);
+                            o = Date.now() + (0, _r.size)((d = r.connectTimeoutMs) != null ? d : 5e3);
+                            if ((0, Bt.check)(s, o), !t.createTCPSocket)
+                                throw new le.UnsupportedError("Host does not implement createTCPSocket");
                             try {
                                 c = t.createTCPSocket();
                             }
                             catch (h) {
-                                throw (0, _e.netError)(h);
+                                throw (0, Pe.netError)(h);
                             }
                             _f.label = 1;
                         case 1:
@@ -1773,7 +1886,7 @@ var $e = y(function (R) {
                             a = new i(c, r), a.listen();
                             h_2 = (f = r.bindWifi) != null ? f : (l = r.bind) == null ? void 0 : l.bindWifi;
                             if (!(h_2 && c.bindWifi)) return [3, 4];
-                            w = (b = n != null ? n : (v = t.getDeviceInfo) == null ? void 0 : v.call(t).platform) != null ? b : (p = t.getSystemInfoSync) == null ? void 0 : p.call(t).platform;
+                            w = (g = n != null ? n : (v = t.getDeviceInfo) == null ? void 0 : v.call(t).platform) != null ? g : (p = t.getSystemInfoSync) == null ? void 0 : p.call(t).platform;
                             _b = (w == null ? void 0 : w.toLowerCase()) !== "ios";
                             if (!_b) return [3, 3];
                             return [4, a.bind(t, r, o, s)];
@@ -1783,7 +1896,7 @@ var $e = y(function (R) {
                         case 3:
                             _b;
                             _f.label = 4;
-                        case 4: return [4, a.handshake(function (w) { return c.onConnect(w); }, function (w) { var m; return (m = c.offConnect) == null ? void 0 : m.call(c, w); }, function () { return c.connect(__assign({ address: r.host, port: r.port }, h_2 !== void 0 && { bindWifi: h_2 })); }, o, s)];
+                        case 4: return [4, a.handshake(function (w) { return c.onConnect(w); }, function (w) { var b; return (b = c.offConnect) == null ? void 0 : b.call(c, w); }, function () { return c.connect(__assign({ address: r.host, port: r.port }, h_2 !== void 0 && { bindWifi: h_2 })); }, o, s)];
                         case 5: return [2, (_f.sent(), a.connected(), a)];
                         case 6:
                             h_1 = _f.sent();
@@ -1795,30 +1908,30 @@ var $e = y(function (R) {
                         case 8:
                             _c = c.close();
                             _f.label = 9;
-                        case 9: throw _c, s != null && s.aborted ? h_1 : (0, _e.netError)(h_1);
+                        case 9: throw _c, s != null && s.aborted ? h_1 : (0, Pe.netError)(h_1);
                         case 10: return [2];
                     }
                 });
             });
         };
         i.prototype.bind = function (t, r, s, n) {
-            return __awaiter(this, void 0, void 0, function () { var a, o, c, d_4, l; return __generator(this, function (_a) {
+            return __awaiter(this, void 0, void 0, function () { var a, o, c, d_3, l; return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
                         o = this.tcp;
                         if (!o.onBindWifi)
-                            throw new de.UnsupportedError("Wi-Fi binding events are unavailable");
+                            throw new le.UnsupportedError("Wi-Fi binding events are unavailable");
                         c = (a = r.bind) == null ? void 0 : a.bssid;
                         if (!!c) return [3, 2];
-                        d_4 = new _i.MiniAppWifiHotspot({ api: t });
-                        return [4, this.whileOpen(function () { return d_4.currentNetwork(__assign(__assign({}, n && { signal: n }), { timeoutMs: Math.max(0, s - Date.now()) })); })];
+                        d_3 = new Ai.MiniAppWifiHotspot({ api: t });
+                        return [4, this.whileOpen(function () { return d_3.currentNetwork(__assign(__assign({}, n && { signal: n }), { timeoutMs: Math.max(0, s - Date.now()) })); })];
                     case 1:
                         l = _a.sent();
                         c = l == null ? void 0 : l.bssid;
                         _a.label = 2;
                     case 2:
                         if (!c)
-                            throw new _e.DeviceUnavailableError("The host did not report a connected BSSID");
+                            throw new Pe.DeviceUnavailableError("The host did not report a connected BSSID");
                         return [4, this.handshake(function (d) { return o.onBindWifi(d); }, function (d) { var l; return (l = o.offBindWifi) == null ? void 0 : l.call(o, d); }, function () { return o.bindWifi({ BSSID: c }); }, s, n)];
                     case 3:
                         _a.sent();
@@ -1834,7 +1947,7 @@ var $e = y(function (R) {
                     switch (_a.label) {
                         case 0:
                             _a.trys.push([0, , 2, 3]);
-                            return [4, (0, Et.bounded)(function () { return _this.whileOpen(function () { return new Promise(function (a, d) { var l; t(c = a), (l = s()) == null || l.then(a, d); }); }); }, o, n)];
+                            return [4, (0, Bt.bounded)(function () { return _this.whileOpen(function () { return new Promise(function (a, d) { var l; t(c = a), (l = s()) == null || l.then(a, d); }); }); }, o, n)];
                         case 1:
                             _a.sent();
                             return [3, 3];
@@ -1848,9 +1961,9 @@ var $e = y(function (R) {
         };
         i.prototype.transmit = function (t) { return this.tcp.write(t); };
         return i;
-    }(Ve.NetChannel));
-    R.MiniAppTcpDriver = _t;
-    var Ct = (function (_super) {
+    }(Ge.NetChannel));
+    F.MiniAppTcpDriver = Dt;
+    var St = (function (_super) {
         __extends(i, _super);
         function i(t, r, s) {
             var _this = _super.call(this, t, r.ringCapacity, s, !0, r.customFlow) || this;
@@ -1861,22 +1974,22 @@ var $e = y(function (R) {
         }
         i.open = function (t_2, r_1) {
             return __awaiter(this, arguments, void 0, function (t, r, _a) {
-                var a, n, o, c, d_5, _b;
+                var a, n, o, c, d_4, _b;
                 var _c = _a === void 0 ? {} : _a, s = _c.signal;
                 return __generator(this, function (_d) {
                     switch (_d.label) {
                         case 0:
-                            (0, Et.check)(s), (0, Ve.address)(r.remoteHost, r.remotePort);
-                            n = (0, yr.size)((a = r.maxDatagramSize) != null ? a : 1472, 1);
+                            (0, Bt.check)(s), (0, Ge.address)(r.remoteHost, r.remotePort);
+                            n = (0, _r.size)((a = r.maxDatagramSize) != null ? a : 1472, 1);
                             if (n > 65507)
-                                throw new de.InvalidArgumentError("UDP datagram size exceeds 65507 bytes");
-                            o = gr(t);
+                                throw new le.InvalidArgumentError("UDP datagram size exceeds 65507 bytes");
+                            o = Pr(t);
                             _d.label = 1;
                         case 1:
                             _d.trys.push([1, 2, , 6]);
-                            return [2, (c = new i(o, r, n), c.listen(), br(o, r.localPort, r.broadcast), c.connected(), c)];
+                            return [2, (c = new i(o, r, n), c.listen(), Mr(o, r.localPort, r.broadcast), c.connected(), c)];
                         case 2:
-                            d_5 = _d.sent();
+                            d_4 = _d.sent();
                             if (!c) return [3, 4];
                             return [4, c.close().catch(function () { })];
                         case 3:
@@ -1885,7 +1998,7 @@ var $e = y(function (R) {
                         case 4:
                             _b = o.close();
                             _d.label = 5;
-                        case 5: throw _b, (0, _e.netError)(d_5);
+                        case 5: throw _b, (0, Pe.netError)(d_4);
                         case 6: return [2];
                     }
                 });
@@ -1893,211 +2006,211 @@ var $e = y(function (R) {
         };
         i.prototype.transmit = function (t) { return this.udp.send({ address: this.ep.remoteHost, port: this.ep.remotePort, message: t }); };
         return i;
-    }(Ve.NetChannel));
-    R.MiniAppUdpDriver = Ct;
+    }(Ge.NetChannel));
+    F.MiniAppUdpDriver = St;
 });
-var Mr = y(function (Pt) {
+var Lr = y(function (At) {
     "use strict";
-    Object.defineProperty(Pt, "__esModule", { value: !0 });
-    Pt.discoverNet = Pi;
-    var Er = V(), K = D(), _r = ft(), Mt = $e(), Ci = ne(), Mi = me();
-    function Cr(i, e, t, r, s) { return { id: JSON.stringify([i, e]), name: null, transport: "net", detail: { kind: "net", host: i, port: e, protocol: t, rawProbeResponse: r }, toEndpoint: function () { return t === "tcp" ? __assign({ transport: "net", protocol: t, host: i, port: e }, s !== void 0 && { bindWifi: s }) : { transport: "net", protocol: t, remoteHost: i, remotePort: e }; } }; }
-    function Pi(i, _a) {
+    Object.defineProperty(At, "__esModule", { value: !0 });
+    At.discoverNet = Ui;
+    var Br = $(), Y = D(), Dr = bt(), Lt = Je(), ki = oe(), Ii = ge();
+    function Sr(i, e, t, r, s) { return { id: JSON.stringify([i, e]), name: null, transport: "net", detail: { kind: "net", host: i, port: e, protocol: t, rawProbeResponse: r }, toEndpoint: function () { return t === "tcp" ? __assign({ transport: "net", protocol: t, host: i, port: e }, s !== void 0 && { bindWifi: s }) : { transport: "net", protocol: t, remoteHost: i, remotePort: e }; } }; }
+    function Ui(i, _a) {
         var _b = _a.net, e = _b === void 0 ? {} : _b, t = _a.signal, r = _a.filter;
         var _c = e.udpProbes, s = _c === void 0 ? [] : _c, _d = e.tcpCandidates, n = _d === void 0 ? [] : _d, o = function () { };
-        return (0, Mi.readable)(function (c) {
-            var e_17, _a;
+        return (0, Ii.readable)(function (c) {
+            var e_18, _a;
             var M;
             if (t != null && t.aborted)
                 return c.close();
-            var a = new Map, d = new Set, l = [], f = !1, v = function (_) { f || (o(), _ === void 0 ? c.close() : c.error(_)); }, p = function () { return v(); };
+            var a = new Map, d = new Set, l = [], f = !1, v = function (C) { f || (o(), C === void 0 ? c.close() : c.error(C)); }, p = function () { return v(); };
             o = function () {
-                var e_18, _a;
+                var e_19, _a;
                 if (!f) {
                     f = !0, t == null || t.removeEventListener("abort", p);
                     try {
                         for (var _b = __values(l.reverse()), _c = _b.next(); !_c.done; _c = _b.next()) {
-                            var _ = _c.value;
-                            _();
+                            var C = _c.value;
+                            C();
                         }
                     }
-                    catch (e_18_1) { e_18 = { error: e_18_1 }; }
+                    catch (e_19_1) { e_19 = { error: e_19_1 }; }
                     finally {
                         try {
                             if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
                         }
-                        finally { if (e_18) throw e_18.error; }
+                        finally { if (e_19) throw e_19.error; }
                     }
                 }
             }, t == null || t.addEventListener("abort", p);
-            var b = function (_) { f || d.has(_.id) || r && !r(_) || (d.add(_.id), c.enqueue(_)); }, h = function (_a) {
-                var _ = _a.message, j = _a.remoteInfo;
-                if (!(!j || f))
+            var g = function (C) { f || d.has(C.id) || r && !r(C) || (d.add(C.id), c.enqueue(C)); }, h = function (_a) {
+                var C = _a.message, T = _a.remoteInfo;
+                if (!(!T || f))
                     try {
-                        b(Cr(j.address, j.port, "udp", new Uint8Array(_).slice()));
+                        g(Sr(T.address, T.port, "udp", new Uint8Array(C).slice()));
                     }
                     catch (P) {
                         v(P);
                     }
-            }, w = function (_) { return v((0, Er.netError)(_)); }, m = function () { return v(new K.DisconnectedError("UDP discovery socket closed")); };
-            function B(_) { var j = a.get(_); if (j)
-                return j; var P = (0, Mt.udpSocket)(i); return a.set(_, P), l.push(function () { var De, C, A; (De = P.offMessage) == null || De.call(P, h), (C = P.offError) == null || C.call(P, w), (A = P.offClose) == null || A.call(P, m); try {
+            }, w = function (C) { return v((0, Br.netError)(C)); }, b = function () { return v(new Y.DisconnectedError("UDP discovery socket closed")); };
+            function B(C) { var T = a.get(C); if (T)
+                return T; var P = (0, Lt.udpSocket)(i); return a.set(C, P), l.push(function () { var Ae, _, L; (Ae = P.offMessage) == null || Ae.call(P, h), (_ = P.offError) == null || _.call(P, w), (L = P.offClose) == null || L.call(P, b); try {
                 P.close();
             }
-            catch (Wt) { } }), P.onMessage(h), P.onError(w), P.onClose(m), (0, Mt.bindUdp)(P, _, !0), P; }
+            catch (zt) { } }), P.onMessage(h), P.onError(w), P.onClose(b), (0, Lt.bindUdp)(P, C, !0), P; }
             try {
-                var _loop_6 = function (C) {
-                    var A = typeof C.target == "string" ? C.target : "host" in C.target ? C.target.host : void 0;
-                    if (!A)
-                        throw new K.UnsupportedError("The host requires an explicit broadcast address");
-                    if ((0, _r.address)(A, C.port), !(C.payload instanceof Uint8Array))
-                        throw new K.InvalidArgumentError("UDP probes need a byte payload");
-                    C.intervalMs !== void 0 && (0, Ci.size)(C.intervalMs, 1);
-                    var Wt = B((M = C.responsePort) != null ? M : 0), xt = function () { if (!f)
+                var _loop_6 = function (_) {
+                    var L = typeof _.target == "string" ? _.target : "host" in _.target ? _.target.host : void 0;
+                    if (!L)
+                        throw new Y.UnsupportedError("The host requires an explicit broadcast address");
+                    if ((0, Dr.address)(L, _.port), !(_.payload instanceof Uint8Array))
+                        throw new Y.InvalidArgumentError("UDP probes need a byte payload");
+                    _.intervalMs !== void 0 && (0, ki.size)(_.intervalMs, 1);
+                    var zt = B((M = _.responsePort) != null ? M : 0), Ht = function () { if (!f)
                         try {
-                            var he = Wt.send({ address: A, port: C.port, message: (0, _r.exactBuffer)(C.payload) });
-                            Promise.resolve(he).catch(w);
+                            var fe = zt.send({ address: L, port: _.port, message: (0, Dr.exactBuffer)(_.payload) });
+                            Promise.resolve(fe).catch(w);
                         }
-                        catch (he) {
-                            w(he);
+                        catch (fe) {
+                            w(fe);
                         } };
-                    if (xt(), f)
+                    if (Ht(), f)
                         return { value: void 0 };
-                    if (C.intervalMs !== void 0) {
-                        var he_1 = setInterval(xt, C.intervalMs);
-                        l.push(function () { return clearInterval(he_1); });
+                    if (_.intervalMs !== void 0) {
+                        var fe_1 = setInterval(Ht, _.intervalMs);
+                        l.push(function () { return clearInterval(fe_1); });
                     }
                 };
                 try {
                     for (var s_2 = __values(s), s_2_1 = s_2.next(); !s_2_1.done; s_2_1 = s_2.next()) {
-                        var C = s_2_1.value;
-                        var state_3 = _loop_6(C);
+                        var _ = s_2_1.value;
+                        var state_3 = _loop_6(_);
                         if (typeof state_3 === "object")
                             return state_3.value;
                     }
                 }
-                catch (e_17_1) { e_17 = { error: e_17_1 }; }
+                catch (e_18_1) { e_18 = { error: e_18_1 }; }
                 finally {
                     try {
                         if (s_2_1 && !s_2_1.done && (_a = s_2.return)) _a.call(s_2);
                     }
-                    finally { if (e_17) throw e_17.error; }
+                    finally { if (e_18) throw e_18.error; }
                 }
                 if (!n.length) {
                     s.length || v();
                     return;
                 }
                 if (!i.createTCPSocket)
-                    throw new K.UnsupportedError("TCP candidates require createTCPSocket");
-                var _1 = new AbortController;
-                l.push(function () { return _1.abort(); });
-                var j_1 = 0;
+                    throw new Y.UnsupportedError("TCP candidates require createTCPSocket");
+                var C_1 = new AbortController;
+                l.push(function () { return C_1.abort(); });
+                var T_1 = 0;
                 function P() {
-                    return __awaiter(this, void 0, void 0, function () { var C, A_1; return __generator(this, function (_a) {
+                    return __awaiter(this, void 0, void 0, function () { var _, L_1; return __generator(this, function (_a) {
                         switch (_a.label) {
                             case 0:
-                                if (!(!f && j_1 < n.length)) return [3, 7];
-                                C = n[j_1++];
+                                if (!(!f && T_1 < n.length)) return [3, 7];
+                                _ = n[T_1++];
                                 _a.label = 1;
                             case 1:
                                 _a.trys.push([1, 4, , 5]);
-                                return [4, Mt.MiniAppTcpDriver.open(i, __assign(__assign({}, C), { transport: "net", protocol: "tcp" }), { signal: _1.signal })];
+                                return [4, Lt.MiniAppTcpDriver.open(i, __assign(__assign({}, _), { transport: "net", protocol: "tcp" }), { signal: C_1.signal })];
                             case 2: return [4, (_a.sent()).close()];
                             case 3:
                                 _a.sent();
                                 return [3, 5];
                             case 4:
-                                A_1 = _a.sent();
+                                L_1 = _a.sent();
                                 if (f)
                                     return [2];
-                                if (A_1 instanceof K.TimeoutError || A_1 instanceof K.DisconnectedError || A_1 instanceof Er.DeviceUnavailableError || A_1 instanceof K.IoError)
+                                if (L_1 instanceof Y.TimeoutError || L_1 instanceof Y.DisconnectedError || L_1 instanceof Br.DeviceUnavailableError || L_1 instanceof Y.IoError)
                                     return [3, 6];
-                                throw A_1;
+                                throw L_1;
                             case 5:
-                                b(Cr(C.host, C.port, "tcp", new Uint8Array, C.bindWifi));
+                                g(Sr(_.host, _.port, "tcp", new Uint8Array, _.bindWifi));
                                 _a.label = 6;
                             case 6: return [3, 0];
                             case 7: return [2];
                         }
                     }); });
                 }
-                var De = Array.from({ length: Math.min(4, n.length) }, P);
-                Promise.all(De).then(function () { s.length || v(); }, v);
+                var Ae = Array.from({ length: Math.min(4, n.length) }, P);
+                Promise.all(Ae).then(function () { s.length || v(); }, v);
             }
-            catch (_) {
-                w(_);
+            catch (C) {
+                w(C);
             }
         }, function () { return o(); });
     }
 });
-var Ar = y(function (le) {
+var Or = y(function (he) {
     "use strict";
-    Object.defineProperty(le, "__esModule", { value: !0 });
-    le.ALLBlue = void 0;
-    le.createMiniAppALLBlue = Li;
-    le.configureMiniApp = Ii;
-    var Ce = D(), Bi = ut(), Bt = dr(), F = se(), Di = Ke(), Si = rt(), Pr = G(), Br = $e(), Ai = Mr();
-    function ki(i_1, e_19) {
+    Object.defineProperty(he, "__esModule", { value: !0 });
+    he.ALLBlue = void 0;
+    he.createMiniAppALLBlue = Ni;
+    he.configureMiniApp = xi;
+    var Be = D(), Oi = pt(), kt = wr(), R = ne(), ji = tt(), Ti = ot(), Ar = J(), kr = Je(), qi = Lr();
+    function Wi(i_1, e_20) {
         return __awaiter(this, arguments, void 0, function (i, e, _a) {
-            var l, f, v, p, b, h, r, s, n, o, c, a, d, B, M_1, w, m, w_1, m_1, m_2;
+            var l, f, v, p, g, h, r, s, n, o, c, a, d, B, M_1, w, b, w_1, b_1, b_2;
             var _b = _a === void 0 ? {} : _a, t = _b.signal;
             return __generator(this, function (_c) {
                 switch (_c.label) {
                     case 0:
                         if (e.transport !== "ble")
-                            throw new Ce.UnsupportedError("Unsupported mini-program transport");
-                        r = (0, F.host)(i), s = e.deviceId;
+                            throw new Be.UnsupportedError("Unsupported mini-program transport");
+                        r = (0, R.host)(i), s = e.deviceId;
                         if (!s)
-                            throw new Ce.InvalidArgumentError("A BLE deviceId is required");
-                        n = Date.now() + ((l = e.connectTimeoutMs) != null ? l : 15e3), o = function (w) { return (0, Pr.bounded)(w, t, n); }, c = (0, Si.router)(r);
+                            throw new Be.InvalidArgumentError("A BLE deviceId is required");
+                        n = Date.now() + ((l = e.connectTimeoutMs) != null ? l : 15e3), o = function (w) { return (0, Ar.bounded)(w, t, n); }, c = (0, Ti.router)(r);
                         c.reserve(s);
                         a = !1;
                         _c.label = 1;
                     case 1:
                         _c.trys.push([1, 12, , 18]);
-                        return [4, o(function () { return (0, F.adapter)(r); })];
+                        return [4, o(function () { return (0, R.adapter)(r); })];
                     case 2:
                         _c.sent();
-                        return [4, o(function () { return (0, Bt.scan)(r).beforeConnect(); })];
+                        return [4, o(function () { return (0, kt.scan)(r).beforeConnect(); })];
                     case 3:
                         _c.sent();
                         B = 1;
                         _c.label = 4;
                     case 4:
                         _c.trys.push([4, 6, , 8]);
-                        return [4, o(function () { return (a = !0, (0, F.call)(r, "createBLEConnection", { deviceId: s, timeout: n - Date.now() })); })];
+                        return [4, o(function () { return (a = !0, (0, R.call)(r, "createBLEConnection", { deviceId: s, timeout: n - Date.now() })); })];
                     case 5:
                         _c.sent();
                         return [3, 9];
                     case 6:
                         M_1 = _c.sent();
-                        if ((0, Pr.check)(t, n), B === 3 || !(M_1 instanceof Ce.IoError || M_1 instanceof Ce.TimeoutError))
+                        if ((0, Ar.check)(t, n), B === 3 || !(M_1 instanceof Be.IoError || M_1 instanceof Be.TimeoutError))
                             throw M_1;
-                        return [4, o(function () { return (0, F.call)(r, "closeBLEConnection", { deviceId: s }).catch(function () { }); })];
+                        return [4, o(function () { return (0, R.call)(r, "closeBLEConnection", { deviceId: s }).catch(function () { }); })];
                     case 7:
                         _c.sent();
                         return [3, 8];
                     case 8:
                         B++;
                         return [3, 4];
-                    case 9: return [4, (0, Di.resolveProfile)(r, s, e, o)];
+                    case 9: return [4, (0, ji.resolveProfile)(r, s, e, o)];
                     case 10:
-                        w = _c.sent(), m = (b = (v = i.platform) != null ? v : (f = r.getDeviceInfo) == null ? void 0 : f.call(r).platform) != null ? b : (p = r.getSystemInfoSync) == null ? void 0 : p.call(r).platform;
-                        d = new Bi.MiniAppBleChannel(r, s, e, w, (m == null ? void 0 : m.toLowerCase()) === "android");
+                        w = _c.sent(), b = (g = (v = i.platform) != null ? v : (f = r.getDeviceInfo) == null ? void 0 : f.call(r).platform) != null ? g : (p = r.getSystemInfoSync) == null ? void 0 : p.call(r).platform;
+                        d = new Oi.MiniAppBleChannel(r, s, e, w, (b == null ? void 0 : b.toLowerCase()) === "android");
                         return [4, d.start((h = i.preferredMtu) != null ? h : 247, o)];
                     case 11: return [2, (_c.sent(), d)];
                     case 12:
                         w_1 = _c.sent();
                         if (!d) return [3, 14];
-                        m_1 = d.close().catch(function () { });
-                        return [4, o(function () { return m_1; }).catch(function () { })];
+                        b_1 = d.close().catch(function () { });
+                        return [4, o(function () { return b_1; }).catch(function () { })];
                     case 13:
                         _c.sent();
                         return [3, 17];
                     case 14:
                         if (!a) return [3, 16];
-                        m_2 = (0, F.call)(r, "closeBLEConnection", { deviceId: s }).catch(function () { }).finally(function () { return c.release(s); });
-                        return [4, o(function () { return m_2; }).catch(function () { })];
+                        b_2 = (0, R.call)(r, "closeBLEConnection", { deviceId: s }).catch(function () { }).finally(function () { return c.release(s); });
+                        return [4, o(function () { return b_2; }).catch(function () { })];
                     case 15:
                         _c.sent();
                         return [3, 17];
@@ -2110,88 +2223,88 @@ var Ar = y(function (le) {
             });
         });
     }
-    function Dr(i) {
+    function Ir(i) {
         var _this = this;
         function e(r, s) {
             return __awaiter(this, void 0, void 0, function () { var n, o; return __generator(this, function (_a) {
                 n = i();
                 if (r.transport !== "net")
-                    return [2, ki(n, r, s)];
-                o = (0, F.host)(n);
+                    return [2, Wi(n, r, s)];
+                o = (0, R.host)(n);
                 if (r.protocol === "tcp")
-                    return [2, Br.MiniAppTcpDriver.open(o, r, __assign(__assign({}, s), n.platform && { platform: n.platform }))];
+                    return [2, kr.MiniAppTcpDriver.open(o, r, __assign(__assign({}, s), n.platform && { platform: n.platform }))];
                 if (r.protocol === "udp")
-                    return [2, Br.MiniAppUdpDriver.open(o, r, s)];
-                throw new Ce.UnsupportedError("Unknown net socket protocol");
+                    return [2, kr.MiniAppUdpDriver.open(o, r, s)];
+                throw new Be.UnsupportedError("Unknown net socket protocol");
             }); });
         }
-        function t(r) { var s = i(), n = (0, F.host)(s); return (r == null ? void 0 : r.transport) === "net" ? (0, Ai.discoverNet)(n, __assign(__assign({}, r), { transport: "net" })) : (0, Bt.discover)(n, s, r); }
+        function t(r) { var s = i(), n = (0, R.host)(s); return (r == null ? void 0 : r.transport) === "net" ? (0, qi.discoverNet)(n, __assign(__assign({}, r), { transport: "net" })) : (0, kt.discover)(n, s, r); }
         return { open: e, devices: function (r) { return __awaiter(_this, void 0, void 0, function () { return __generator(this, function (_a) {
-                return [2, (0, Bt.devices)((0, F.host)(i()), r)];
+                return [2, (0, kt.devices)((0, R.host)(i()), r)];
             }); }); }, discover: t };
     }
-    function Li(i) {
+    function Ni(i) {
         if (i === void 0) { i = {}; }
-        return Dr(function () { return i; });
+        return Ir(function () { return i; });
     }
-    var Sr = {};
-    function Ii(i) { Sr = i; }
-    le.ALLBlue = Dr(function () { return Sr; });
+    var Ur = {};
+    function xi(i) { Ur = i; }
+    he.ALLBlue = Ir(function () { return Ur; });
 });
-var kr = y(function (Y) {
+var jr = y(function (Z) {
     "use strict";
-    var Ui = Y && Y.__createBinding || (Object.create ? function (i, e, t, r) { r === void 0 && (r = t); var s = Object.getOwnPropertyDescriptor(e, t); (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: !0, get: function () { return e[t]; } }), Object.defineProperty(i, r, s); } : function (i, e, t, r) { r === void 0 && (r = t), i[r] = e[t]; }), Oi = Y && Y.__exportStar || function (i, e) { for (var t in i)
-        t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && Ui(e, i, t); };
-    Object.defineProperty(Y, "__esModule", { value: !0 });
-    Oi(D(), Y);
+    var Fi = Z && Z.__createBinding || (Object.create ? function (i, e, t, r) { r === void 0 && (r = t); var s = Object.getOwnPropertyDescriptor(e, t); (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: !0, get: function () { return e[t]; } }), Object.defineProperty(i, r, s); } : function (i, e, t, r) { r === void 0 && (r = t), i[r] = e[t]; }), Ri = Z && Z.__exportStar || function (i, e) { for (var t in i)
+        t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && Fi(e, i, t); };
+    Object.defineProperty(Z, "__esModule", { value: !0 });
+    Ri(D(), Z);
 });
-var St = y(function (g) {
+var Ut = y(function (E) {
     "use strict";
-    var ji = g && g.__createBinding || (Object.create ? function (i, e, t, r) { r === void 0 && (r = t); var s = Object.getOwnPropertyDescriptor(e, t); (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: !0, get: function () { return e[t]; } }), Object.defineProperty(i, r, s); } : function (i, e, t, r) { r === void 0 && (r = t), i[r] = e[t]; }), Ti = g && g.__exportStar || function (i, e) { for (var t in i)
-        t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && ji(e, i, t); };
-    Object.defineProperty(g, "__esModule", { value: !0 });
-    g.transports = g.PermissionDeniedError = g.DeviceUnavailableError = g.MiniAppWifiHotspot = g.MiniAppUdpDriver = g.MiniAppTcpDriver = g.MiniAppBleChannel = g.createMiniAppALLBlue = g.configureMiniApp = g.ALLBlue = void 0;
-    Ti(D(), g);
-    var Dt = Ar();
-    Object.defineProperty(g, "ALLBlue", { enumerable: !0, get: function () { return Dt.ALLBlue; } });
-    Object.defineProperty(g, "configureMiniApp", { enumerable: !0, get: function () { return Dt.configureMiniApp; } });
-    Object.defineProperty(g, "createMiniAppALLBlue", { enumerable: !0, get: function () { return Dt.createMiniAppALLBlue; } });
-    var qi = ut();
-    Object.defineProperty(g, "MiniAppBleChannel", { enumerable: !0, get: function () { return qi.MiniAppBleChannel; } });
-    var Lr = $e();
-    Object.defineProperty(g, "MiniAppTcpDriver", { enumerable: !0, get: function () { return Lr.MiniAppTcpDriver; } });
-    Object.defineProperty(g, "MiniAppUdpDriver", { enumerable: !0, get: function () { return Lr.MiniAppUdpDriver; } });
-    var Wi = gt();
-    Object.defineProperty(g, "MiniAppWifiHotspot", { enumerable: !0, get: function () { return Wi.MiniAppWifiHotspot; } });
-    var Ir = V();
-    Object.defineProperty(g, "DeviceUnavailableError", { enumerable: !0, get: function () { return Ir.DeviceUnavailableError; } });
-    Object.defineProperty(g, "PermissionDeniedError", { enumerable: !0, get: function () { return Ir.PermissionDeniedError; } });
-    var xi = kr();
-    Object.defineProperty(g, "transports", { enumerable: !0, get: function () { return xi.transports; } });
+    var zi = E && E.__createBinding || (Object.create ? function (i, e, t, r) { r === void 0 && (r = t); var s = Object.getOwnPropertyDescriptor(e, t); (!s || ("get" in s ? !e.__esModule : s.writable || s.configurable)) && (s = { enumerable: !0, get: function () { return e[t]; } }), Object.defineProperty(i, r, s); } : function (i, e, t, r) { r === void 0 && (r = t), i[r] = e[t]; }), Hi = E && E.__exportStar || function (i, e) { for (var t in i)
+        t !== "default" && !Object.prototype.hasOwnProperty.call(e, t) && zi(e, i, t); };
+    Object.defineProperty(E, "__esModule", { value: !0 });
+    E.transports = E.PermissionDeniedError = E.DeviceUnavailableError = E.MiniAppWifiHotspot = E.MiniAppUdpDriver = E.MiniAppTcpDriver = E.MiniAppBleChannel = E.createMiniAppALLBlue = E.configureMiniApp = E.ALLBlue = void 0;
+    Hi(D(), E);
+    var It = Or();
+    Object.defineProperty(E, "ALLBlue", { enumerable: !0, get: function () { return It.ALLBlue; } });
+    Object.defineProperty(E, "configureMiniApp", { enumerable: !0, get: function () { return It.configureMiniApp; } });
+    Object.defineProperty(E, "createMiniAppALLBlue", { enumerable: !0, get: function () { return It.createMiniAppALLBlue; } });
+    var Vi = pt();
+    Object.defineProperty(E, "MiniAppBleChannel", { enumerable: !0, get: function () { return Vi.MiniAppBleChannel; } });
+    var Tr = Je();
+    Object.defineProperty(E, "MiniAppTcpDriver", { enumerable: !0, get: function () { return Tr.MiniAppTcpDriver; } });
+    Object.defineProperty(E, "MiniAppUdpDriver", { enumerable: !0, get: function () { return Tr.MiniAppUdpDriver; } });
+    var $i = Pt();
+    Object.defineProperty(E, "MiniAppWifiHotspot", { enumerable: !0, get: function () { return $i.MiniAppWifiHotspot; } });
+    var qr = $();
+    Object.defineProperty(E, "DeviceUnavailableError", { enumerable: !0, get: function () { return qr.DeviceUnavailableError; } });
+    Object.defineProperty(E, "PermissionDeniedError", { enumerable: !0, get: function () { return qr.PermissionDeniedError; } });
+    var Gi = jr();
+    Object.defineProperty(E, "transports", { enumerable: !0, get: function () { return Gi.transports; } });
 });
-var Je = y(function (Fs, jr) { var Ge = Object.defineProperty, Ni = Object.getOwnPropertyDescriptor, Ri = Object.getOwnPropertyNames, Fi = Object.prototype.hasOwnProperty, zi = function (i, e, t) { return e in i ? Ge(i, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : i[e] = t; }, Hi = function (i, e) { for (var t in e)
-    Ge(i, t, { get: e[t], enumerable: !0 }); }, Vi = function (i, e, t, r) {
-    var e_19, _a;
+var Xe = y(function (Ks, xr) { var Qe = Object.defineProperty, Ji = Object.getOwnPropertyDescriptor, Qi = Object.getOwnPropertyNames, Xi = Object.prototype.hasOwnProperty, Ki = function (i, e, t) { return e in i ? Qe(i, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : i[e] = t; }, Yi = function (i, e) { for (var t in e)
+    Qe(i, t, { get: e[t], enumerable: !0 }); }, Zi = function (i, e, t, r) {
+    var e_20, _a;
     if (e && typeof e == "object" || typeof e == "function") {
         var _loop_7 = function (s) {
-            !Fi.call(i, s) && s !== t && Ge(i, s, { get: function () { return e[s]; }, enumerable: !(r = Ni(e, s)) || r.enumerable });
+            !Xi.call(i, s) && s !== t && Qe(i, s, { get: function () { return e[s]; }, enumerable: !(r = Ji(e, s)) || r.enumerable });
         };
         try {
-            for (var _b = __values(Ri(e)), _c = _b.next(); !_c.done; _c = _b.next()) {
+            for (var _b = __values(Qi(e)), _c = _b.next(); !_c.done; _c = _b.next()) {
                 var s = _c.value;
                 _loop_7(s);
             }
         }
-        catch (e_19_1) { e_19 = { error: e_19_1 }; }
+        catch (e_20_1) { e_20 = { error: e_20_1 }; }
         finally {
             try {
                 if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
             }
-            finally { if (e_19) throw e_19.error; }
+            finally { if (e_20) throw e_20.error; }
         }
     }
     return i;
-}, $i = function (i) { return Vi(Ge({}, "__esModule", { value: !0 }), i); }, k = function (i, e, t) { return zi(i, typeof e != "symbol" ? e + "" : e, t); }, Ur = {}; Hi(Ur, { AllowRule: function () { return Or; }, BleFlowControlWriter: function () { return Yi; }, DEFAULT_BLE_FLOW_CONTROL_OPTIONS: function () { return Z; }, Jluetooth: function () { return Gi; }, JluetoothDevice: function () { return Ji; }, TBluetoothHelpers: function () { return Qi; }, findBleFlowControlCharacteristics: function () { return Ki; }, isBleShortUuidMatch: function () { return Me; }, isBleUuidMatch: function () { return Xi; }, normalizeBleUuid: function () { return Pe; } }); jr.exports = $i(Ur); var Gi = (function () {
+}, es = function (i) { return Zi(Qe({}, "__esModule", { value: !0 }), i); }, k = function (i, e, t) { return Ki(i, typeof e != "symbol" ? e + "" : e, t); }, Wr = {}; Yi(Wr, { AllowRule: function () { return Nr; }, BleFlowControlWriter: function () { return os; }, DEFAULT_BLE_FLOW_CONTROL_OPTIONS: function () { return ee; }, Jluetooth: function () { return ts; }, JluetoothDevice: function () { return rs; }, TBluetoothHelpers: function () { return is; }, findBleFlowControlCharacteristics: function () { return ns; }, isBleShortUuidMatch: function () { return De; }, isBleUuidMatch: function () { return ss; }, normalizeBleUuid: function () { return Se; } }); xr.exports = es(Wr); var ts = (function () {
     function class_7() {
     }
     class_7.prototype.isDiscovery = function () {
@@ -2203,23 +2316,23 @@ var Je = y(function (Fs, jr) { var Ge = Object.defineProperty, Ni = Object.getOw
         }); });
     };
     return class_7;
-}()), Ji = (function () {
-    function Ji(i) {
+}()), rs = (function () {
+    function rs(i) {
         k(this, "origin"), k(this, "name"), k(this, "deviceId"), k(this, "mac"), k(this, "rssi"), k(this, "advertisData"), this.origin = i.origin, this.name = i.name, this.deviceId = i.deviceId, this.mac = i.mac, this.rssi = i.rssi, this.advertisData = i.advertisData;
     }
-    return Ji;
-}()), Or = (function (i) { return (i.EQUALS = "EQUALS", i.START_WITH = "START_WITH", i.END_WITH = "END_WITH", i.REGEX = "REGEX", i); })(Or || {}), Z = { enabled: !1, serviceUUID: "FF00", writeCharacteristicUUID: "FF02", readCharacteristicUUID: "FF01", flowControlCharacteristicUUID: "FF03", initialMtu: 20, mtuPayloadOverhead: 3, creditWaitTimeout: 0 }, Qi = (function () {
-    function Qi() {
+    return rs;
+}()), Nr = (function (i) { return (i.EQUALS = "EQUALS", i.START_WITH = "START_WITH", i.END_WITH = "END_WITH", i.REGEX = "REGEX", i); })(Nr || {}), ee = { enabled: !1, serviceUUID: "FF00", writeCharacteristicUUID: "FF02", readCharacteristicUUID: "FF01", flowControlCharacteristicUUID: "FF03", initialMtu: 20, mtuPayloadOverhead: 3, creditWaitTimeout: 0 }, is = (function () {
+    function is() {
     }
-    Qi.isAllowService = function (i, e) { return this.isAllowServices(i, e && [e]); };
-    Qi.isAllowServices = function (i, e) {
-        var e_20, _a;
+    is.isAllowService = function (i, e) { return this.isAllowServices(i, e && [e]); };
+    is.isAllowServices = function (i, e) {
+        var e_21, _a;
         var t;
         if (e == null)
             return !0;
         try {
-            for (var e_21 = __values(e), e_21_1 = e_21.next(); !e_21_1.done; e_21_1 = e_21.next()) {
-                var r = e_21_1.value;
+            for (var e_22 = __values(e), e_22_1 = e_22.next(); !e_22_1.done; e_22_1 = e_22.next()) {
+                var r = e_22_1.value;
                 switch ((t = r.rule) != null ? t : "EQUALS") {
                     case "EQUALS": {
                         if (i == r.uuid)
@@ -2244,47 +2357,47 @@ var Je = y(function (Fs, jr) { var Ge = Object.defineProperty, Ni = Object.getOw
                 }
             }
         }
-        catch (e_20_1) { e_20 = { error: e_20_1 }; }
+        catch (e_21_1) { e_21 = { error: e_21_1 }; }
         finally {
             try {
-                if (e_21_1 && !e_21_1.done && (_a = e_21.return)) _a.call(e_21);
+                if (e_22_1 && !e_22_1.done && (_a = e_22.return)) _a.call(e_22);
             }
-            finally { if (e_20) throw e_20.error; }
+            finally { if (e_21) throw e_21.error; }
         }
     };
-    return Qi;
-}()); function Pe(i) { return i.replace(/-/g, "").toLowerCase(); } function Xi(i, e) { return Pe(i) === Pe(e); } function Me(i, e) { var t = Pe(i), r = Pe(e); return t === r || t.startsWith("0000".concat(r)); } function Ki(i) {
-    var e_22, _a;
-    var e = __assign(__assign({}, Z), i.flowControlOptions);
+    return is;
+}()); function Se(i) { return i.replace(/-/g, "").toLowerCase(); } function ss(i, e) { return Se(i) === Se(e); } function De(i, e) { var t = Se(i), r = Se(e); return t === r || t.startsWith("0000".concat(r)); } function ns(i) {
+    var e_23, _a;
+    var e = __assign(__assign({}, ee), i.flowControlOptions);
     try {
         for (var _b = __values(i.services), _c = _b.next(); !_c.done; _c = _b.next()) {
             var t = _c.value;
-            if (i.isServiceAllowed && !i.isServiceAllowed(t) || !Me(i.getServiceUuid(t), e.serviceUUID))
+            if (i.isServiceAllowed && !i.isServiceAllowed(t) || !De(i.getServiceUuid(t), e.serviceUUID))
                 continue;
             var r = i.getCharacteristics(t);
             if (!r)
                 continue;
-            var s = r.find(function (c) { return Me(i.getCharacteristicUuid(c), e.writeCharacteristicUUID); }), n = r.find(function (c) { return Me(i.getCharacteristicUuid(c), e.readCharacteristicUUID); }), o = r.find(function (c) { return Me(i.getCharacteristicUuid(c), e.flowControlCharacteristicUUID); });
+            var s = r.find(function (c) { return De(i.getCharacteristicUuid(c), e.writeCharacteristicUUID); }), n = r.find(function (c) { return De(i.getCharacteristicUuid(c), e.readCharacteristicUUID); }), o = r.find(function (c) { return De(i.getCharacteristicUuid(c), e.flowControlCharacteristicUUID); });
             if (s && n && o)
                 return { service: t, write: s, read: n, flowControl: o };
         }
     }
-    catch (e_22_1) { e_22 = { error: e_22_1 }; }
+    catch (e_23_1) { e_23 = { error: e_23_1 }; }
     finally {
         try {
             if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
         }
-        finally { if (e_22) throw e_22.error; }
+        finally { if (e_23) throw e_23.error; }
     }
-} var Yi = (function () {
+} var os = (function () {
     function class_8(i) {
         if (i === void 0) { i = {}; }
         k(this, "mtu"), k(this, "mtuPayloadOverhead"), k(this, "credit", 0), k(this, "creditWaitTimeout"), k(this, "sleep"), k(this, "now"), k(this, "writePromise", Promise.resolve());
         var e, t, r, s, n;
-        var o = (e = i.initialMtu) != null ? e : Z.initialMtu;
-        this.mtu = o > 0 ? o : Z.initialMtu;
-        var c = (t = i.mtuPayloadOverhead) != null ? t : Z.mtuPayloadOverhead;
-        this.mtuPayloadOverhead = c >= 0 ? c : Z.mtuPayloadOverhead, this.creditWaitTimeout = (r = i.creditWaitTimeout) != null ? r : Z.creditWaitTimeout, this.sleep = (s = i.sleep) != null ? s : function (a) { return new Promise(function (d) { return setTimeout(d, a); }); }, this.now = (n = i.now) != null ? n : function () { return Date.now(); };
+        var o = (e = i.initialMtu) != null ? e : ee.initialMtu;
+        this.mtu = o > 0 ? o : ee.initialMtu;
+        var c = (t = i.mtuPayloadOverhead) != null ? t : ee.mtuPayloadOverhead;
+        this.mtuPayloadOverhead = c >= 0 ? c : ee.mtuPayloadOverhead, this.creditWaitTimeout = (r = i.creditWaitTimeout) != null ? r : ee.creditWaitTimeout, this.sleep = (s = i.sleep) != null ? s : function (a) { return new Promise(function (d) { return setTimeout(d, a); }); }, this.now = (n = i.now) != null ? n : function () { return Date.now(); };
     }
     class_8.prototype.state = function () { return { mtu: this.mtu, payloadMtu: this.payloadMtu(), credit: this.credit }; };
     class_8.prototype.parseNotifyPacket = function (i) { if (i.length !== 0)
@@ -2361,45 +2474,45 @@ var Je = y(function (Fs, jr) { var Ge = Object.defineProperty, Ni = Object.getOw
     };
     return class_8;
 }()); });
-var Tr = y(function (At) { At.promiseFinally = function (i, e) { var t = function (s) { return (e(), s); }, r = function (s) { return (e(), Promise.reject(s)); }; return Promise.resolve(i).then(t, r); }; At.toError = function (i) { return (i = typeof i == "function" ? i() : i, typeof i == "string" ? new Error(i) : i); }; });
-var Lt = y(function (Js, qr) { var _a = Tr(), Zi = _a.promiseFinally, es = _a.toError; qr.exports = (function () {
-    function kt() {
+var Fr = y(function (Ot) { Ot.promiseFinally = function (i, e) { var t = function (s) { return (e(), s); }, r = function (s) { return (e(), Promise.reject(s)); }; return Promise.resolve(i).then(t, r); }; Ot.toError = function (i) { return (i = typeof i == "function" ? i() : i, typeof i == "string" ? new Error(i) : i); }; });
+var Tt = y(function (sn, Rr) { var _a = Fr(), cs = _a.promiseFinally, as = _a.toError; Rr.exports = (function () {
+    function jt() {
         this._id = null, this._delay = null;
     }
-    kt.set = function (e, t) { return new kt().set(e, t); };
-    kt.wrap = function (e, t, r) { return new kt().wrap(e, t, r); };
-    Object.defineProperty(kt.prototype, "id", {
+    jt.set = function (e, t) { return new jt().set(e, t); };
+    jt.wrap = function (e, t, r) { return new jt().wrap(e, t, r); };
+    Object.defineProperty(jt.prototype, "id", {
         get: function () { return this._id; },
         enumerable: false,
         configurable: true
     });
-    Object.defineProperty(kt.prototype, "delay", {
+    Object.defineProperty(jt.prototype, "delay", {
         get: function () { return this._delay; },
         enumerable: false,
         configurable: true
     });
-    kt.prototype.set = function (e, t) {
+    jt.prototype.set = function (e, t) {
         var _this = this;
         if (t === void 0) { t = ""; }
-        return new Promise(function (r, s) { _this.clear(); var n = t ? function () { return s(es(t)); } : r; _this._id = setTimeout(n, e), _this._delay = e; });
+        return new Promise(function (r, s) { _this.clear(); var n = t ? function () { return s(as(t)); } : r; _this._id = setTimeout(n, e), _this._delay = e; });
     };
-    kt.prototype.wrap = function (e, t, r) {
+    jt.prototype.wrap = function (e, t, r) {
         var _this = this;
         if (r === void 0) { r = ""; }
-        var s = Zi(e, function () { return _this.clear(); }), n = this.set(t, r);
+        var s = cs(e, function () { return _this.clear(); }), n = this.set(t, r);
         return Promise.race([s, n]);
     };
-    kt.prototype.clear = function () { this._id && clearTimeout(this._id); };
-    return kt;
+    jt.prototype.clear = function () { this._id && clearTimeout(this._id); };
+    return jt;
 }()); });
-var Wr = y(function (Qe) {
+var zr = y(function (Ke) {
     "use strict";
-    Object.defineProperty(Qe, "__esModule", { value: !0 });
-    Qe.MiniAppDiscovery = void 0;
-    var ts = St(), rs = Je();
-    function is(i) { var e = i.advertisData; if (e && !(e.byteLength < 8))
+    Object.defineProperty(Ke, "__esModule", { value: !0 });
+    Ke.MiniAppDiscovery = void 0;
+    var us = Ut(), ds = Xe();
+    function ls(i) { var e = i.advertisData; if (e && !(e.byteLength < 8))
         return Array.from(new Uint8Array(e).slice(2, 8), function (r) { return r.toString(16).padStart(2, "0"); }).join(":").toUpperCase(); var t = i.deviceId; return t.includes(":") ? t.toUpperCase() : t.length === 12 ? t.match(/.{2}/g).join(":").toUpperCase() : t; }
-    var It = (function () {
+    var qt = (function () {
         function class_9(e, t) {
             var _this = this;
             Object.defineProperty(this, "api", { enumerable: !0, configurable: !0, writable: !0, value: e }), Object.defineProperty(this, "options", { enumerable: !0, configurable: !0, writable: !0, value: t }), Object.defineProperty(this, "scan", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "callback", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), e.onBluetoothDeviceFound(function (r) { return _this.deliver(r.devices); });
@@ -2415,7 +2528,7 @@ var Wr = y(function (Qe) {
                             t = this.scan, r = [];
                             t != null && t.found && e.length && (t.batch = r, t.found({ devices: e }), t.batch = []);
                             s = [];
-                            e.forEach(function (n, o) { var c, a, d; var l = ((c = r[o]) === null || c === void 0 ? void 0 : c.name) || n.name || n.localName; !l && ((a = _this.options) === null || a === void 0 ? void 0 : a.allowNoName) === !1 || s.push(new rs.JluetoothDevice({ origin: n, name: l || "Unknown", deviceId: n.deviceId, rssi: n.RSSI, mac: ((d = r[o]) === null || d === void 0 ? void 0 : d.macAddress) || is(n), advertisData: n.advertisData })); });
+                            e.forEach(function (n, o) { var c, a, d; var l = ((c = r[o]) === null || c === void 0 ? void 0 : c.name) || n.name || n.localName; !l && ((a = _this.options) === null || a === void 0 ? void 0 : a.allowNoName) === !1 || s.push(new ds.JluetoothDevice({ origin: n, name: l || "Unknown", deviceId: n.deviceId, rssi: n.RSSI, mac: ((d = r[o]) === null || d === void 0 ? void 0 : d.macAddress) || ls(n), advertisData: n.advertisData })); });
                             _a = s.length && this.callback;
                             if (!_a) return [3, 2];
                             return [4, this.callback(s)];
@@ -2447,7 +2560,7 @@ var Wr = y(function (Qe) {
                 }, stopBluetoothDevicesDiscovery: function (_a) {
                     var a = _a.success;
                     return a({});
-                } }; t.reader = (0, ts.createMiniAppALLBlue)({ api: c }).discover({ transport: "ble", filter: function (a) { return (t.batch.push(a), !1); } }).getReader(), (n = t.reader.closed) === null || n === void 0 || n.catch(function (a) { _this.scan === t && (_this.scan = void 0), s(a); }); });
+                } }; t.reader = (0, us.createMiniAppALLBlue)({ api: c }).discover({ transport: "ble", filter: function (a) { return (t.batch.push(a), !1); } }).getReader(), (n = t.reader.closed) === null || n === void 0 || n.catch(function (a) { _this.scan === t && (_this.scan = void 0), s(a); }); });
         };
         class_9.prototype.stop = function () {
             return __awaiter(this, void 0, void 0, function () {
@@ -2468,14 +2581,14 @@ var Wr = y(function (Qe) {
         class_9.prototype.release = function () { var e = this.scan; this.scan = void 0, e && e.reader.cancel().catch(function () { }); };
         return class_9;
     }());
-    Qe.MiniAppDiscovery = It;
+    Ke.MiniAppDiscovery = qt;
 });
-var Tt = y(function (z) {
+var Ft = y(function (z) {
     "use strict";
-    var ss = z && z.__importDefault || function (i) { return i && i.__esModule ? i : { default: i }; };
+    var hs = z && z.__importDefault || function (i) { return i && i.__esModule ? i : { default: i }; };
     Object.defineProperty(z, "__esModule", { value: !0 });
     z.MiniAppDiscovery = z.MiniAppConnection = void 0;
-    var xr = St(), Ut = Je(), ns = ss(Lt()), ee = (function (_super) {
+    var Hr = Ut(), Wt = Xe(), fs = hs(Tt()), te = (function (_super) {
         __extends(i, _super);
         function i(e) {
             var _this = this;
@@ -2483,31 +2596,31 @@ var Tt = y(function (z) {
             return _this;
         }
         return i;
-    }(xr.IoError));
-    function Ot(i) {
-        return __awaiter(this, void 0, void 0, function () { var e_23; return __generator(this, function (_a) {
+    }(Hr.IoError));
+    function Nt(i) {
+        return __awaiter(this, void 0, void 0, function () { var e_24; return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
                     _a.trys.push([0, 2, , 3]);
                     return [4, i];
                 case 1: return [2, _a.sent()];
                 case 2:
-                    e_23 = _a.sent();
-                    throw e_23 instanceof ee ? e_23.reason : e_23;
+                    e_24 = _a.sent();
+                    throw e_24 instanceof te ? e_24.reason : e_24;
                 case 3: return [2];
             }
         }); });
     }
-    var jt = (function () {
+    var xt = (function () {
         function class_10(e, t, r) {
             var _this = this;
             var s;
-            Object.defineProperty(this, "api", { enumerable: !0, configurable: !0, writable: !0, value: e }), Object.defineProperty(this, "platform", { enumerable: !0, configurable: !0, writable: !0, value: t }), Object.defineProperty(this, "channel", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "writing", { enumerable: !0, configurable: !0, writable: !0, value: !1 }), Object.defineProperty(this, "flow", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "ready", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "state", { enumerable: !0, configurable: !0, writable: !0, value: "CONNECTED" }), Object.defineProperty(this, "packets", { enumerable: !0, configurable: !0, writable: !0, value: [] }), Object.defineProperty(this, "callback", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "device", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "pair", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "negotiatedMtu", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), this.device = r.device, this.pair = r.scpair, this.negotiatedMtu = r.negotiatedMtu, !((s = r.flowControl) === null || s === void 0) && s.enabled && this.pair.flowControl && (this.flow = new Ut.BleFlowControlWriter(r.flowControl)), this.channel = this.createChannel(), e.onBLECharacteristicValueChange(function (n) { var o = _this.receive(n.characteristicId, n.value); if (_this.platform !== "uniapp")
+            Object.defineProperty(this, "api", { enumerable: !0, configurable: !0, writable: !0, value: e }), Object.defineProperty(this, "platform", { enumerable: !0, configurable: !0, writable: !0, value: t }), Object.defineProperty(this, "channel", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "writing", { enumerable: !0, configurable: !0, writable: !0, value: !1 }), Object.defineProperty(this, "flow", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "ready", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "state", { enumerable: !0, configurable: !0, writable: !0, value: "CONNECTED" }), Object.defineProperty(this, "packets", { enumerable: !0, configurable: !0, writable: !0, value: [] }), Object.defineProperty(this, "callback", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "device", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "pair", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), Object.defineProperty(this, "negotiatedMtu", { enumerable: !0, configurable: !0, writable: !0, value: void 0 }), this.device = r.device, this.pair = r.scpair, this.negotiatedMtu = r.negotiatedMtu, !((s = r.flowControl) === null || s === void 0) && s.enabled && this.pair.flowControl && (this.flow = new Wt.BleFlowControlWriter(r.flowControl)), this.channel = this.createChannel(), e.onBLECharacteristicValueChange(function (n) { var o = _this.receive(n.characteristicId, n.value); if (_this.platform !== "uniapp")
                 return o; }), e.onBLEConnectionStateChange(function (n) { _this.state = n.connected ? "CONNECTED" : "DISCONNECTED"; }), this.ready = this.subscribe(), this.ready.catch(function () { });
         }
         class_10.prototype.createChannel = function () {
             var _this = this;
-            var _a = this.pair, e = _a.service, t = _a.write, r = _a.read, s = _a.flowControl, n = { writeBLECharacteristicValue: function (c) { _this.api.writeBLECharacteristicValue(__assign(__assign({}, c), { success: function (a) { return a.errMsg.indexOf("ok") === -1 ? c.fail(new ee(a.errMsg)) : c.success({}); }, fail: function (a) { return c.fail(new ee(a)); } })); }, notifyBLECharacteristicValueChange: function (c) { _this.api.notifyBLECharacteristicValueChange(__assign(__assign({}, c), { success: function () { return c.success({}); }, fail: function (a) { return c.fail(new ee(a)); } })); }, closeBLEConnection: function (c) { _this.api.closeBLEConnection(__assign(__assign({}, c), { success: function () { return c.success({}); }, fail: function (a) { return c.fail(new ee(a)); } })); } }, o = new xr.MiniAppBleChannel(n, this.device.deviceId, { transport: "ble", deviceId: this.device.deviceId, writeWithResponse: !1, ringCapacity: 1 }, { serviceId: e.uuid, write: { uuid: t.uuid, properties: { write: !0 } }, input: r && { uuid: r.uuid, properties: { notify: !0 } }, flow: this.platform === "uniapp" && s ? { uuid: s.uuid, properties: { notify: !0 } } : void 0, ivt: !1 }, this.negotiatedMtu > 0);
+            var _a = this.pair, e = _a.service, t = _a.write, r = _a.read, s = _a.flowControl, n = { writeBLECharacteristicValue: function (c) { _this.api.writeBLECharacteristicValue(__assign(__assign({}, c), { success: function (a) { return a.errMsg.indexOf("ok") === -1 ? c.fail(new te(a.errMsg)) : c.success({}); }, fail: function (a) { return c.fail(new te(a)); } })); }, notifyBLECharacteristicValueChange: function (c) { _this.api.notifyBLECharacteristicValueChange(__assign(__assign({}, c), { success: function () { return c.success({}); }, fail: function (a) { return c.fail(new te(a)); } })); }, closeBLEConnection: function (c) { _this.api.closeBLEConnection(__assign(__assign({}, c), { success: function () { return c.success({}); }, fail: function (a) { return c.fail(new te(a)); } })); } }, o = new Hr.MiniAppBleChannel(n, this.device.deviceId, { transport: "ble", deviceId: this.device.deviceId, writeWithResponse: !1, ringCapacity: 1 }, { serviceId: e.uuid, write: { uuid: t.uuid, properties: { write: !0 } }, input: r && { uuid: r.uuid, properties: { notify: !0 } }, flow: this.platform === "uniapp" && s ? { uuid: s.uuid, properties: { notify: !0 } } : void 0, ivt: !1 }, this.negotiatedMtu > 0);
             return this.negotiatedMtu > 0 && o.mtu(this.negotiatedMtu), o;
         };
         class_10.prototype.subscribe = function () {
@@ -2516,7 +2629,7 @@ var Tt = y(function (z) {
                 var _this = this;
                 return __generator(this, function (_b) {
                     switch (_b.label) {
-                        case 0: return [4, Ot(this.channel.start(0, function (t) { return t(); }))];
+                        case 0: return [4, Nt(this.channel.start(0, function (t) { return t(); }))];
                         case 1:
                             _b.sent();
                             _a = this.pair.flowControl && (this.platform !== "uniapp" || ((e = this.pair.read) === null || e === void 0 ? void 0 : e.uuid) === this.pair.flowControl.uuid);
@@ -2540,11 +2653,11 @@ var Tt = y(function (z) {
                         if (!this.pair)
                             return [2];
                         r = new Uint8Array(t);
-                        if (e && this.flow && (0, Ut.isBleUuidMatch)(e, this.pair.flowControl.uuid)) {
+                        if (e && this.flow && (0, Wt.isBleUuidMatch)(e, this.pair.flowControl.uuid)) {
                             this.flow.onNotify(r);
                             return [2];
                         }
-                        _a = !this.pair.read || e && !(0, Ut.isBleUuidMatch)(e, this.pair.read.uuid);
+                        _a = !this.pair.read || e && !(0, Wt.isBleUuidMatch)(e, this.pair.read.uuid);
                         if (_a) return [3, 5];
                         _b = this.callback;
                         if (!_b) return [3, 4];
@@ -2592,7 +2705,7 @@ var Tt = y(function (z) {
                                 return [2, new Uint8Array];
                             if (this.packets.length)
                                 return [2, new Uint8Array(this.packets.pop())];
-                            return [4, ns.default.set(100)];
+                            return [4, fs.default.set(100)];
                         case 3:
                             _a.sent();
                             _a.label = 4;
@@ -2633,7 +2746,7 @@ var Tt = y(function (z) {
                             _a.label = 1;
                         case 1:
                             _a.trys.push([1, , 3, 4]);
-                            return [4, Ot(this.channel.write(t, { mode: "single-packet" }))];
+                            return [4, Nt(this.channel.write(t, { mode: "single-packet" }))];
                         case 2: return [2, _a.sent()];
                         case 3:
                             this.writing = !1;
@@ -2650,20 +2763,20 @@ var Tt = y(function (z) {
             });
         };
         class_10.prototype.disconnect = function () {
-            return __awaiter(this, void 0, void 0, function () { var e_24; return __generator(this, function (_a) {
+            return __awaiter(this, void 0, void 0, function () { var e_25; return __generator(this, function (_a) {
                 switch (_a.label) {
                     case 0:
                         _a.trys.push([0, 3, , 4]);
                         return [4, Promise.resolve()];
                     case 1:
                         _a.sent();
-                        return [4, Ot(this.channel.close())];
+                        return [4, Nt(this.channel.close())];
                     case 2:
                         _a.sent();
                         return [3, 4];
                     case 3:
-                        e_24 = _a.sent();
-                        throw this.channel = this.createChannel(), e_24;
+                        e_25 = _a.sent();
+                        throw this.channel = this.createChannel(), e_25;
                     case 4:
                         this.state = "DISCONNECTED", this.device = null, this.pair = null;
                         return [2];
@@ -2672,37 +2785,37 @@ var Tt = y(function (z) {
         };
         return class_10;
     }());
-    z.MiniAppConnection = jt;
-    var os = Wr();
-    Object.defineProperty(z, "MiniAppDiscovery", { enumerable: !0, get: function () { return os.MiniAppDiscovery; } });
+    z.MiniAppConnection = xt;
+    var ps = zr();
+    Object.defineProperty(z, "MiniAppDiscovery", { enumerable: !0, get: function () { return ps.MiniAppDiscovery; } });
 });
-var cs = {};
-Qr(cs, { WechatBleBluetooth: function () { return qt; }, WechatBleConnectedDevice: function () { return Be; } });
-module.exports = Xr(cs);
-var Nr = Se(Tt());
-var Be = (function () {
-    function Be(e) {
+var ws = {};
+ei(ws, { WechatBleBluetooth: function () { return Rt; }, WechatBleConnectedDevice: function () { return Le; } });
+module.exports = ti(ws);
+var Vr = ke(Ft());
+var Le = (function () {
+    function Le(e) {
         u(this, "connection");
-        this.connection = new Nr.MiniAppConnection(wx, "wechat", e);
+        this.connection = new Vr.MiniAppConnection(wx, "wechat", e);
     }
-    Be.prototype.notify = function (e) { this.connection.notify(e); };
-    Be.prototype.origin = function () { return this.connection.origin(); };
-    Be.prototype.connectionState = function () { return this.connection.connectionState(); };
-    Be.prototype.deviceName = function () { return this.connection.deviceName(); };
-    Be.prototype.disconnect = function () { return this.connection.disconnect(); };
-    Be.prototype.canRead = function () { return this.connection.canRead(); };
-    Be.prototype.read = function (e) { return this.connection.read(e); };
-    Be.prototype.write = function (e) { return this.connection.write(e); };
-    Be.prototype.flush = function () { this.connection.flush(); };
-    return Be;
+    Le.prototype.notify = function (e) { this.connection.notify(e); };
+    Le.prototype.origin = function () { return this.connection.origin(); };
+    Le.prototype.connectionState = function () { return this.connection.connectionState(); };
+    Le.prototype.deviceName = function () { return this.connection.deviceName(); };
+    Le.prototype.disconnect = function () { return this.connection.disconnect(); };
+    Le.prototype.canRead = function () { return this.connection.canRead(); };
+    Le.prototype.read = function (e) { return this.connection.read(e); };
+    Le.prototype.write = function (e) { return this.connection.write(e); };
+    Le.prototype.flush = function () { this.connection.flush(); };
+    return Le;
 }());
-var Fr = Se(Tt()), H = Se(Je()), te = Se(Lt());
-var Rr = 247, qt = (function () {
+var Gr = ke(Ft()), H = ke(Xe()), re = ke(Tt());
+var $r = 247, Rt = (function () {
     function class_11(e) {
         u(this, "options");
         u(this, "discovery");
         u(this, "connectedDevice");
-        this.options = e, this.discovery = new Fr.MiniAppDiscovery(wx, e);
+        this.options = e, this.discovery = new Gr.MiniAppDiscovery(wx, e);
     }
     class_11.prototype.isDiscovery = function () {
         return __awaiter(this, void 0, void 0, function () { return __generator(this, function (_a) {
@@ -2730,13 +2843,13 @@ var Rr = 247, qt = (function () {
                     return [4, this.stopDiscovery().catch(function () { })];
                 case 3:
                     _a.sent();
-                    return [4, te.default.set(300)];
+                    return [4, re.default.set(300)];
                 case 4:
                     _a.sent();
                     return [4, this.createBLEConnectionWithRetry({ deviceId: r.deviceId, timeout: t == null ? void 0 : t.timeout })];
                 case 5:
                     _a.sent();
-                    return [4, te.default.set(500)];
+                    return [4, re.default.set(500)];
                 case 6:
                     _a.sent();
                     return [4, this.setBLEMTU(r.deviceId)];
@@ -2753,7 +2866,7 @@ var Rr = 247, qt = (function () {
                     c = (l = this.options) == null ? void 0 : l.flowControl;
                     c != null && c.enabled && s > 0 && (c = __assign(__assign({}, c), { initialMtu: s }));
                     a = { device: r, scpair: o, flowControl: c, negotiatedMtu: s };
-                    this.connectedDevice = new Be(a);
+                    this.connectedDevice = new Le(a);
                     return [4, this.stopDiscovery().catch(function () { })];
                 case 10: return [2, (_a.sent(), Promise.resolve(this.connectedDevice))];
             }
@@ -2771,7 +2884,7 @@ var Rr = 247, qt = (function () {
                         return [4, this.closeBluetoothAdapter()];
                     case 2:
                         _a.sent();
-                        return [4, te.default.set(300)];
+                        return [4, re.default.set(300)];
                     case 3: return [2, (_a.sent(), this.discovery.start(function () { return __awaiter(_this, void 0, void 0, function () { var e, _a, _b; return __generator(this, function (_c) {
                             switch (_c.label) {
                                 case 0: return [4, this.openBluetoothAdapter()];
@@ -2782,7 +2895,7 @@ var Rr = 247, qt = (function () {
                                     e = _c.sent();
                                     _a = e.available;
                                     if (_a) return [3, 4];
-                                    return [4, te.default.set(500)];
+                                    return [4, re.default.set(500)];
                                 case 3:
                                     _a = (_c.sent());
                                     _c.label = 4;
@@ -2793,7 +2906,7 @@ var Rr = 247, qt = (function () {
                                     return [4, this.stopDiscovery()];
                                 case 5:
                                     _c.sent();
-                                    return [4, te.default.set(500)];
+                                    return [4, re.default.set(500)];
                                 case 6:
                                     _b = (_c.sent());
                                     _c.label = 7;
@@ -2851,7 +2964,7 @@ var Rr = 247, qt = (function () {
                     return [4, this.closeBLEConnection(e.deviceId)];
                 case 5:
                     _a.sent();
-                    return [4, te.default.set(500)];
+                    return [4, re.default.set(500)];
                 case 6:
                     _a.sent();
                     return [3, 7];
@@ -2881,7 +2994,7 @@ var Rr = 247, qt = (function () {
             catch (t) {
                 return [2, 0];
             }
-            return [2, typeof wx.setBLEMTU != "function" ? 0 : new Promise(function (t) { wx.setBLEMTU({ deviceId: e, mtu: Rr, success: function () { return t(Rr); }, fail: function (r) { console.warn("[BLE] setBLEMTU failed; using default MTU", r), t(0); } }); })];
+            return [2, typeof wx.setBLEMTU != "function" ? 0 : new Promise(function (t) { wx.setBLEMTU({ deviceId: e, mtu: $r, success: function () { return t($r); }, fail: function (r) { console.warn("[BLE] setBLEMTU failed; using default MTU", r), t(0); } }); })];
         }); });
     };
     class_11.prototype.getBLEDeviceServices = function (e) {
@@ -2907,8 +3020,8 @@ var Rr = 247, qt = (function () {
     };
     class_11.prototype.findSCPair = function (e) {
         return __awaiter(this, void 0, void 0, function () {
-            var r, s, n, o, c, a, d, l, f, v, p, b, t, _a, _b, h, w, e_25_1, _c, _d, h, w, m, B, w_2, w_2_1, M, w_3, w_3_1, M, _f, _g, h, m, _h, _j, h, w, m, B, _k, _l, h, m;
-            var e_25, _m, e_26, _o, e_27, _p, e_28, _q, e_29, _s, e_30, _u, e_31, _v;
+            var r, s, n, o, c, a, d, l, f, v, p, g, t, _a, _b, h, w, e_26_1, _c, _d, h, w, b, B, w_2, w_2_1, M, w_3, w_3_1, M, _f, _g, h, b, _h, _j, h, w, b, B, _k, _l, h, b;
+            var e_26, _m, e_27, _o, e_28, _p, e_29, _q, e_30, _s, e_31, _u, e_32, _v;
             var _this = this;
             return __generator(this, function (_w) {
                 switch (_w.label) {
@@ -2932,14 +3045,14 @@ var Rr = 247, qt = (function () {
                         return [3, 2];
                     case 5: return [3, 8];
                     case 6:
-                        e_25_1 = _w.sent();
-                        e_25 = { error: e_25_1 };
+                        e_26_1 = _w.sent();
+                        e_26 = { error: e_26_1 };
                         return [3, 8];
                     case 7:
                         try {
                             if (_b && !_b.done && (_m = _a.return)) _m.call(_a);
                         }
-                        finally { if (e_25) throw e_25.error; }
+                        finally { if (e_26) throw e_26.error; }
                         return [7];
                     case 8:
                         if ((s = (r = this.options) == null ? void 0 : r.flowControl) != null && s.enabled)
@@ -2950,60 +3063,60 @@ var Rr = 247, qt = (function () {
                                     h = _d.value;
                                     if (!H.TBluetoothHelpers.isAllowServices(h.uuid, (c = this.options) == null ? void 0 : c.allowServices))
                                         continue;
-                                    w = t.get(h.uuid), m = null, B = null;
+                                    w = t.get(h.uuid), b = null, B = null;
                                     try {
-                                        for (w_2 = (e_27 = void 0, __values(w)), w_2_1 = w_2.next(); !w_2_1.done; w_2_1 = w_2.next()) {
+                                        for (w_2 = (e_28 = void 0, __values(w)), w_2_1 = w_2.next(); !w_2_1.done; w_2_1 = w_2.next()) {
                                             M = w_2_1.value;
-                                            ((a = this.options) == null ? void 0 : a.allowedWriteCharacteristic.toLowerCase()) == M.uuid.toLowerCase() && (m = M);
-                                        }
-                                    }
-                                    catch (e_27_1) { e_27 = { error: e_27_1 }; }
-                                    finally {
-                                        try {
-                                            if (w_2_1 && !w_2_1.done && (_p = w_2.return)) _p.call(w_2);
-                                        }
-                                        finally { if (e_27) throw e_27.error; }
-                                    }
-                                    try {
-                                        for (w_3 = (e_28 = void 0, __values(w)), w_3_1 = w_3.next(); !w_3_1.done; w_3_1 = w_3.next()) {
-                                            M = w_3_1.value;
-                                            ((d = this.options) == null ? void 0 : d.allowedReadCharacteristic.toLowerCase()) == M.uuid.toLowerCase() && (B = M);
+                                            ((a = this.options) == null ? void 0 : a.allowedWriteCharacteristic.toLowerCase()) == M.uuid.toLowerCase() && (b = M);
                                         }
                                     }
                                     catch (e_28_1) { e_28 = { error: e_28_1 }; }
                                     finally {
                                         try {
-                                            if (w_3_1 && !w_3_1.done && (_q = w_3.return)) _q.call(w_3);
+                                            if (w_2_1 && !w_2_1.done && (_p = w_2.return)) _p.call(w_2);
                                         }
                                         finally { if (e_28) throw e_28.error; }
                                     }
-                                    if (m != null && B != null)
-                                        return [2, { service: h, write: m, read: B }];
+                                    try {
+                                        for (w_3 = (e_29 = void 0, __values(w)), w_3_1 = w_3.next(); !w_3_1.done; w_3_1 = w_3.next()) {
+                                            M = w_3_1.value;
+                                            ((d = this.options) == null ? void 0 : d.allowedReadCharacteristic.toLowerCase()) == M.uuid.toLowerCase() && (B = M);
+                                        }
+                                    }
+                                    catch (e_29_1) { e_29 = { error: e_29_1 }; }
+                                    finally {
+                                        try {
+                                            if (w_3_1 && !w_3_1.done && (_q = w_3.return)) _q.call(w_3);
+                                        }
+                                        finally { if (e_29) throw e_29.error; }
+                                    }
+                                    if (b != null && B != null)
+                                        return [2, { service: h, write: b, read: B }];
                                 }
                             }
-                            catch (e_26_1) { e_26 = { error: e_26_1 }; }
+                            catch (e_27_1) { e_27 = { error: e_27_1 }; }
                             finally {
                                 try {
                                     if (_d && !_d.done && (_o = _c.return)) _o.call(_c);
                                 }
-                                finally { if (e_26) throw e_26.error; }
+                                finally { if (e_27) throw e_27.error; }
                             }
                         try {
                             for (_f = __values(e.services), _g = _f.next(); !_g.done; _g = _f.next()) {
                                 h = _g.value;
                                 if (!H.TBluetoothHelpers.isAllowServices(h.uuid, (l = this.options) == null ? void 0 : l.allowServices))
                                     continue;
-                                m = t.get(h.uuid).find(function (B) { var M = B.properties; return M.write && M.notify; });
-                                if (m)
-                                    return [2, { service: h, write: m, read: m }];
+                                b = t.get(h.uuid).find(function (B) { var M = B.properties; return M.write && M.notify; });
+                                if (b)
+                                    return [2, { service: h, write: b, read: b }];
                             }
                         }
-                        catch (e_29_1) { e_29 = { error: e_29_1 }; }
+                        catch (e_30_1) { e_30 = { error: e_30_1 }; }
                         finally {
                             try {
                                 if (_g && !_g.done && (_s = _f.return)) _s.call(_f);
                             }
-                            finally { if (e_29) throw e_29.error; }
+                            finally { if (e_30) throw e_30.error; }
                         }
                         if ((v = (f = this.options) == null ? void 0 : f.allowDetectDifferentCharacteristic) == null || v)
                             try {
@@ -3011,35 +3124,35 @@ var Rr = 247, qt = (function () {
                                     h = _j.value;
                                     if (!H.TBluetoothHelpers.isAllowServices(h.uuid, (p = this.options) == null ? void 0 : p.allowServices))
                                         continue;
-                                    w = t.get(h.uuid), m = w.find(function (M) { return M.properties.write; }), B = w.find(function (M) { return M.properties.notify; });
-                                    if (m && B)
-                                        return [2, { service: h, write: m, read: B }];
-                                }
-                            }
-                            catch (e_30_1) { e_30 = { error: e_30_1 }; }
-                            finally {
-                                try {
-                                    if (_j && !_j.done && (_u = _h.return)) _u.call(_h);
-                                }
-                                finally { if (e_30) throw e_30.error; }
-                            }
-                        else
-                            try {
-                                for (_k = __values(e.services), _l = _k.next(); !_l.done; _l = _k.next()) {
-                                    h = _l.value;
-                                    if (!H.TBluetoothHelpers.isAllowServices(h.uuid, (b = this.options) == null ? void 0 : b.allowServices))
-                                        continue;
-                                    m = t.get(h.uuid).find(function (B) { return B.properties.write; });
-                                    if (m)
-                                        return [2, { service: h, write: m }];
+                                    w = t.get(h.uuid), b = w.find(function (M) { return M.properties.write; }), B = w.find(function (M) { return M.properties.notify; });
+                                    if (b && B)
+                                        return [2, { service: h, write: b, read: B }];
                                 }
                             }
                             catch (e_31_1) { e_31 = { error: e_31_1 }; }
                             finally {
                                 try {
-                                    if (_l && !_l.done && (_v = _k.return)) _v.call(_k);
+                                    if (_j && !_j.done && (_u = _h.return)) _u.call(_h);
                                 }
                                 finally { if (e_31) throw e_31.error; }
+                            }
+                        else
+                            try {
+                                for (_k = __values(e.services), _l = _k.next(); !_l.done; _l = _k.next()) {
+                                    h = _l.value;
+                                    if (!H.TBluetoothHelpers.isAllowServices(h.uuid, (g = this.options) == null ? void 0 : g.allowServices))
+                                        continue;
+                                    b = t.get(h.uuid).find(function (B) { return B.properties.write; });
+                                    if (b)
+                                        return [2, { service: h, write: b }];
+                                }
+                            }
+                            catch (e_32_1) { e_32 = { error: e_32_1 }; }
+                            finally {
+                                try {
+                                    if (_l && !_l.done && (_v = _k.return)) _v.call(_k);
+                                }
+                                finally { if (e_32) throw e_32.error; }
                             }
                         return [2];
                 }

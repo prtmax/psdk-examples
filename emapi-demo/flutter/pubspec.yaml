@@ -36,7 +36,7 @@ dependencies:
   psdk_allblue:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision dc6531f8388040b1d6fb857b7e59660aeebb49b7
+      ref: &psdk_revision 79f6632bcf5f1a2b2a69bc862201746a67711c15
       path: dart/integrations/allblue
   psdk_bluetooth_ble:
     git:
