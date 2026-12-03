@@ -9,7 +9,7 @@ print entry points.
 
 1. From this directory run `pod install --deployment` with read access to
    prtmax/psdk. CocoaPods fetches PSDK revision
-   `dc6531f8388040b1d6fb857b7e59660aeebb49b7` using the
+   `79f6632bcf5f1a2b2a69bc862201746a67711c15` using the
    [Apple demos' shared source specification](../../ios-native-swift/PSDKAppleSources.podspec).
 2. Open `EMAPIIOSDemo.xcworkspace`. The workspace builds and embeds the SDK's
    `emapi`, `esc`, `father` and `adapter` framework targets. The app deployment
@@ -21,8 +21,9 @@ xcodebuild -workspace EMAPIIOSDemo.xcworkspace -scheme EMAPIIOSDemo \
   -destination 'generic/platform=iOS Simulator' -jobs 2 CODE_SIGNING_ALLOWED=NO build
 ```
 
-The pinned Apple transport uses the ALLBlue v0.2.0 XCFramework and links
-`SystemConfiguration` on iOS.
+The pinned Apple transport uses `allblue-v0.2.1-apple-universal.xcframework.zip`
+(SHA-256 `1cc945d1d4c77452c8e27f2d8bb2b8e6dd1522a325ae08fd7e4ea7aba51ef355`)
+and links `SystemConfiguration` on iOS.
 
 At this revision `EMAPISession` implements `readNextReportWithError:`.
 The demo supplies the existing printer selector by forwarding to the

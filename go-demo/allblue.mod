@@ -2,10 +2,10 @@ module psdk-go-demo
 
 go 1.22
 
-require github.com/prtmax/psdk-go v0.0.2-0.20261202232012-f2fd33f38842
+require github.com/prtmax/psdk-go v0.0.2-0.20261203062447-6d69855d2fa3
 
 require (
-	github.com/fewensa/allblue/go v0.2.0 // indirect
+	github.com/fewensa/allblue/go v0.2.1 // indirect
 	github.com/go-ole/go-ole v1.2.6 // indirect
 	github.com/godbus/dbus/v5 v5.1.0 // indirect
 	github.com/saltosystems/winrt-go v0.0.0-20240509164145-4f7860a3bd2b // indirect
