@@ -18,12 +18,10 @@ class LanSetupController extends ChangeNotifier {
     this.feedback,
     this.bleNamePrefixFilter = '',
     VerifiedPrinterIpCache? ipCache,
-    AndroidMulticastLock? multicastLock,
-    AndroidLanDiscoverySession? lanDiscoverySession,
     LanPrinterDiscovery? discovery,
     this.manualHostProber,
     this.scannerFactory,
-    this.useAndroidDiscoveryHooks = true,
+    this.useWifiInterface = true,
     this.postProvisionDiscoveryDelay = const Duration(milliseconds: 2500),
     this.provisionSettleDelay = const Duration(seconds: 2),
     this.provisionPollInterval = const Duration(milliseconds: 500),
@@ -31,16 +29,11 @@ class LanSetupController extends ChangeNotifier {
     this.scanProbeInterval = const Duration(seconds: 1),
     this.discoveryAttempts = 2,
   }) : _verifiedPrinterIpCache = ipCache ?? VerifiedPrinterIpCache(),
-       _multicastLock = multicastLock ?? AndroidMulticastLock(),
-       _lanDiscoverySession =
-           lanDiscoverySession ?? AndroidLanDiscoverySession(),
        _discoveryOverride = discovery;
 
   final CloudPrinterFamily family;
   final ProtocolInspectorController inspector;
   final DemoFeedbackCenter? feedback;
-  final AndroidMulticastLock _multicastLock;
-  final AndroidLanDiscoverySession _lanDiscoverySession;
   final LanPrinterDiscovery? _discoveryOverride;
   final Future<DiscoveredCloudPrinter?> Function(
     String host,
@@ -48,7 +41,7 @@ class LanSetupController extends ChangeNotifier {
   )?
   manualHostProber;
   final LanPrinterScanner Function()? scannerFactory;
-  final bool useAndroidDiscoveryHooks;
+  final bool useWifiInterface;
   final Duration postProvisionDiscoveryDelay;
   final Duration provisionSettleDelay;
   final Duration provisionPollInterval;
@@ -138,11 +131,8 @@ class LanSetupController extends ChangeNotifier {
     final discovery =
         _discoveryOverride ??
         LanPrinterDiscovery(
-          lanDiscoverySession: _lanDiscoverySession,
-          multicastLock: _multicastLock,
           ipCache: _verifiedPrinterIpCache,
           scannerFactory: scannerFactory,
-          useAndroidDiscoveryHooks: useAndroidDiscoveryHooks,
           debugLogger: _recordDiscoveryLog,
         );
     _activeDiscovery = discovery;
@@ -157,8 +147,7 @@ class LanSetupController extends ChangeNotifier {
         onAttempt: (attempt, maxAttempts) {
           if (_disposed) return;
           if (attempt > 1) {
-            statusMessage =
-                '首次扫描未发现打印机，正在重建 Wi-Fi 绑定并重试（第 $attempt/$maxAttempts 次）…';
+            statusMessage = '首次扫描未发现打印机，正在重新扫描（第 $attempt/$maxAttempts 次）…';
             notifyListeners();
           }
         },
@@ -246,64 +235,42 @@ class LanSetupController extends ChangeNotifier {
     }
 
     await _run('正在探测 $host:9100…', () async {
-      var networkSessionHeld = false;
-      String? wifiInterface;
-      try {
-        if (useAndroidDiscoveryHooks) {
-          try {
-            networkSessionHeld = await _lanDiscoverySession.begin();
-            if (networkSessionHeld) {
-              try {
-                final androidNetwork = await _lanDiscoverySession
-                    .currentNetwork();
-                wifiInterface = androidNetwork?.interfaceName;
-              } catch (_) {}
-            }
-          } catch (error) {
-            _recordDiscoveryLog('Android Wi-Fi 网络绑定失败：$error');
-          }
-          wifiInterface ??= await defaultResolveWifiInterfaceName();
-        }
+      final wifiInterface = useWifiInterface
+          ? await defaultResolveWifiInterfaceName()
+          : null;
 
-        DiscoveredCloudPrinter? probed;
-        if (manualHostProber != null) {
-          probed = await manualHostProber!(host, wifiInterface);
-        } else {
-          final network = RealTransportHelper(inspector).createRealNetwork();
-          try {
-            final dev = await network.connect(
-              host,
-              9100,
-              networkInterface: wifiInterface,
-            );
-            await dev.disconnect();
-          } finally {
-            network.dispose();
-          }
-          probed = DiscoveredCloudPrinter(
-            id: host,
-            displayName: host,
-            family: family,
-            host: host,
-            port: 9100,
+      DiscoveredCloudPrinter? probed;
+      if (manualHostProber != null) {
+        probed = await manualHostProber!(host, wifiInterface);
+      } else {
+        final network = RealTransportHelper(inspector).createRealNetwork();
+        try {
+          final dev = await network.connect(
+            host,
+            9100,
             networkInterface: wifiInterface,
           );
+          await dev.disconnect();
+        } finally {
+          network.dispose();
         }
-
-        if (probed == null) {
-          statusMessage = '未在 $host:9100 检测到兼容打印机';
-          return;
-        }
-        upsertAndSelectPrinter(probed);
-        statusMessage =
-            '已通过直连发现：${selectedPrinter!.displayName} (${selectedPrinter!.host}:${selectedPrinter!.port})';
-      } finally {
-        if (networkSessionHeld) {
-          try {
-            await _lanDiscoverySession.end();
-          } catch (_) {}
-        }
+        probed = DiscoveredCloudPrinter(
+          id: host,
+          displayName: host,
+          family: family,
+          host: host,
+          port: 9100,
+          networkInterface: wifiInterface,
+        );
       }
+
+      if (probed == null) {
+        statusMessage = '未在 $host:9100 检测到兼容打印机';
+        return;
+      }
+      upsertAndSelectPrinter(probed);
+      statusMessage =
+          '已通过直连发现：${selectedPrinter!.displayName} (${selectedPrinter!.host}:${selectedPrinter!.port})';
     });
   }
 

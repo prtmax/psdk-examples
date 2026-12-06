@@ -7,35 +7,34 @@ runs without a Bluetooth adapter, printer or D-Bus service.
 
 ## Linux setup
 
-Run the commands below from `go-demo/`. Both module files pin
-`github.com/prtmax/psdk-go` to `6d69855d2fa36f49cf0cf782d56d7e2e895a90f0`,
-the Go revision in PSDK `79f6632bcf5f1a2b2a69bc862201746a67711c15`.
+Use Go 1.22 or later and run the commands below from `go-demo/`. `go.mod` pins
+`github.com/prtmax/psdk-go` to `2b5ebabaee3cb3ab0718ebbd8233797de6b869ab`,
+the Go revision in PSDK `dc48f1f4537edfc1c7c917db82916c7ce6b3518d`.
 Go downloads the SDK into its module cache.
 
 ## Default build (TinyGo BLE)
 
 ```sh
 CGO_ENABLED=0 go test -p 2 ./...
-CGO_ENABLED=0 go build -mod=mod -p 2 ./...
+CGO_ENABLED=0 go build -p 2 ./...
 ```
 
 ## Optional native build (ALLBlue BLE)
 
-Use Go 1.22 or later, a C compiler and the D-Bus development package
+Install a C compiler and the D-Bus development package
 (`libdbus-1-dev` on Debian/Ubuntu). The SDK's make target downloads and
-verifies the native archive. The demo's `allblue.mod` pins the matching Go
-bindings at v0.2.1.
+verifies the native archive. The standard `go.mod` resolves the matching Go bindings at v0.2.9.
 
 ```sh
-go mod download -modfile=allblue.mod
-sdk="$(go list -modfile=allblue.mod -m -f '{{.Dir}}' github.com/prtmax/psdk-go)"
-native="${XDG_CACHE_HOME:-$HOME/.cache}/psdk-go-demo/allblue-v0.2.1/$(go env GOOS)_$(go env GOARCH)"
+go mod download
+sdk="$(go list -m -f '{{.Dir}}' github.com/prtmax/psdk-go)"
+native="${XDG_CACHE_HOME:-$HOME/.cache}/psdk-go-demo/allblue-v0.2.9/$(go env GOOS)_$(go env GOARCH)"
 make -C "$sdk" NATIVE_DIR="$native" allblue-native
 (
   export CGO_ENABLED=1
   export CGO_LDFLAGS="-L$native"
-  go test -p 2 -modfile=allblue.mod -tags allblue ./...
-  go build -p 2 -modfile=allblue.mod -tags allblue ./...
+  go test -p 2 -tags allblue ./...
+  go build -p 2 -tags allblue ./...
 )
 ```
 

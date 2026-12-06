@@ -25,7 +25,7 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
 ## Operating Modes & Protocol Inspector
 
 - **Simulation Mode (Default)**: Exercises the `psdk` encoders, decoders, drivers, and `PureDartColorCoreEngine` offline against in-process transport-boundary loopback stubs.
-- **真机模式**：Android / Windows 通过 `psdk_bluetooth_windows`（底层 `bluetooth_low_energy`）扫描连接；iOS 通过 `psdk_bluetooth_ble`（底层 `bluetooth_low_energy`）。局域网与云打印使用 `Network.scoped`、`CloudWanPrinterDriver`。
+- **真机模式**：Android / Windows 通过 `psdk_bluetooth_windows`（底层 ALLBlue）扫描连接；iOS 通过 `psdk_bluetooth_ble`（底层 ALLBlue）。局域网与云打印使用 `Network.scoped`、`CloudWanPrinterDriver`。
 - **中文界面**：页面、按钮、模式切换、故障及预检提示统一中文；协议名称与原始报文保留。
 - **蓝牙设备列表**：点击扫描立即打开弹窗，边扫描边显示有名称的设备；隐藏空名称及纯空格名称。选中设备或关闭弹窗会停止扫描，扫描结束后可重试。
 - **Wi-Fi 名称自动填写**：真机模式的所有配网页面自动读取当前连接的 Wi-Fi 名称，可手动修改，也可点输入框右侧图标重新读取；读取失败会提示原因，不覆盖读取期间的手动输入。手机需允许定位权限并开启定位服务；模拟模式保留示例名称。
@@ -33,7 +33,7 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
 
 ## Run & Verify
 
-Run from a checkout of `psdk-examples`. Flutter fetches PSDK from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/79f6632bcf5f1a2b2a69bc862201746a67711c15). With Flutter 3.47.4 (Dart 3.13.3), the lockfile resolves the `psdk_allblue` Bluetooth binding and its optional network dependency, `allblue_net`, against ALLBlue 0.2.1.
+Run from a checkout of `psdk-examples`. Flutter fetches PSDK from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/dc48f1f4537edfc1c7c917db82916c7ce6b3518d). With Flutter 3.47.4 (Dart 3.13.3), the Bluetooth and network providers resolve their ALLBlue 0.2.9 dependencies directly.
 
 ```sh
 cd cloud-print-demo

@@ -8,7 +8,7 @@ This demo targets Android (Classic + BLE) and iOS (BLE) Bluetooth.
 
 ## Run
 
-Flutter fetches all PSDK packages from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/79f6632bcf5f1a2b2a69bc862201746a67711c15). With Flutter 3.47.4 (Dart 3.13.3), the lockfile resolves the `psdk_allblue` Bluetooth binding and its optional network dependency, `allblue_net`, against ALLBlue 0.2.1.
+Flutter fetches all PSDK packages from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/dc48f1f4537edfc1c7c917db82916c7ce6b3518d). With Flutter 3.47.4 (Dart 3.13.3), the Bluetooth providers resolve their ALLBlue 0.2.9 dependencies directly.
 
 ```sh
 flutter pub get

@@ -30,7 +30,7 @@ android {
 }
 
 dependencies {
-    implementation(gradle.ext.has('allBlueAndroid') ? gradle.ext.allBlueAndroid(project) : files('gradle/allblue-android-0.2.1.aar'))
+    implementation(gradle.ext.has('allBlueAndroid') ? gradle.ext.allBlueAndroid(project) : files('gradle/allblue-android-0.2.9.aar'))
     implementation fileTree(dir: "libs", include: ["*.aar"])
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.2'

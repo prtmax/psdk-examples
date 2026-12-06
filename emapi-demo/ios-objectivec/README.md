@@ -9,7 +9,7 @@ print entry points.
 
 1. From this directory run `pod install --deployment` with read access to
    prtmax/psdk. CocoaPods fetches PSDK revision
-   `79f6632bcf5f1a2b2a69bc862201746a67711c15` using the
+   `dc48f1f4537edfc1c7c917db82916c7ce6b3518d` using the
    [Apple demos' shared source specification](../../ios-native-swift/PSDKAppleSources.podspec).
 2. Open `EMAPIIOSDemo.xcworkspace`. The workspace builds and embeds the SDK's
    `emapi`, `esc`, `father` and `adapter` framework targets. The app deployment
@@ -21,8 +21,8 @@ xcodebuild -workspace EMAPIIOSDemo.xcworkspace -scheme EMAPIIOSDemo \
   -destination 'generic/platform=iOS Simulator' -jobs 2 CODE_SIGNING_ALLOWED=NO build
 ```
 
-The pinned Apple transport uses `allblue-v0.2.1-apple-universal.xcframework.zip`
-(SHA-256 `1cc945d1d4c77452c8e27f2d8bb2b8e6dd1522a325ae08fd7e4ea7aba51ef355`)
+The pinned Apple transport uses `allblue-v0.2.9-apple-universal.xcframework.zip`
+(SHA-256 `cba4ba1ad08e56071a12e724e1406d77da0540991fccd390ff45990be4c57543`)
 and links `SystemConfiguration` on iOS.
 
 At this revision `EMAPISession` implements `readNextReportWithError:`.

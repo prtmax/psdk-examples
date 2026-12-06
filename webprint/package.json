@@ -10,8 +10,8 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@allbluex/core": "^0.2.1",
-    "@allbluex/web": "^0.2.1",
+    "@allbluex/core": "0.2.9",
+    "@allbluex/web": "0.2.9",
     "@psdk/cpcl": "0.7.22",
     "@psdk/esc": "0.7.22",
     "@psdk/frame-father": "0.7.22",

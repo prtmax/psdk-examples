@@ -1,9 +1,9 @@
 # Java and Android demo SDKs
 
 These standalone projects bundle the Java artifacts built from
-[PSDK 79f6632bcf5f1a2b2a69bc862201746a67711c15](https://github.com/prtmax/psdk/commit/79f6632bcf5f1a2b2a69bc862201746a67711c15).
+[PSDK dc48f1f4537edfc1c7c917db82916c7ce6b3518d](https://github.com/prtmax/psdk/commit/dc48f1f4537edfc1c7c917db82916c7ce6b3518d).
 The version in that reactor's POMs is `0.1.18-GA`. ALLBlue's transport release
-is `0.2.1`. Keep the CardPrinter vendor jar, Thai patch, PDF jars, and each
+is `0.2.9`. Keep the CardPrinter vendor jar, Thai patch, PDF jars, and each
 app's existing native libraries alongside its PSDK jar.
 
 ## Building the demos
@@ -12,7 +12,7 @@ Run the existing Gradle wrapper inside an Android demo, or Maven inside
 `java-demo`:
 
 ```sh
-bash gradlew --no-daemon --max-workers=4 :app:testDebugUnitTest :app:assembleDebug
+bash gradlew --no-daemon --max-workers=2 :app:testDebugUnitTest :app:assembleDebug
 mvn -T 2 clean package
 ```
 

@@ -23,8 +23,6 @@ class InkjetController extends ChangeNotifier {
     required this.registry,
     required this.colorCore,
     this.feedback,
-    AndroidMulticastLock? multicastLock,
-    AndroidLanDiscoverySession? lanDiscoverySession,
     VerifiedPrinterIpCache? ipCache,
     PrinterWifiSession? printerWifiSession,
     LocalImagePickerService? localImagePicker,
@@ -35,7 +33,7 @@ class InkjetController extends ChangeNotifier {
     InkjetBleGattHooks? bleGattHooksOverride,
     ConnectedDevice<dynamic>? Function()? directDeviceOverride,
     this.allowLoopbackForTesting = false,
-    this.useAndroidDiscoveryHooks = true,
+    this.useWifiInterface = true,
     this.postProvisionDiscoveryDelay = const Duration(seconds: 3),
     this.provisionSettleDelay = const Duration(seconds: 2),
     this.provisionPollInterval = const Duration(milliseconds: 500),
@@ -45,10 +43,7 @@ class InkjetController extends ChangeNotifier {
     this.localImageMaxWidth = 1200,
     this.localImageMaxHeight = 1600,
     this.bleNamePrefixFilter = 'h100',
-  }) : _multicastLock = multicastLock ?? AndroidMulticastLock(),
-       _lanDiscoverySession =
-           lanDiscoverySession ?? AndroidLanDiscoverySession(),
-       _verifiedPrinterIpCache = ipCache ?? VerifiedPrinterIpCache(),
+  }) : _verifiedPrinterIpCache = ipCache ?? VerifiedPrinterIpCache(),
        _printerWifiSession = printerWifiSession ?? PrinterWifiSession(),
        _localImagePicker = localImagePicker ?? const LocalImagePickerService(),
        _discoveryScannerFactory = discoveryScannerFactory,
@@ -62,8 +57,6 @@ class InkjetController extends ChangeNotifier {
   final DemoFeedbackCenter? feedback;
   final CloudPrinterRegistry registry;
   final ColorCoreEngine colorCore;
-  final AndroidMulticastLock _multicastLock;
-  final AndroidLanDiscoverySession _lanDiscoverySession;
   final PrinterWifiSession _printerWifiSession;
   final LocalImagePickerService _localImagePicker;
   final LanPrinterScanner Function()? _discoveryScannerFactory;
@@ -73,7 +66,7 @@ class InkjetController extends ChangeNotifier {
   final InkjetBleGattHooks? _bleGattHooksOverride;
   final ConnectedDevice<dynamic>? Function()? _directDeviceOverride;
   final bool allowLoopbackForTesting;
-  final bool useAndroidDiscoveryHooks;
+  final bool useWifiInterface;
   final Duration postProvisionDiscoveryDelay;
   final Duration provisionSettleDelay;
   final Duration provisionPollInterval;
@@ -311,11 +304,8 @@ class InkjetController extends ChangeNotifier {
     }
 
     final discovery = LanPrinterDiscovery(
-      lanDiscoverySession: _lanDiscoverySession,
-      multicastLock: _multicastLock,
       ipCache: _verifiedPrinterIpCache,
       scannerFactory: customScannerFactory,
-      useAndroidDiscoveryHooks: useAndroidDiscoveryHooks,
       allowLoopbackResponses: allowLoopbackForTesting,
       debugLogger: _recordDiscoveryInfo,
     );
@@ -330,7 +320,7 @@ class InkjetController extends ChangeNotifier {
         onAttempt: (attempt, maxAttempts) {
           if (_disposed) return;
           statusMessage = attempt > 1
-              ? '第一次扫描未发现打印机，正在重建 Wi-Fi 网络绑定并重试（第 $attempt/$maxAttempts 次）…'
+              ? '第一次扫描未发现打印机，正在重新扫描（第 $attempt/$maxAttempts 次）…'
               : '正在发现局域网打印机（第 $attempt/$maxAttempts 次，'
                     '每次最长 ${timeout.inSeconds} 秒）…';
           _notifyIfAlive();
@@ -393,16 +383,6 @@ class InkjetController extends ChangeNotifier {
     );
   }
 
-  void _recordDiscoveryWarning(String message) {
-    inspector.recordText(
-      family: CloudPrinterFamily.colorInkjetPjl,
-      transport: 'Discovery',
-      direction: WireDirection.rx,
-      text: message,
-      decodedSummary: message,
-    );
-  }
-
   Future<void> probeManualHost(String rawHost) async {
     final host = rawHost.trim();
     if (host.isEmpty ||
@@ -419,8 +399,6 @@ class InkjetController extends ChangeNotifier {
     }
 
     await _runBusy('正在探测 $host:$inkjetTcpPort…', () async {
-      var networkSessionHeld = false;
-      String? wifiInterface;
       InkjetDiscoveryAdapter? adapter;
       try {
         final networkBinder =
@@ -429,21 +407,9 @@ class InkjetController extends ChangeNotifier {
               inspector,
               CloudPrinterFamily.colorInkjetPjl,
             );
-        if (useAndroidDiscoveryHooks) {
-          try {
-            networkSessionHeld = await _lanDiscoverySession.begin();
-            if (networkSessionHeld) {
-              try {
-                final androidNetwork = await _lanDiscoverySession
-                    .currentNetwork();
-                wifiInterface = androidNetwork?.interfaceName;
-              } catch (_) {}
-            }
-          } catch (error) {
-            _recordDiscoveryWarning('Android Wi-Fi 网络绑定失败：$error');
-          }
-          wifiInterface ??= await networkBinder.resolveWifiInterfaceName();
-        }
+        final wifiInterface = useWifiInterface
+            ? await networkBinder.resolveWifiInterfaceName()
+            : null;
         adapter = InkjetDiscoveryAdapter(
           networkBinder: networkBinder,
           softApProbeTransport: _softApProbeOverride,
@@ -465,11 +431,6 @@ class InkjetController extends ChangeNotifier {
             '(${selectedPrinter!.host}:${selectedPrinter!.port})';
       } finally {
         await adapter?.dispose();
-        if (networkSessionHeld) {
-          try {
-            await _lanDiscoverySession.end();
-          } catch (_) {}
-        }
       }
     });
   }

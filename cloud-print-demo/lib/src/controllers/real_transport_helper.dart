@@ -1,8 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:bluetooth_low_energy/bluetooth_low_energy.dart'
-    hide ConnectionState;
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -17,7 +16,6 @@ import 'package:psdk_network/psdk_network.dart';
 import '../models/protocol_inspector.dart';
 import 'inspected_device.dart';
 
-/// bluetooth_windows 使用 bluetooth_low_energy，包含 Android 原生实现。
 class RealTransportHelper extends ChangeNotifier {
   RealTransportHelper(this.inspector);
 
@@ -137,8 +135,8 @@ class RealTransportHelper extends ChangeNotifier {
     _notifyIfAlive();
     try {
       if (Platform.isAndroid) {
-        final version = await AndroidLanDiscoverySession().sdkInt();
-        final permissions = (version ?? 31) >= 31
+        final android = await DeviceInfoPlugin().androidInfo;
+        final permissions = android.version.sdkInt >= 31
             ? [Permission.bluetoothScan, Permission.bluetoothConnect]
             : [Permission.locationWhenInUse];
         final statuses = await permissions.request();
@@ -150,20 +148,8 @@ class RealTransportHelper extends ChangeNotifier {
       if (_scanCancelled) return const [];
       if (_useIosBle) return await _scanIos(family, timeout);
       final ble = _ensureBle();
-      final manager = ble.origin();
-      if (manager.state == BluetoothLowEnergyState.unknown) {
-        await manager.stateChanged
-            .firstWhere(
-              (event) => event.state != BluetoothLowEnergyState.unknown,
-            )
-            .timeout(const Duration(seconds: 5));
-      }
-      if (manager.state == BluetoothLowEnergyState.unauthorized) {
-        await manager.authorize();
-      }
-      // 直接读取原生状态，规避旧版 availableBluetooth 返回值方向相反。
-      if (manager.state != BluetoothLowEnergyState.poweredOn) {
-        lastError = '蓝牙不可用，请开启蓝牙并检查权限（${manager.state.name}）';
+      if (!await ble.availableBluetooth() || !await ble.bluetoothIsEnabled()) {
+        lastError = '蓝牙不可用，请开启蓝牙并检查权限';
         return const [];
       }
       if (_scanCancelled) return const [];
@@ -235,15 +221,7 @@ class RealTransportHelper extends ChangeNotifier {
         await connection.disconnect();
         return null;
       }
-      final manager = ble.origin();
-      final peripheral = nativeDevice.origin.peripheral;
-      final mtu = Platform.isAndroid && connection is WindowsConnectedDevice
-          ? connection.negotiatedMtu
-          : await manager.getMaximumWriteLength(
-                  peripheral,
-                  type: GATTCharacteristicWriteType.withResponse,
-                ) +
-                3;
+      final mtu = nativeConnection.negotiatedMtu;
       final inspected = DemoBleConnection(
         connection,
         inspector,

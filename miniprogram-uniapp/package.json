@@ -10,7 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@allbluex/miniapp": "^0.2.1",
+    "@allbluex/miniapp": "0.2.9",
     "@psdk/cpcl": "0.7.22",
     "@psdk/device-ble-uniapp": "file:vendor/psdk-device-ble-uniapp-0.7.22.tgz",
     "@psdk/device-miniapp-ble": "file:vendor/psdk-device-miniapp-ble-0.7.22.tgz",

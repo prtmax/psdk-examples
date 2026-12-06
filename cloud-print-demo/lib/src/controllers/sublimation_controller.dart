@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:psdk_color_core/psdk_color_core.dart';
 import 'package:psdk_device_adapter/psdk_device_adapter.dart';
 import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
-import 'package:psdk_fruit_inkjet/psdk_fruit_inkjet.dart';
 import 'package:psdk_fruit_sublimation/psdk_fruit_sublimation.dart';
 import 'package:psdk_network/psdk_network.dart';
 
@@ -36,7 +35,6 @@ class SublimationController extends ChangeNotifier {
     required this.registry,
     required this.colorCore,
     this.feedback,
-    AndroidLanDiscoverySession? lanDiscoverySession,
     VerifiedPrinterIpCache? ipCache,
     PrinterWifiSession? printerWifiSession,
     LocalImagePickerService? localImagePicker,
@@ -47,7 +45,7 @@ class SublimationController extends ChangeNotifier {
     )?
     manualHostProberOverride,
     ConnectedDevice<dynamic>? Function()? directDeviceOverride,
-    bool useAndroidDiscoveryHooks = true,
+    bool useWifiInterface = true,
     this.allowLoopbackForTesting = false,
     this.statusPollInterval = const Duration(milliseconds: 500),
     Duration postProvisionDiscoveryDelay = const Duration(milliseconds: 2500),
@@ -60,23 +58,20 @@ class SublimationController extends ChangeNotifier {
     this.cardHeight = SublimationCardCanvas.standardHeight,
     this.printQuality = CloudPrintQuality.standard,
     this.clearCacheAwaitAck = false,
-  }) : _lanDiscoverySession =
-           lanDiscoverySession ?? AndroidLanDiscoverySession(),
-       _printerWifiSession = printerWifiSession ?? PrinterWifiSession(),
+  }) : _printerWifiSession = printerWifiSession ?? PrinterWifiSession(),
        _localImagePicker = localImagePicker ?? const LocalImagePickerService(),
        _discoveryScannerFactory = discoveryScannerFactory,
        _manualHostProberOverride = manualHostProberOverride,
        _directDeviceOverride = directDeviceOverride,
-       _useAndroidDiscoveryHooks = useAndroidDiscoveryHooks {
+       _useWifiInterface = useWifiInterface {
     setup = LanSetupController(
       family: CloudPrinterFamily.sublimationRpc,
       inspector: inspector,
       feedback: feedback,
       bleNamePrefixFilter: 'z11',
       ipCache: ipCache,
-      lanDiscoverySession: _lanDiscoverySession,
       scannerFactory: _discoveryScannerFactory,
-      useAndroidDiscoveryHooks: _useAndroidDiscoveryHooks,
+      useWifiInterface: _useWifiInterface,
       manualHostProber: _manualHostProberOverride ?? _probeSublimationHost,
       postProvisionDiscoveryDelay: postProvisionDiscoveryDelay,
       provisionSettleDelay: provisionSettleDelay,
@@ -91,7 +86,6 @@ class SublimationController extends ChangeNotifier {
   final DemoFeedbackCenter? feedback;
   final CloudPrinterRegistry registry;
   final ColorCoreEngine colorCore;
-  final AndroidLanDiscoverySession _lanDiscoverySession;
   final PrinterWifiSession _printerWifiSession;
   final LocalImagePickerService _localImagePicker;
   final LanPrinterScanner Function()? _discoveryScannerFactory;
@@ -101,7 +95,7 @@ class SublimationController extends ChangeNotifier {
   )?
   _manualHostProberOverride;
   final ConnectedDevice<dynamic>? Function()? _directDeviceOverride;
-  final bool _useAndroidDiscoveryHooks;
+  final bool _useWifiInterface;
   final bool allowLoopbackForTesting;
   final Duration statusPollInterval;
   final int cardWidth;
@@ -237,37 +231,20 @@ class SublimationController extends ChangeNotifier {
     final driver = SublimationPrinterDriver(
       colorCore: colorCore,
       transportConnector: (target, timeout) async {
-        var networkSessionHeld = false;
-        try {
-          String? wifiInterface =
-              target.networkInterface ?? directWifiInfo?.interfaceName;
-          if (_useAndroidDiscoveryHooks) {
-            try {
-              networkSessionHeld = await _lanDiscoverySession.begin();
-              if (networkSessionHeld && wifiInterface == null) {
-                wifiInterface = (await _lanDiscoverySession.currentNetwork())
-                    ?.interfaceName;
-              }
-            } catch (_) {}
-            wifiInterface ??= await DefaultInkjetNetworkBinder()
-                .resolveWifiInterfaceName();
-          }
-          return await InspectedNetworkBinder(
-            inspector,
-            CloudPrinterFamily.sublimationRpc,
-          ).connectDevice(
-            target.host,
-            target.port,
-            timeout: timeout,
-            networkInterface: wifiInterface,
-          );
-        } finally {
-          if (networkSessionHeld) {
-            try {
-              await _lanDiscoverySession.end();
-            } catch (_) {}
-          }
+        String? wifiInterface =
+            target.networkInterface ?? directWifiInfo?.interfaceName;
+        if (_useWifiInterface) {
+          wifiInterface ??= await defaultResolveWifiInterfaceName();
         }
+        return InspectedNetworkBinder(
+          inspector,
+          CloudPrinterFamily.sublimationRpc,
+        ).connectDevice(
+          target.host,
+          target.port,
+          timeout: timeout,
+          networkInterface: wifiInterface,
+        );
       },
       statusPollInterval: statusPollInterval,
     );

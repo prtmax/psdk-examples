@@ -10,32 +10,23 @@ dependencies:
   flutter:
     sdk: flutter
 
-  bluetooth_low_energy: &bluetooth_low_energy_source
-    git:
-      url: https://github.com/0xfe10/bluetooth_low_energy.git
-      ref: 616161c29a976cdbfa07af647e05e739de12c531
-      path: bluetooth_low_energy
+  device_info_plus: ^12.4.0
   network_info_plus: 7.0.0
   flutter_localizations:
     sdk: flutter
   permission_handler: ^12.0.1
 
-  psdk_allblue:
-    git:
-      url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision 79f6632bcf5f1a2b2a69bc862201746a67711c15
-      path: dart/integrations/allblue
   psdk_color_core: &psdk_color_core_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: *psdk_revision
+      ref: &psdk_revision dc48f1f4537edfc1c7c917db82916c7ce6b3518d
       path: dart/algorithms/color_core
   psdk_bluetooth_windows:
     git:
       url: https://github.com/prtmax/psdk.git
       ref: *psdk_revision
       path: dart/devices/bluetooth_windows
-  psdk_bluetooth_ble:
+  psdk_bluetooth_ble: &psdk_bluetooth_ble_source
     git:
       url: https://github.com/prtmax/psdk.git
       ref: *psdk_revision
@@ -102,10 +93,8 @@ dependencies:
       path: dart/devices/network
 
 dependency_overrides:
-  # Use one BLE source for the BLE and Windows SDK packages.
-  bluetooth_low_energy: *bluetooth_low_energy_source
-
   # SDK packages still declare hosted dependencies on each other.
+  psdk_bluetooth_ble: *psdk_bluetooth_ble_source
   psdk_bluetooth_traits: *psdk_bluetooth_traits_source
   psdk_color_core: *psdk_color_core_source
   psdk_device_adapter: *psdk_device_adapter_source
