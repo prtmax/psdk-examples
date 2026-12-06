@@ -6,7 +6,7 @@ Pod::Spec.new do |s|
   s.author = 'prtmax'
   s.license = { :type => 'Unspecified', :text => 'Refer to the upstream PSDK repository.' }
   s.source = { :git => 'https://github.com/prtmax/psdk.git',
-               :commit => '79f6632bcf5f1a2b2a69bc862201746a67711c15' }
+               :commit => '3e83615bebba3e730979736b846d94d3d540d5a0' }
   s.ios.deployment_target = '9.0'
   # Xcode builds the original package and framework targets from this tree.
   s.preserve_paths = 'swift', 'objectivec'

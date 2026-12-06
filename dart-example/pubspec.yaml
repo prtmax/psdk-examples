@@ -40,15 +40,10 @@ dependencies:
   adaptive_dialog: ^2.8.0
   permission_handler: ^12.0.1
   flutter_smart_dialog: 4.5.4+2
-  psdk_allblue:
-    git:
-      url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision 79f6632bcf5f1a2b2a69bc862201746a67711c15
-      path: dart/integrations/allblue
   psdk_fruit_tspl:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: *psdk_revision
+      ref: &psdk_revision 3e83615bebba3e730979736b846d94d3d540d5a0
       path: dart/fruits/tspl
   psdk_fruit_esc:
     git:
@@ -65,7 +60,7 @@ dependencies:
       url: https://github.com/prtmax/psdk.git
       ref: *psdk_revision
       path: dart/devices/bluetooth_classic
-  psdk_bluetooth_ble:
+  psdk_bluetooth_ble: &psdk_bluetooth_ble_source
     git:
       url: https://github.com/prtmax/psdk.git
       ref: *psdk_revision
@@ -107,14 +102,8 @@ dependencies:
       path: dart/devices/usb_windows
 
 dependency_overrides:
-  # Use one BLE source for the BLE and Windows SDK packages.
-  bluetooth_low_energy:
-    git:
-      url: https://github.com/0xfe10/bluetooth_low_energy.git
-      ref: 616161c29a976cdbfa07af647e05e739de12c531
-      path: bluetooth_low_energy
-
   # SDK packages still declare hosted dependencies on each other.
+  psdk_bluetooth_ble: *psdk_bluetooth_ble_source
   psdk_bluetooth_traits: *psdk_bluetooth_traits_source
   psdk_device_adapter: *psdk_device_adapter_source
   psdk_frame_cloud:
@@ -129,7 +118,8 @@ dependency_overrides:
       ref: *psdk_revision
       path: dart/algorithms/imageb
 
-  win32: ^5.5.0
+  # Match psdk_usb_windows while windows_usb_printer requires win32 4.x.
+  win32: 5.15.0
   permission_handler: ^12.0.1
 
 dev_dependencies:

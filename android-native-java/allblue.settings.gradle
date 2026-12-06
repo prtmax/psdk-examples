@@ -8,6 +8,6 @@ dependencyResolutionManagement.repositories {
 }
 
 gradle.ext.allBlueAndroid = { Project app ->
-    if (gradle.startParameter.offline) return app.files('gradle/allblue-android-0.2.1.aar')
-    return 'io.allblue:allblue-android:0.2.1'
+    if (gradle.startParameter.offline) return app.files('gradle/allblue-android-0.2.9.aar')
+    return 'io.allblue:allblue-android:0.2.9'
 }

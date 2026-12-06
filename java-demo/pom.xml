@@ -16,7 +16,7 @@
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
     <allblue.group>io.allblue</allblue.group>
-    <allblue.version>0.2.1</allblue.version>
+    <allblue.version>0.2.9</allblue.version>
   </properties>
 
   <repositories>

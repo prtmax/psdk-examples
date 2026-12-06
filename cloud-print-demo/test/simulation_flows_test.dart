@@ -129,7 +129,7 @@ class _FlowTestRig {
       networkFactory: thermalBackend.createScopedNetwork,
       discoveryScannerFactory: () =>
           thermalBackend.createScopedNetwork().createScanner(),
-      useAndroidDiscoveryHooks: false,
+      useWifiInterface: false,
       postProvisionDiscoveryDelay: Duration.zero,
       provisionSettleDelay: const Duration(milliseconds: 15),
       provisionPollInterval: const Duration(milliseconds: 15),
@@ -162,7 +162,7 @@ class _FlowTestRig {
                   networkInterface: iface,
                 ),
             directDeviceOverride: () => subTcp,
-            useAndroidDiscoveryHooks: false,
+            useWifiInterface: false,
             statusPollInterval: const Duration(milliseconds: 20),
             postProvisionDiscoveryDelay: Duration.zero,
             provisionSettleDelay: const Duration(milliseconds: 15),
@@ -207,7 +207,7 @@ class _FlowTestRig {
             bleGattHooksOverride: inkjetBle.buildGattHooks(),
             directDeviceOverride: () => inkjetTcp,
             allowLoopbackForTesting: true,
-            useAndroidDiscoveryHooks: false,
+            useWifiInterface: false,
             postProvisionDiscoveryDelay: Duration.zero,
             provisionSettleDelay: const Duration(milliseconds: 15),
             provisionPollInterval: const Duration(milliseconds: 15),
@@ -753,7 +753,7 @@ void main() {
           family: CloudPrinterFamily.sublimationRpc,
           inspector: inspector,
           scannerFactory: () => SublimationLanScanner(transport: simUdp),
-          useAndroidDiscoveryHooks: false,
+          useWifiInterface: false,
           manualHostProber: (host, iface) async {
             probedHosts.add(host);
             return DiscoveredCloudPrinter(
@@ -796,7 +796,7 @@ void main() {
                 registry: rig.registry,
                 colorCore: rig.colorCore,
                 directDeviceOverride: () => z11Tcp,
-                useAndroidDiscoveryHooks: false,
+                useWifiInterface: false,
                 statusPollInterval: const Duration(milliseconds: 20),
                 cardWidth: 96,
                 cardHeight: 64,
@@ -1328,7 +1328,7 @@ void main() {
           ipCache: sharedCache,
           realTransportHelper: helper,
           discoveryScannerFactory: makeMixedScanner,
-          useAndroidDiscoveryHooks: false,
+          useWifiInterface: false,
           scanTimeout: const Duration(milliseconds: 50),
           discoveryAttempts: 1,
         );
@@ -1339,7 +1339,7 @@ void main() {
           registry: CloudPrinterRegistry(),
           colorCore: const PureDartColorCoreEngine(),
           discoveryScannerFactory: makeMixedScanner,
-          useAndroidDiscoveryHooks: false,
+          useWifiInterface: false,
           scanTimeout: const Duration(milliseconds: 50),
           discoveryAttempts: 1,
         );
@@ -1350,7 +1350,7 @@ void main() {
           registry: CloudPrinterRegistry(),
           colorCore: const PureDartColorCoreEngine(),
           discoveryScannerFactory: makeMixedScanner,
-          useAndroidDiscoveryHooks: false,
+          useWifiInterface: false,
           discoveryTimeout: const Duration(milliseconds: 50),
           discoveryAttempts: 1,
         );

@@ -33,15 +33,10 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   permission_handler: ^12.0.1
-  psdk_allblue:
+  psdk_bluetooth_ble: &psdk_bluetooth_ble_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision 79f6632bcf5f1a2b2a69bc862201746a67711c15
-      path: dart/integrations/allblue
-  psdk_bluetooth_ble:
-    git:
-      url: https://github.com/prtmax/psdk.git
-      ref: *psdk_revision
+      ref: &psdk_revision 3e83615bebba3e730979736b846d94d3d540d5a0
       path: dart/devices/bluetooth_ble
   psdk_bluetooth_classic:
     git:
@@ -88,14 +83,8 @@ dependencies:
   share_plus: ^12.0.2
 
 dependency_overrides:
-  # Use one BLE source for the BLE and Windows SDK packages.
-  bluetooth_low_energy:
-    git:
-      url: https://github.com/0xfe10/bluetooth_low_energy.git
-      ref: 616161c29a976cdbfa07af647e05e739de12c531
-      path: bluetooth_low_energy
-
   # SDK packages still declare hosted dependencies on each other.
+  psdk_bluetooth_ble: *psdk_bluetooth_ble_source
   psdk_bluetooth_traits: *psdk_bluetooth_traits_source
   psdk_device_adapter: *psdk_device_adapter_source
   psdk_frame_cloud:

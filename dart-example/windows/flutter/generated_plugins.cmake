@@ -3,11 +3,9 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  bluetooth_low_energy_windows
   dynamic_color
-  flutter_nsd
   permission_handler_windows
-  psdk_allblue
+  psdk_usb_windows
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

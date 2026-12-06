@@ -119,7 +119,7 @@ class _WidgetTestRig {
       networkFactory: thermalBackend.createScopedNetwork,
       discoveryScannerFactory: () =>
           thermalBackend.createScopedNetwork().createScanner(),
-      useAndroidDiscoveryHooks: false,
+      useWifiInterface: false,
       postProvisionDiscoveryDelay: Duration.zero,
       provisionSettleDelay: const Duration(milliseconds: 15),
       provisionPollInterval: const Duration(milliseconds: 15),
@@ -142,7 +142,7 @@ class _WidgetTestRig {
             discoveryScannerFactory: () =>
                 SublimationLanScanner(transport: subUdp),
             directDeviceOverride: () => subTcp,
-            useAndroidDiscoveryHooks: false,
+            useWifiInterface: false,
             statusPollInterval: const Duration(milliseconds: 20),
             cardWidth: 96,
             cardHeight: 64,
@@ -180,7 +180,7 @@ class _WidgetTestRig {
             bleGattHooksOverride: inkjetBle.buildGattHooks(),
             directDeviceOverride: () => inkjetTcp,
             allowLoopbackForTesting: true,
-            useAndroidDiscoveryHooks: false,
+            useWifiInterface: false,
             discoveryTimeout: const Duration(milliseconds: 120),
             discoveryProbeInterval: const Duration(milliseconds: 50),
             discoveryAttempts: 1,
