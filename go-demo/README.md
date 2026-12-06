@@ -9,7 +9,7 @@ runs without a Bluetooth adapter, printer or D-Bus service.
 
 Use Go 1.22 or later and run the commands below from `go-demo/`. `go.mod` pins
 `github.com/prtmax/psdk-go` to `2b5ebabaee3cb3ab0718ebbd8233797de6b869ab`,
-the Go revision in PSDK `0fee1ae80946c7649366777deda8d0fbb1deb2e1`.
+the Go revision in PSDK `3e83615bebba3e730979736b846d94d3d540d5a0`.
 Go downloads the SDK into its module cache.
 
 ## Default build (TinyGo BLE)

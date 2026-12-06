@@ -4,7 +4,7 @@ A new Flutter project.
 
 ## Getting Started
 
-Run `flutter pub get` and `flutter run` with Flutter 3.47.4 (Dart 3.13.3) to use the verified toolchain. The [pinned PSDK revision](https://github.com/prtmax/psdk/tree/0fee1ae80946c7649366777deda8d0fbb1deb2e1) supplies the Bluetooth and USB providers. The Bluetooth, USB, and network providers resolve their ALLBlue 0.2.9 dependencies directly.
+Run `flutter pub get` and `flutter run` with Flutter 3.47.4 (Dart 3.13.3) to use the verified toolchain. The [pinned PSDK revision](https://github.com/prtmax/psdk/tree/3e83615bebba3e730979736b846d94d3d540d5a0) supplies the Bluetooth and USB providers. The Bluetooth, USB, and network providers resolve their ALLBlue 0.2.9 dependencies directly.
 
 A few resources to get you started if this is your first Flutter project:
 

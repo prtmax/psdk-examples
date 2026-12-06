@@ -9,7 +9,7 @@ EXTERNAL SOURCES:
     :podspec: "../../ios-native-swift/PSDKAppleSources.podspec"
 
 SPEC CHECKSUMS:
-  PSDKAppleSources: b76b18d2fa0cd2a7651d3ee8eb5f2d92e95424f2
+  PSDKAppleSources: 41770c76de43db2dbf07a187b2cb42212de44287
 
 PODFILE CHECKSUM: 5cffafa8875186937623adebb956cc6cfa8a5e4a
 

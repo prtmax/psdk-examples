@@ -17,7 +17,8 @@ import '../models/protocol_inspector.dart';
 import 'inspected_device.dart';
 
 class RealTransportHelper extends ChangeNotifier {
-  RealTransportHelper(this.inspector);
+  RealTransportHelper(this.inspector, {WindowsBluetooth? windowsBluetooth})
+    : _ble = windowsBluetooth;
 
   final ProtocolInspectorController inspector;
   WindowsBluetooth? _ble;

@@ -43,7 +43,7 @@ dependencies:
   psdk_fruit_tspl:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision 0fee1ae80946c7649366777deda8d0fbb1deb2e1
+      ref: &psdk_revision 3e83615bebba3e730979736b846d94d3d540d5a0
       path: dart/fruits/tspl
   psdk_fruit_esc:
     git:

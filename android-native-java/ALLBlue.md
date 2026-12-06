@@ -1,7 +1,7 @@
 # Java and Android demo SDKs
 
 These standalone projects bundle the Java artifacts built from
-[PSDK 0fee1ae80946c7649366777deda8d0fbb1deb2e1](https://github.com/prtmax/psdk/commit/0fee1ae80946c7649366777deda8d0fbb1deb2e1).
+[PSDK 3e83615bebba3e730979736b846d94d3d540d5a0](https://github.com/prtmax/psdk/commit/3e83615bebba3e730979736b846d94d3d540d5a0).
 The version in that reactor's POMs is `0.1.18-GA`. ALLBlue's transport release
 is `0.2.9`. Keep the CardPrinter vendor jar, Thai patch, PDF jars, and each
 app's existing native libraries alongside its PSDK jar.
