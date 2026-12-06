@@ -9,7 +9,7 @@ EXTERNAL SOURCES:
     :podspec: "../PSDKAppleSources.podspec"
 
 SPEC CHECKSUMS:
-  PSDKAppleSources: 3c1ab610553ddc58bb4c449a0bea5e2ce50fa627
+  PSDKAppleSources: b76b18d2fa0cd2a7651d3ee8eb5f2d92e95424f2
 
 PODFILE CHECKSUM: fa072cda46564872816878e2d77db7eb5c257dea
 

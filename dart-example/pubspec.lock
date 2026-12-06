@@ -468,8 +468,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/bluetooth_ble"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -477,8 +477,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/bluetooth_classic"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -486,8 +486,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/bluetooth_traits"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -495,8 +495,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/bluetooth_windows"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -504,8 +504,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/packages/device_adapter"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -513,8 +513,8 @@ packages:
     dependency: "direct overridden"
     description:
       path: "dart/packages/frame_cloud"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -522,8 +522,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/packages/frame_father"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -531,8 +531,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/cpcl"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -540,8 +540,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/esc"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -549,8 +549,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/tspl"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -558,8 +558,8 @@ packages:
     dependency: "direct overridden"
     description:
       path: "dart/algorithms/imageb"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -567,8 +567,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/network"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -576,8 +576,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/usb_android"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -585,8 +585,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/usb_windows"
-      ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
-      resolved-ref: dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
+      resolved-ref: "0fee1ae80946c7649366777deda8d0fbb1deb2e1"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"

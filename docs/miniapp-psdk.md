@@ -1,6 +1,6 @@
 # Mini-program BLE packages
 
-These npm archives come from the JavaScript workspace of `prtmax/psdk` at commit `dc48f1f4537edfc1c7c917db82916c7ce6b3518d`. The registry's `@psdk/device-ble-*@0.7.22` packages predate the ALLBlue transport, and the shared `@psdk/device-miniapp-ble` package is unpublished. Each demo carries the two archives it needs in its own `vendor/` directory, so it can also be installed standalone. The command encoders and Bluetooth traits use their published PSDK 0.7.22 packages.
+These npm archives come from the JavaScript workspace of `prtmax/psdk` at commit `0fee1ae80946c7649366777deda8d0fbb1deb2e1`. The registry's `@psdk/device-ble-*@0.7.22` packages predate the ALLBlue transport, and the shared `@psdk/device-miniapp-ble` package is unpublished. Each demo carries the two archives it needs in its own `vendor/` directory, so it can also be installed standalone. The command encoders and Bluetooth traits use their published PSDK 0.7.22 packages.
 
 WeChat uses PSDK's self-contained ES5 entry, also copied into the demo's checked-in `miniprogram_npm` tree for direct import in DevTools. UniApp and Taro use CommonJS. The shared entry bundles ALLBlue MiniApp/Core 0.2.9 at an ES2018 syntax target for sandbox compilers. Taro resolves its host API from the application.
 
@@ -38,4 +38,4 @@ cp device/ble-wechat/dist/index.js \
   "$examples/miniprogram-wx/miniprogram_npm/@psdk/device-ble-wechat/index.js"
 ```
 
-[PSDK source at the pinned revision](https://github.com/prtmax/psdk/tree/dc48f1f4537edfc1c7c917db82916c7ce6b3518d/js) · [ALLBlue license](../miniprogram-wx/vendor/ALLBlue-LICENSE)
+[PSDK source at the pinned revision](https://github.com/prtmax/psdk/tree/0fee1ae80946c7649366777deda8d0fbb1deb2e1/js) · [ALLBlue license](../miniprogram-wx/vendor/ALLBlue-LICENSE)

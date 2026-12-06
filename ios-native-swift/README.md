@@ -15,7 +15,7 @@ swift package show-dependencies
 ```
 
 [PSDKAppleSources.podspec](PSDKAppleSources.podspec) pins
-`dc48f1f4537edfc1c7c917db82916c7ce6b3518d`. SwiftPM can reference the
+`0fee1ae80946c7649366777deda8d0fbb1deb2e1`. SwiftPM can reference the
 installed directory above as a local package and resolve its `appleBle`
 library product. On macOS with Swift 5.9 or later, the transport package pins
 `allblue-v0.2.9-apple-universal.xcframework.zip` (SHA-256

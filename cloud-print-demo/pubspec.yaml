@@ -19,7 +19,7 @@ dependencies:
   psdk_color_core: &psdk_color_core_source
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision dc48f1f4537edfc1c7c917db82916c7ce6b3518d
+      ref: &psdk_revision 0fee1ae80946c7649366777deda8d0fbb1deb2e1
       path: dart/algorithms/color_core
   psdk_bluetooth_windows:
     git:

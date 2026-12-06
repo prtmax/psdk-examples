@@ -65,7 +65,7 @@ git clone https://github.com/prtmax/psdk-examples.git
 cd psdk-examples/emapi-demo/flutter
 ```
 
-Flutter 会从 [`prtmax/psdk` 的固定提交](https://github.com/prtmax/psdk/tree/dc48f1f4537edfc1c7c917db82916c7ce6b3518d) 获取 PSDK 依赖。
+Flutter 会从 [`prtmax/psdk` 的固定提交](https://github.com/prtmax/psdk/tree/0fee1ae80946c7649366777deda8d0fbb1deb2e1) 获取 PSDK 依赖。
 
 ### 4.2 安装依赖
 
