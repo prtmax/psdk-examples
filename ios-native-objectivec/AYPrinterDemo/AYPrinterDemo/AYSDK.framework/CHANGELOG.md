@@ -1,3 +1,15 @@
+## 2026-10-23
+
+### Changed
+
+- AI printer adds reset network information interface.
+
+## 2026-10-13
+
+### Changed
+
+- Added the NN command to query color inkjet printers.
+
 ## 2026-09-21
 
 ### Changed

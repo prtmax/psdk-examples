@@ -15,6 +15,9 @@
 
 #define BlueManager [AYBleHelper shareInstance]
 
+#define DEPRECATED(_version, _message) \
+__attribute__((deprecated("Deprecated since " #_version ". " _message)))
+
 typedef NS_ENUM(NSInteger, BleState) {
     BleStateDisconnected,
     BleStateConnected,
@@ -74,7 +77,9 @@ typedef void (^OnWriteProgress)(NSUInteger bytesWritten, NSUInteger totalBytes);
 
 - (void)disconnect;
 
-- (void)writeCommands:(NSMutableArray<NSData *> *)commands;
+- (void)writeCommands:(NSMutableArray<NSData *> *)commands DEPRECATED(1.2, "Use - (void)writeCommand: instead");;
+
+- (void)writeCommand:(Command *)command;
 
 - (void)writeImageSN:(Command *)command;
 

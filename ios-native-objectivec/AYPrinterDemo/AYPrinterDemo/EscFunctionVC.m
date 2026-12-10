@@ -165,7 +165,7 @@
     if (!weakSelf.isPrinting) {
       return;
     }
-    // NSLog(@"打印成功： %@, 剩余份数： %d", data, weakSelf.copies);
+     NSLog(@"打印成功： %@, 剩余份数： %d", data, weakSelf.copies);
     if (weakSelf.copies <= 0) {
       weakSelf.isPrinting = NO;
       weakSelf.displayLabel.text = @"打印完成";
@@ -251,7 +251,7 @@
   [self.esc wake];
   [self.esc enable];
   //    [self.esc contentPosition:EPositionCenter];
-  [self.esc image:[UIImage imageNamed:@"shouji.png"] compress:self.isCompress mode:Normal];
+  [self.esc image:[UIImage imageNamed:@"dog.jpg"] compress:self.isCompress mode:Normal];
   [self.esc position];
   [self.esc stopPrintJob];
   
@@ -265,7 +265,7 @@
 /// 连续纸
 - (IBAction)continuousPrint {
   //    Xnip2024-09-07_08-24-20.png
-  UIImage *image = [UIImage imageNamed:@"dithered-image (2).png"];
+  UIImage *image = [UIImage imageNamed:@"dog.jpg"];
   //    image = [image dither];
   //
   //  image = [AYImageEnhance ditheringByFloydSteinberg:image];

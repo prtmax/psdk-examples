@@ -243,6 +243,12 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)getDeviceInfo;
 
 /**
+ *  查询 WiFi 名字
+ *
+ */
+- (void)getWifiName;
+
+/**
  * 绑定设备
  *
  * @param onceCode 一次性绑定码
@@ -250,6 +256,12 @@ NS_ASSUME_NONNULL_BEGIN
  * @param expire   绑定过期时间
  */
 - (void)bindDevice:(NSString *)onceCode server:(NSString *)server expire:(NSString *)expire;
+
+/**
+ *  重置网络信息
+ *
+ */
+- (void)resetNetworkInfo;
 
 @end
 
