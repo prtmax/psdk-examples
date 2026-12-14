@@ -1,5 +1,5 @@
+import 'package:colorocket/colorocket.dart';
 import 'package:flutter/foundation.dart';
-import 'package:psdk_color_core/psdk_color_core.dart';
 import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
 import 'package:psdk_fruit_sublimation/psdk_fruit_sublimation.dart';
 import 'package:psdk_network/psdk_network.dart';
@@ -15,11 +15,11 @@ import 'sublimation_controller.dart';
 import 'thermal_lan_controller.dart';
 
 /// Top-level coordinator owning the active [CloudPrinterFamily] tab,
-/// [ProtocolInspectorController], [CloudPrinterRegistry], [ColorCoreEngine],
+/// [ProtocolInspectorController], [CloudPrinterRegistry], [Colorocket],
 /// and all 4 real-device protocol controllers.
 class DemoCoordinator extends ChangeNotifier {
   DemoCoordinator({
-    ColorCoreEngine? colorCore,
+    Colorocket? colorocket,
     LocalImagePickerService? localImagePicker,
     ProtocolInspectorController? inspector,
     DemoFeedbackCenter? feedback,
@@ -31,7 +31,7 @@ class DemoCoordinator extends ChangeNotifier {
     SublimationController? sublimation,
     InkjetController? inkjet,
     CloudPrinterRegistry? registry,
-  }) : colorCore = colorCore ?? SublimationColorCoreResolver.resolve(),
+  }) : colorocket = SublimationColorocketResolver.resolve(colorocket),
        localImagePicker = localImagePicker ?? const LocalImagePickerService(),
        inspector = inspector ?? ProtocolInspectorController(),
        feedback = feedback ?? DemoFeedbackCenter(),
@@ -62,7 +62,7 @@ class DemoCoordinator extends ChangeNotifier {
           inspector: this.inspector,
           feedback: this.feedback,
           registry: this.registry,
-          colorCore: this.colorCore,
+          colorocket: this.colorocket,
           ipCache: this.sharedIpCache,
           printerWifiSession: this.printerWifiSession,
           localImagePicker: this.localImagePicker,
@@ -73,7 +73,7 @@ class DemoCoordinator extends ChangeNotifier {
           inspector: this.inspector,
           feedback: this.feedback,
           registry: this.registry,
-          colorCore: this.colorCore,
+          colorocket: this.colorocket,
           ipCache: this.sharedIpCache,
           printerWifiSession: this.printerWifiSession,
           localImagePicker: this.localImagePicker,
@@ -81,12 +81,12 @@ class DemoCoordinator extends ChangeNotifier {
 
     registerDemoProtocols(
       this.registry,
-      colorCore: this.colorCore,
+      colorocket: this.colorocket,
       allowInkjetLoopback: false,
     );
   }
 
-  final ColorCoreEngine colorCore;
+  final Colorocket colorocket;
   final LocalImagePickerService localImagePicker;
   final ProtocolInspectorController inspector;
   final DemoFeedbackCenter feedback;

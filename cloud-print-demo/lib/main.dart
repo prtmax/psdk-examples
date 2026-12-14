@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
 
 import 'src/controllers/demo_coordinator.dart';
 import 'src/models/demo_mode.dart';
@@ -113,17 +112,13 @@ class _CloudPrintDemoPageState extends State<CloudPrintDemoPage>
     _lastFeedbackId = _coordinator.feedback.latest?.id ?? 0;
     _coordinator.feedback.addListener(_onFeedbackChanged);
     _tabController = TabController(
-      length: CloudPrinterFamily.values.length,
+      length: demoPrinterFamilies.length,
       vsync: this,
-      initialIndex: CloudPrinterFamily.values.indexOf(
-        _coordinator.activeFamily,
-      ),
+      initialIndex: demoPrinterFamilies.indexOf(_coordinator.activeFamily),
     );
     _tabController.addListener(() {
       if (!_tabController.indexIsChanging) {
-        _coordinator.setActiveFamily(
-          CloudPrinterFamily.values[_tabController.index],
-        );
+        _coordinator.setActiveFamily(demoPrinterFamilies[_tabController.index]);
       }
     });
   }
@@ -173,7 +168,7 @@ class _CloudPrintDemoPageState extends State<CloudPrintDemoPage>
               controller: _tabController,
               isScrollable: true,
               tabs: [
-                for (final family in CloudPrinterFamily.values)
+                for (final family in demoPrinterFamilies)
                   Tab(
                     key: Key('tab_${family.name}'),
                     icon: Icon(family.icon, size: 18),

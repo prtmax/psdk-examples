@@ -5,34 +5,34 @@ packages:
     dependency: transitive
     description:
       name: allblue_ble
-      sha256: "5cbc713eef20ae333331875db72184ce6f1c5844bbf3172f92aeb099cad152e1"
+      sha256: e77d35cf7ae523eb702738ef3864b403467f1dbf95de16389bb45f6329c6bcb8
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.9"
+    version: "0.4.1"
   allblue_core:
     dependency: transitive
     description:
       name: allblue_core
-      sha256: a5046fe54c9844a2ddf5ac97269c449d3c3694d80ecb353f38822bbdc45ad7d0
+      sha256: "7fabc69a89361d4dc14291a598dd6b5869095605faf83ae99b79d71ad2b5d4bc"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.9"
+    version: "0.4.1"
   allblue_flutter:
     dependency: transitive
     description:
       name: allblue_flutter
-      sha256: "5c0e4b793697b40609264771969c03ed475d5e6546f04dcee68ae914faddfe30"
+      sha256: ae4215c6f95f43f197efdf1a04ab8632758d9fb27bb81a1f7d15224f1d9303ad
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.9"
+    version: "0.4.1"
   allblue_net:
     dependency: transitive
     description:
       name: allblue_net
-      sha256: c944aa85b2c731b89e7cc4f00004dcace8bff5a0e1cdf176f8b2948e03a96138
+      sha256: "6c8982763d422394b1e76c8d8d4ac0a3ff3d2c5c67560478a673928d10c86841"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.9"
+    version: "0.4.1"
   archive:
     dependency: transitive
     description:
@@ -97,6 +97,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.19.1"
+  colorocket:
+    dependency: "direct main"
+    description:
+      name: colorocket
+      sha256: ec0f264f5b4d164091dd0a99d6add4506fc7bb8ec6307eba4a1d11e5985bb00a
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.4"
   crypto:
     dependency: transitive
     description:
@@ -425,8 +433,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/bluetooth_ble"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -434,8 +442,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/bluetooth_traits"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -443,8 +451,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/bluetooth_windows"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -452,17 +460,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/cloud_wan"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      url: "https://github.com/prtmax/psdk.git"
-    source: git
-    version: "0.1.12"
-  psdk_color_core:
-    dependency: "direct main"
-    description:
-      path: "dart/algorithms/color_core"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -470,8 +469,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/packages/device_adapter"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"
@@ -479,8 +478,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/packages/frame_cloud"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -488,8 +487,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/packages/frame_father"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -497,8 +496,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/esc"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -506,8 +505,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/inkjet"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -515,8 +514,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/sublimation"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -524,8 +523,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/tspl"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -533,8 +532,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/fruits/wifi"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -542,8 +541,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/algorithms/imageb"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.12"
@@ -551,8 +550,8 @@ packages:
     dependency: "direct main"
     description:
       path: "dart/devices/network"
-      ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
-      resolved-ref: "3e83615bebba3e730979736b846d94d3d540d5a0"
+      ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
+      resolved-ref: "223d5bd4648c21bded4cc62f3278cc6d62dc49f7"
       url: "https://github.com/prtmax/psdk.git"
     source: git
     version: "0.1.13"

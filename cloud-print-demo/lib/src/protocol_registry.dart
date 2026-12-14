@@ -1,4 +1,4 @@
-import 'package:psdk_color_core/psdk_color_core.dart';
+import 'package:colorocket/colorocket.dart';
 import 'package:psdk_device_adapter/psdk_device_adapter.dart';
 import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
 import 'package:psdk_fruit_inkjet/psdk_fruit_inkjet.dart';
@@ -11,7 +11,7 @@ import 'package:psdk_fruit_sublimation/psdk_fruit_sublimation.dart';
 /// registered explicitly here.
 void registerDemoProtocols(
   CloudPrinterRegistry registry, {
-  required ColorCoreEngine colorCore,
+  required Colorocket colorocket,
   SublimationUdpTransport? sublimationUdpTransport,
   SublimationTransportConnector? sublimationConnector,
   InkjetMdnsBrowser? inkjetMdnsBrowser,
@@ -23,7 +23,7 @@ void registerDemoProtocols(
 }) {
   registerSublimationProtocol(
     registry,
-    colorCore: colorCore,
+    colorocket: colorocket,
     transportConnector: sublimationConnector,
     udpTransport: sublimationUdpTransport ?? const RawDatagramUdpTransport(),
   );
@@ -33,7 +33,7 @@ void registerDemoProtocols(
     DiscoveredCloudPrinter? printer,
   }) {
     return InkjetPrinterDriver(
-      colorCore: colorCore,
+      colorocket: colorocket,
       networkBinder: inkjetNetworkBinder,
     );
   });
