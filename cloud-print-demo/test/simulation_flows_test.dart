@@ -12,8 +12,8 @@ import 'package:cloud_print_demo/src/models/demo_feedback.dart';
 import 'package:cloud_print_demo/src/models/protocol_inspector.dart';
 import 'package:cloud_print_demo/src/protocol_registry.dart';
 import 'package:cloud_print_demo/src/utils/local_image_service.dart';
+import 'package:colorocket/colorocket.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:psdk_color_core/psdk_color_core.dart';
 import 'package:psdk_device_adapter/psdk_device_adapter.dart';
 import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
 import 'package:psdk_fruit_esc/psdk_fruit_esc.dart';
@@ -81,7 +81,7 @@ class _FlowTestRig {
   _FlowTestRig({
     LocalImagePickerService? localImagePicker,
     bool clearCacheAwaitAck = false,
-  }) : colorCore = const PureDartColorCoreEngine(),
+  }) : colorocket = Colorocket.open(),
        registry = CloudPrinterRegistry(),
        printerWifiSession = _FakePrinterWifiSession() {
     late final DemoCoordinator c;
@@ -146,7 +146,7 @@ class _FlowTestRig {
             inspector: inspector,
             feedback: feedback,
             registry: registry,
-            colorCore: colorCore,
+            colorocket: colorocket,
             printerWifiSession: printerWifiSession,
             localImagePicker: localImagePicker,
             discoveryScannerFactory: () =>
@@ -198,7 +198,7 @@ class _FlowTestRig {
             inspector: inspector,
             feedback: feedback,
             registry: registry,
-            colorCore: colorCore,
+            colorocket: colorocket,
             printerWifiSession: printerWifiSession,
             localImagePicker: localImagePicker,
             networkBinderOverride: inkjetNetworkBinder,
@@ -227,7 +227,7 @@ class _FlowTestRig {
           );
 
     c = DemoCoordinator(
-      colorCore: colorCore,
+      colorocket: colorocket,
       localImagePicker: localImagePicker,
       inspector: inspector,
       feedback: feedback,
@@ -242,7 +242,7 @@ class _FlowTestRig {
     coordinator = c;
     registerDemoProtocols(
       registry,
-      colorCore: colorCore,
+      colorocket: colorocket,
       sublimationUdpTransport: subUdp,
       sublimationConnector: (printer, timeout) async => subTcp,
       allowInkjetLoopback: true,
@@ -255,7 +255,7 @@ class _FlowTestRig {
     this.feedback = coordinator.feedback;
   }
 
-  final ColorCoreEngine colorCore;
+  final Colorocket colorocket;
   final CloudPrinterRegistry registry;
   final _FakePrinterWifiSession printerWifiSession;
   late final DemoCoordinator coordinator;
@@ -794,7 +794,7 @@ void main() {
             SublimationController(
                 inspector: inspector,
                 registry: rig.registry,
-                colorCore: rig.colorCore,
+                colorocket: rig.colorocket,
                 directDeviceOverride: () => z11Tcp,
                 useWifiInterface: false,
                 statusPollInterval: const Duration(milliseconds: 20),
@@ -1029,7 +1029,7 @@ void main() {
         // Mid-job cancellation via CloudCancelToken
         final cancelToken = CloudCancelToken();
         final cancelDriver = InkjetPrinterDriver(
-          colorCore: rig.coordinator.colorCore,
+          colorocket: rig.coordinator.colorocket,
           runPreflightOnPrint: false,
           chunkSize: 64,
         );
@@ -1337,7 +1337,7 @@ void main() {
           feedback: feedback,
           ipCache: sharedCache,
           registry: CloudPrinterRegistry(),
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
           discoveryScannerFactory: makeMixedScanner,
           useWifiInterface: false,
           scanTimeout: const Duration(milliseconds: 50),
@@ -1348,7 +1348,7 @@ void main() {
           feedback: feedback,
           ipCache: sharedCache,
           registry: CloudPrinterRegistry(),
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
           discoveryScannerFactory: makeMixedScanner,
           useWifiInterface: false,
           discoveryTimeout: const Duration(milliseconds: 50),

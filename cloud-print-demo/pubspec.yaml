@@ -16,15 +16,11 @@ dependencies:
     sdk: flutter
   permission_handler: ^12.0.1
 
-  psdk_color_core: &psdk_color_core_source
-    git:
-      url: https://github.com/prtmax/psdk.git
-      ref: &psdk_revision 3e83615bebba3e730979736b846d94d3d540d5a0
-      path: dart/algorithms/color_core
+  colorocket: ^2.0.4
   psdk_bluetooth_windows:
     git:
       url: https://github.com/prtmax/psdk.git
-      ref: *psdk_revision
+      ref: &psdk_revision 223d5bd4648c21bded4cc62f3278cc6d62dc49f7
       path: dart/devices/bluetooth_windows
   psdk_bluetooth_ble: &psdk_bluetooth_ble_source
     git:
@@ -96,7 +92,6 @@ dependency_overrides:
   # SDK packages still declare hosted dependencies on each other.
   psdk_bluetooth_ble: *psdk_bluetooth_ble_source
   psdk_bluetooth_traits: *psdk_bluetooth_traits_source
-  psdk_color_core: *psdk_color_core_source
   psdk_device_adapter: *psdk_device_adapter_source
   psdk_frame_cloud: *psdk_frame_cloud_source
   psdk_frame_father: *psdk_frame_father_source

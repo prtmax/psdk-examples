@@ -13,10 +13,10 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
    - 与 4 寸热升华共用 `LanSetupController` / `LanSetupPanel`：使用 `BLUETOOTH SETSSID`、`BLUETOOTH GETLINKSTATE` 配置 Wi-Fi；统一通过 `Network.scoped` 仅使用 UDP `22368` 发现打印机，按 IP 去重、保留网卡信息并选择目标设备。
    - 显示名使用 UDP 22368 的 `MODEL + WIFI MAC 后四位`，后缀统一大写。demo 不发送 UDP 1901 发现或状态指令；底层 SDK 的相关能力保留供其他机型使用。
    - TCP `:9100` `NetworkConnectedDevice` + `StreamJobSession` print streaming & cancellation.
-3. **`CloudPrinterFamily.sublimationRpc`** (`psdk_fruit_sublimation` + `psdk_color_core`)
+3. **`CloudPrinterFamily.sublimationRpc`** (`psdk_fruit_sublimation` + `colorocket`)
    - 复用上述蓝牙 Wi-Fi 配网与 UDP 发现流程；demo 已移除 Mesh、SoftAP 配网和额外的 `WLAN SSID` / `WLAN PWD` 分支。
    - 8B RPC dashboard (40B status, ribbon %, temperatures, card position, `autoShutDownMinutes`), mechanical actions (`Inject`, `Eject`, `Hold Eject`, `Flip`, `Move RFID`, `Move Back`, `Recycle`, `Init`, `Clear Cache`, `Self Test`, `Test Card`), and `1B 44` multi-plane card printing (`Y/M/C/O` + `K`) with `cache > 0` flow control.
-4. **`CloudPrinterFamily.colorInkjetPjl`** (`psdk_fruit_inkjet` + `psdk_color_core`)
+4. **`CloudPrinterFamily.colorInkjetPjl`** (`psdk_fruit_inkjet` + `colorocket`)
    - BLE `0x180A/0xFF00` `ACL` `cmd=24` (`187B` + `16B` ACK) provisioning + UDP `22368` (`DIAGNOSTIC REPORT NETBROADCAST`), UDP `4201` multicast, mDNS `_printer._tcp` & SoftAP discovery.
    - 兼容 `FF00` 仅支持读/写、不支持通知的喷墨固件：通过读取特征轮询 ACK；支持通知的固件仍使用通知。连接失败后会释放原生连接及订阅，允许重新扫描、连接。
    - ACL 配网有阶段提示和“取消配网”。准备 GATT、写入及读 ACK 共用最长 45 秒期限；Android/Windows 的单次原生写入另有 10 秒期限。回调未返回时取消或超时会释放等待并断开该连接，需重新连接后重试；仅收到有效的 16B ACK 才显示成功。
@@ -24,7 +24,7 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
 
 ## Operating Modes & Protocol Inspector
 
-- **Simulation Mode (Default)**: Exercises the `psdk` encoders, decoders, drivers, and `PureDartColorCoreEngine` offline against in-process transport-boundary loopback stubs.
+- **Simulation Mode (Default)**: Exercises the `psdk` encoders, decoders, drivers, and `Colorocket` offline against in-process transport-boundary loopback stubs.
 - **真机模式**：Android / Windows 通过 `psdk_bluetooth_windows`（底层 ALLBlue）扫描连接；iOS 通过 `psdk_bluetooth_ble`（底层 ALLBlue）。局域网与云打印使用 `Network.scoped`、`CloudWanPrinterDriver`。
 - **中文界面**：页面、按钮、模式切换、故障及预检提示统一中文；协议名称与原始报文保留。
 - **蓝牙设备列表**：点击扫描立即打开弹窗，边扫描边显示有名称的设备；隐藏空名称及纯空格名称。选中设备或关闭弹窗会停止扫描，扫描结束后可重试。
@@ -33,7 +33,7 @@ Unified 4-in-1 Flutter Material 3 example demonstrating all four `CloudPrinterFa
 
 ## Run & Verify
 
-Run from a checkout of `psdk-examples`. Flutter fetches PSDK from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/3e83615bebba3e730979736b846d94d3d540d5a0). With Flutter 3.47.4 (Dart 3.13.3), the Bluetooth and network providers resolve their ALLBlue 0.2.9 dependencies directly.
+Run from a checkout of `psdk-examples`. Flutter fetches PSDK from the [pinned PSDK revision](https://github.com/prtmax/psdk/tree/223d5bd4648c21bded4cc62f3278cc6d62dc49f7) and `colorocket: ^2.0.4` from `pub.dev`. With Flutter 3.47.4 (Dart 3.13.3), the Bluetooth and network providers resolve their ALLBlue dependencies directly.
 
 ```sh
 cd cloud-print-demo

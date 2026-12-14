@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:isolate';
 
+import 'package:colorocket/colorocket.dart';
 import 'package:flutter/foundation.dart';
-import 'package:psdk_color_core/psdk_color_core.dart';
 import 'package:psdk_device_adapter/psdk_device_adapter.dart';
 import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
 import 'package:psdk_fruit_sublimation/psdk_fruit_sublimation.dart';
@@ -33,7 +33,7 @@ class SublimationController extends ChangeNotifier {
   SublimationController({
     required this.inspector,
     required this.registry,
-    required this.colorCore,
+    required this.colorocket,
     this.feedback,
     VerifiedPrinterIpCache? ipCache,
     PrinterWifiSession? printerWifiSession,
@@ -85,7 +85,7 @@ class SublimationController extends ChangeNotifier {
   final ProtocolInspectorController inspector;
   final DemoFeedbackCenter? feedback;
   final CloudPrinterRegistry registry;
-  final ColorCoreEngine colorCore;
+  final Colorocket colorocket;
   final PrinterWifiSession _printerWifiSession;
   final LocalImagePickerService _localImagePicker;
   final LanPrinterScanner Function()? _discoveryScannerFactory;
@@ -229,7 +229,7 @@ class SublimationController extends ChangeNotifier {
   Future<void> _connectDriverInternal(DiscoveredCloudPrinter printer) async {
     await disconnectDriver();
     final driver = SublimationPrinterDriver(
-      colorCore: colorCore,
+      colorocket: colorocket,
       transportConnector: (target, timeout) async {
         String? wifiInterface =
             target.networkInterface ?? directWifiInfo?.interfaceName;

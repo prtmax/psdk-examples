@@ -11,10 +11,10 @@ import 'package:cloud_print_demo/src/utils/local_image_service.dart';
 import 'package:cloud_print_demo/src/widgets/common_widgets.dart';
 import 'package:cloud_print_demo/src/widgets/inkjet_tab.dart';
 import 'package:cloud_print_demo/src/widgets/sublimation_tab.dart';
+import 'package:colorocket/colorocket.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:psdk_color_core/psdk_color_core.dart';
 import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
 import 'package:psdk_fruit_inkjet/psdk_fruit_inkjet.dart';
 import 'package:psdk_network/psdk_network.dart';
@@ -72,7 +72,7 @@ class _FakePrinterWifiSession extends PrinterWifiSession {
 
 class _WidgetTestRig {
   _WidgetTestRig({LocalImagePickerService? localImagePicker})
-    : colorCore = const PureDartColorCoreEngine(),
+    : colorocket = Colorocket.open(),
       registry = CloudPrinterRegistry(),
       printerWifiSession = _FakePrinterWifiSession() {
     final inspector = ProtocolInspectorController();
@@ -136,7 +136,7 @@ class _WidgetTestRig {
             inspector: inspector,
             feedback: feedback,
             registry: registry,
-            colorCore: colorCore,
+            colorocket: colorocket,
             printerWifiSession: printerWifiSession,
             localImagePicker: localImagePicker,
             discoveryScannerFactory: () =>
@@ -171,7 +171,7 @@ class _WidgetTestRig {
             inspector: inspector,
             feedback: feedback,
             registry: registry,
-            colorCore: colorCore,
+            colorocket: colorocket,
             printerWifiSession: printerWifiSession,
             localImagePicker: localImagePicker,
             networkBinderOverride: inkjetNetworkBinder,
@@ -197,7 +197,7 @@ class _WidgetTestRig {
           );
 
     coordinator = DemoCoordinator(
-      colorCore: colorCore,
+      colorocket: colorocket,
       localImagePicker: localImagePicker,
       inspector: inspector,
       feedback: feedback,
@@ -211,7 +211,7 @@ class _WidgetTestRig {
     );
   }
 
-  final ColorCoreEngine colorCore;
+  final Colorocket colorocket;
   final CloudPrinterRegistry registry;
   final _FakePrinterWifiSession printerWifiSession;
   late final DemoCoordinator coordinator;
@@ -575,7 +575,7 @@ void main() {
         final subController = SublimationController(
           inspector: inspector,
           registry: registry,
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
         );
         final helper = _TestRealTransportHelper(inspector, <DemoBleDevice>[
           DemoBleDevice.test(name: 'Z11-AA11', mac: 'AA:00:00:00:00:01'),
@@ -663,7 +663,7 @@ void main() {
         final inkjetController = InkjetController(
           inspector: inspector,
           registry: registry,
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
         );
         final helper = _TestRealTransportHelper(inspector, <DemoBleDevice>[
           DemoBleDevice.test(name: 'H100-AA11', mac: 'BB:00:00:00:00:01'),
@@ -761,12 +761,12 @@ void main() {
         final subController = SublimationController(
           inspector: inspector,
           registry: registry,
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
         );
         final inkjetController = InkjetController(
           inspector: inspector,
           registry: registry,
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
         );
         final helper = _TestRealTransportHelper(inspector, <DemoBleDevice>[
           DemoBleDevice.test(name: 'Z11-AA11', mac: 'AA:00:00:00:00:01'),
@@ -871,12 +871,12 @@ void main() {
         final subController = SublimationController(
           inspector: inspector,
           registry: registry,
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
         );
         final inkjetController = InkjetController(
           inspector: inspector,
           registry: registry,
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
         );
         final helper = _TestRealTransportHelper(
           inspector,

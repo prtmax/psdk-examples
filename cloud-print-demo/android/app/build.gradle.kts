@@ -1,17 +1,9 @@
-import groovy.json.JsonSlurper
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
-
-// Use the same PSDK checkout that Pub resolved for the Dart application.
-val packageConfig = rootProject.file("../.dart_tool/package_config.json")
-val packages = (JsonSlurper().parse(packageConfig) as Map<*, *>)["packages"] as List<*>
-val colorCore = packages.filterIsInstance<Map<*, *>>().single { it["name"] == "psdk_color_core" }
-val colorCoreRoot = file(packageConfig.toURI().resolve(colorCore["rootUri"] as String))
 
 android {
     namespace = "com.psdk.examples.cloud_print_demo"
@@ -36,18 +28,6 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-
-        externalNativeBuild {
-            cmake {
-                arguments("-DBUILD_TESTING=OFF", "-DBUILD_SHARED_LIBS=ON")
-            }
-        }
-    }
-
-    externalNativeBuild {
-        cmake {
-            path = colorCoreRoot.resolve("../../../clang/color_core/CMakeLists.txt").normalize()
-        }
     }
 
     buildTypes {

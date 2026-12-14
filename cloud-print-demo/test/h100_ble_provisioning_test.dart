@@ -3,10 +3,10 @@ import 'dart:typed_data';
 import 'package:cloud_print_demo/src/controllers/inkjet_controller.dart';
 import 'package:cloud_print_demo/src/controllers/real_transport_helper.dart';
 import 'package:cloud_print_demo/src/models/protocol_inspector.dart';
+import 'package:colorocket/colorocket.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:psdk_bluetooth_ble/psdk_bluetooth_ble.dart';
 import 'package:psdk_bluetooth_windows/psdk_bluetooth_windows.dart';
-import 'package:psdk_color_core/psdk_color_core.dart';
 import 'package:psdk_frame_cloud/psdk_frame_cloud.dart';
 import 'package:psdk_fruit_inkjet/psdk_fruit_inkjet.dart';
 
@@ -39,7 +39,7 @@ void main() {
         final controller = InkjetController(
           inspector: inspector,
           registry: CloudPrinterRegistry(),
-          colorCore: const PureDartColorCoreEngine(),
+          colorocket: Colorocket.open(),
         );
         addTearDown(controller.dispose);
 
