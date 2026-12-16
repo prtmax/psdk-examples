@@ -3,13 +3,17 @@ package com.example.classic_bluetooth_demo;
 import android.app.Activity;
 import android.bluetooth.BluetoothDevice;
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.*;
 import com.example.classic_bluetooth_demo.util.ReadMark;
 import com.example.classic_bluetooth_demo.util.Util;
+import com.example.classic_bluetooth_demo.util.WifiOtaHttpServer;
 import com.printer.psdk.device.adapter.ConnectedDevice;
 import com.printer.psdk.device.adapter.types.WroteReporter;
 import com.printer.psdk.device.bluetooth.Bluetooth;
@@ -18,17 +22,21 @@ import com.printer.psdk.device.bluetooth.Connection;
 import com.printer.psdk.esc.ESC;
 import com.printer.psdk.esc.GenericESC;
 import com.printer.psdk.esc.args.ESetWifi;
+import com.printer.psdk.esc.mark.WifiLogMode;
 import com.printer.psdk.frame.father.PSDK;
 import com.printer.psdk.frame.father.listener.DataListener;
 import com.printer.psdk.frame.father.listener.DataListenerRunner;
 import com.printer.psdk.frame.father.listener.ListenAction;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.List;
 
 public class ESCWIFIActivity extends Activity {
+  private static final int REQUEST_CODE_PICK_WIFI_OTA_FILE = 3001;
   private static final String[] PRODUCTION_HOSTS = {
           "https://cprint-api.iprtapp.com",
           "https://cprint-api.aynapp.aiyinprinter.com.cn",
@@ -60,6 +68,13 @@ public class ESCWIFIActivity extends Activity {
   private Button btn_set_key, btn_set_host, btn_host_production, btn_host_staging;
   private TextView tv_host_environment;
   private CheckBox[] hostCheckBoxes;
+  private RadioGroup rg_wifi_log_mode;
+  private Button btn_send_wifi_log_mode, btn_select_ota_file;
+  private Button btn_start_ota_server, btn_stop_ota_server, btn_send_ota_url;
+  private EditText et_ota_url;
+  private TextView tv_ota_file, tv_ota_server_status;
+  private File otaFirmwareFile;
+  private WifiOtaHttpServer otaHttpServer;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
@@ -90,6 +105,16 @@ public class ESCWIFIActivity extends Activity {
             (CheckBox) findViewById(R.id.cb_host6),
             (CheckBox) findViewById(R.id.cb_host7)
     };
+    rg_wifi_log_mode = (RadioGroup) findViewById(R.id.rg_wifi_log_mode);
+    btn_send_wifi_log_mode = (Button) findViewById(R.id.btn_send_wifi_log_mode);
+    btn_select_ota_file = (Button) findViewById(R.id.btn_select_ota_file);
+    btn_start_ota_server = (Button) findViewById(R.id.btn_start_ota_server);
+    btn_stop_ota_server = (Button) findViewById(R.id.btn_stop_ota_server);
+    btn_send_ota_url = (Button) findViewById(R.id.btn_send_ota_url);
+    et_ota_url = (EditText) findViewById(R.id.et_ota_url);
+    tv_ota_file = (TextView) findViewById(R.id.tv_ota_file);
+    tv_ota_server_status = (TextView) findViewById(R.id.tv_ota_server_status);
+    updateOtaServerButtons();
     setHostPreset(PRODUCTION_HOSTS, "正式");
     BluetoothDevice device = getIntent().getParcelableExtra("device");
     connection = Bluetooth.getInstance().createConnectionBle(device, new ConnectListener() {
@@ -278,6 +303,76 @@ public class ESCWIFIActivity extends Activity {
       }
     });
 
+    RadioGroup hotspot = findViewById(R.id.rg_wifi_hotspot);
+    findViewById(R.id.btn_send_wifi_hotspot).setOnClickListener(v -> {
+      if (!isConnected()) {
+        Util.show(ESCWIFIActivity.this, "请先连接设备");
+        return;
+      }
+      boolean enabled = hotspot.getCheckedRadioButtonId() == R.id.rb_wifi_hotspot_on;
+      readMark = ReadMark.OPERATE_SET_WIFI_HOTSPOT;
+      safeWrite(esc.setWifiHotspot(enabled));
+      tv_content.setText("已发送WiFi热点设置: " + (enabled ? "开启" : "关闭"));
+    });
+
+    btn_send_wifi_log_mode.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        if (!isConnected()) {
+          Util.show(ESCWIFIActivity.this, "请先连接设备");
+          return;
+        }
+        WifiLogMode mode = getSelectedWifiLogMode();
+        readMark = ReadMark.OPERATE_SET_WIFI_LOG_MODE;
+        GenericESC command = esc.setWifiLogMode(mode);
+        safeWrite(command);
+        tv_content.setText("已发送WiFi日志设置: " + getWifiLogModeName(mode));
+      }
+    });
+
+    btn_select_ota_file.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.setType("*/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        startActivityForResult(intent, REQUEST_CODE_PICK_WIFI_OTA_FILE);
+      }
+    });
+
+    btn_start_ota_server.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        startWifiOtaServer();
+      }
+    });
+
+    btn_stop_ota_server.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        stopWifiOtaServer();
+      }
+    });
+
+    btn_send_ota_url.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View v) {
+        if (!isConnected()) {
+          Util.show(ESCWIFIActivity.this, "请先连接设备");
+          return;
+        }
+        String url = et_ota_url.getText().toString().trim();
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+          Util.show(ESCWIFIActivity.this, "请输入HTTP或HTTPS固件地址");
+          return;
+        }
+        readMark = ReadMark.OPERATE_SET_WIFI_OTA_URL;
+        GenericESC command = esc.setWifiOtaUrl(url);
+        safeWrite(command);
+        tv_content.setText("已发送WiFi OTA地址，等待模块自行获取固件");
+      }
+    });
+
     // 获取当前设备连接的WiFi名称并填入输入框
     getCurrentWifiName();
   }
@@ -288,6 +383,88 @@ public class ESCWIFIActivity extends Activity {
       hostCheckBoxes[i].setText(hosts[i]);
       hostCheckBoxes[i].setChecked(true);
     }
+  }
+
+  private WifiLogMode getSelectedWifiLogMode() {
+    int checkedId = rg_wifi_log_mode.getCheckedRadioButtonId();
+    if (checkedId == R.id.rb_wifi_log_error) {
+      return WifiLogMode.ERROR;
+    }
+    if (checkedId == R.id.rb_wifi_log_debug) {
+      return WifiLogMode.DEBUG;
+    }
+    return WifiLogMode.OFF;
+  }
+
+  private String getWifiLogModeName(WifiLogMode mode) {
+    if (mode == WifiLogMode.ERROR) {
+      return "错误日志";
+    }
+    if (mode == WifiLogMode.DEBUG) {
+      return "debug日志";
+    }
+    return "关闭";
+  }
+
+  private void startWifiOtaServer() {
+    if (otaFirmwareFile == null || !otaFirmwareFile.isFile()) {
+      Util.show(this, "请先选择固件文件");
+      return;
+    }
+    if (otaHttpServer != null && otaHttpServer.isRunning()) {
+      Util.show(this, "本地OTA服务已启动");
+      return;
+    }
+
+    String localIp = Util.getLocalWifiIpv4Address(this);
+    if (localIp == null) {
+      Util.show(this, "请先连接WiFi");
+      return;
+    }
+
+    WifiOtaHttpServer server = new WifiOtaHttpServer();
+    try {
+      server.start(otaFirmwareFile, localIp, new WifiOtaHttpServer.Listener() {
+        @Override
+        public void onEvent(final String message) {
+          runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+              if (!isFinishing()) {
+                tv_ota_server_status.setText(message);
+              }
+            }
+          });
+        }
+      });
+      otaHttpServer = server;
+      String url = "http://" + localIp + ":" + server.getPort() + server.getRequestPath();
+      et_ota_url.setText(url);
+      tv_ota_server_status.setText("本地服务已启动，等待设备下载");
+      getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+      updateOtaServerButtons();
+    } catch (Exception e) {
+      server.stop();
+      tv_ota_server_status.setText("本地服务启动失败: " + e.getMessage());
+      Util.show(this, "本地OTA服务启动失败");
+    }
+  }
+
+  private void stopWifiOtaServer() {
+    if (otaHttpServer != null) {
+      otaHttpServer.stop();
+      otaHttpServer = null;
+      tv_ota_server_status.setText("本地服务已停止");
+    }
+    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    updateOtaServerButtons();
+  }
+
+  private void updateOtaServerButtons() {
+    boolean running = otaHttpServer != null && otaHttpServer.isRunning();
+    btn_select_ota_file.setEnabled(!running);
+    btn_start_ota_server.setEnabled(!running && otaFirmwareFile != null);
+    btn_stop_ota_server.setEnabled(running);
   }
 
   private void getCurrentWifiName() {
@@ -384,6 +561,27 @@ public class ESCWIFIActivity extends Activity {
                     String setHostString = "设置域名:" + (setHostResult.equals("OK") ? "成功" : "失败");
                     runOnUiThread(() -> tv_content.setText(setHostString));
                     break;
+                  case OPERATE_SET_WIFI_HOTSPOT:
+                    readMark = ReadMark.NONE;
+                    String setWifiHotspotResult = new String(received, StandardCharsets.UTF_8).trim();
+                    String setWifiHotspotString = "设置WiFi热点:"
+                      + (setWifiHotspotResult.equals("OK") ? "成功" : "失败");
+                    runOnUiThread(() -> tv_content.setText(setWifiHotspotString));
+                    break;
+                  case OPERATE_SET_WIFI_LOG_MODE:
+                    readMark = ReadMark.NONE;
+                    String setWifiLogResult = new String(received, StandardCharsets.UTF_8).trim();
+                    String setWifiLogString = "设置WiFi日志:"
+                      + (setWifiLogResult.equals("OK") ? "成功" : "失败");
+                    runOnUiThread(() -> tv_content.setText(setWifiLogString));
+                    break;
+                  case OPERATE_SET_WIFI_OTA_URL:
+                    readMark = ReadMark.NONE;
+                    String setWifiOtaResult = new String(received, StandardCharsets.UTF_8).trim();
+                    String setWifiOtaString = "设置WiFi OTA地址:"
+                      + (setWifiOtaResult.equals("OK") ? "成功，模块将自行下载升级" : "失败");
+                    runOnUiThread(() -> tv_content.setText(setWifiOtaString));
+                    break;
                   default:
                     break;
                 }
@@ -411,8 +609,78 @@ public class ESCWIFIActivity extends Activity {
   }
 
   @Override
+  protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    super.onActivityResult(requestCode, resultCode, data);
+    if (requestCode != REQUEST_CODE_PICK_WIFI_OTA_FILE
+      || resultCode != RESULT_OK
+      || data == null
+      || data.getData() == null) {
+      return;
+    }
+
+    final Uri uri = data.getData();
+    final String displayName = Util.getFileDisplayName(this, uri);
+    if (!displayName.toLowerCase(Locale.US).endsWith(".bin")) {
+      Util.show(this, "请选择.bin固件文件");
+      return;
+    }
+
+    btn_select_ota_file.setEnabled(false);
+    tv_ota_file.setText("正在读取: " + displayName);
+    new Thread(new Runnable() {
+      @Override
+      public void run() {
+        try {
+          final File file = Util.copyUriToCache(
+            ESCWIFIActivity.this,
+            uri,
+            displayName,
+            "wifi_ota"
+          );
+          runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+              if (isFinishing() || isDestroyed()) {
+                return;
+              }
+              otaFirmwareFile = file;
+              tv_ota_file.setText(
+                displayName + " (" + Util.formatFileSize(file.length()) + ")"
+              );
+              tv_ota_server_status.setText("固件已就绪，请启动本地服务");
+              updateOtaServerButtons();
+            }
+          });
+        } catch (final Exception e) {
+          runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+              if (isFinishing() || isDestroyed()) {
+                return;
+              }
+              otaFirmwareFile = null;
+              tv_ota_file.setText("未选择固件文件");
+              updateOtaServerButtons();
+              Util.show(ESCWIFIActivity.this, "读取固件失败: " + e.getMessage());
+            }
+          });
+        }
+      }
+    }, "wifi-ota-file-copy").start();
+  }
+
+  @Override
+  protected void onStop() {
+    stopWifiOtaServer();
+    super.onStop();
+  }
+
+  @Override
   protected void onDestroy() {
+    stopWifiOtaServer();
+    if (connection != null) {
+      connection.disconnect();
+    }
     super.onDestroy();
-    connection.disconnect();
   }
 }

@@ -178,6 +178,136 @@
           android:layout_height="wrap_content"
           android:text="设置域名"/>
       </LinearLayout>
+
+      <!-- WiFi热点 -->
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="WiFi热点："
+        android:textSize="18sp"/>
+      <RadioGroup
+        android:id="@+id/rg_wifi_hotspot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <RadioButton
+          android:id="@+id/rb_wifi_hotspot_off"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:checked="true"
+          android:text="关闭"/>
+        <RadioButton
+          android:id="@+id/rb_wifi_hotspot_on"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="开启"/>
+
+      </RadioGroup>
+      <Button
+        android:id="@+id/btn_send_wifi_hotspot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="发送WiFi热点设置"/>
+
+      <!-- WiFi日志级别 -->
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="WiFi日志打印："
+        android:textSize="18sp"/>
+      <RadioGroup
+        android:id="@+id/rg_wifi_log_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <RadioButton
+          android:id="@+id/rb_wifi_log_off"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:checked="true"
+          android:text="关闭"/>
+        <RadioButton
+          android:id="@+id/rb_wifi_log_error"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="错误日志"/>
+        <RadioButton
+          android:id="@+id/rb_wifi_log_debug"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="debug日志"/>
+      </RadioGroup>
+      <Button
+        android:id="@+id/btn_send_wifi_log_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="发送WiFi日志设置"/>
+
+      <!-- WiFi OTA本地固件服务 -->
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="WiFi OTA固件："
+        android:textSize="18sp"/>
+      <Button
+        android:id="@+id/btn_select_ota_file"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="选择本地.bin固件"/>
+      <TextView
+        android:id="@+id/tv_ota_file"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="未选择固件文件"
+        android:textSize="16sp"/>
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+        <Button
+          android:id="@+id/btn_start_ota_server"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="启动本地服务"/>
+        <Button
+          android:id="@+id/btn_stop_ota_server"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="停止本地服务"/>
+      </LinearLayout>
+      <TextView
+        android:id="@+id/tv_ota_server_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="本地服务未启动"
+        android:textSize="16sp"/>
+      <EditText
+        android:id="@+id/et_ota_url"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="输入或自动生成本地固件URL"
+        android:inputType="textUri"
+        android:singleLine="true"/>
+      <Button
+        android:id="@+id/btn_send_ota_url"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="发送WiFi OTA地址"/>
     </LinearLayout>
   </ScrollView>
 

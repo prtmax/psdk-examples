@@ -34,6 +34,9 @@ public enum ReadMark {
   OPERATE_SET_WIFI,//设置wifi
   OPERATE_SET_KEY,//设置秘钥
   OPERATE_SET_HOST,//设置服务器域名
+  OPERATE_SET_WIFI_HOTSPOT,//设置WiFi热点
+  OPERATE_SET_WIFI_LOG_MODE,//设置WiFi日志级别
+  OPERATE_SET_WIFI_OTA_URL,//设置WiFi OTA地址
   // AI打印机专属
   OPERATE_SET_STANDBY_MODE,//设置待机样式
   OPERATE_SET_SYSTEM_LANGUAGE,//设置系统语言

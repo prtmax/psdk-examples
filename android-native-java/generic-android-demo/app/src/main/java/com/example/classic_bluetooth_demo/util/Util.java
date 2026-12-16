@@ -1,11 +1,29 @@
 package com.example.classic_bluetooth_demo.util;
 
 import android.content.Context;
+import android.database.Cursor;
 import android.graphics.Bitmap;
+import android.net.ConnectivityManager;
+import android.net.LinkAddress;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
+import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiManager;
+import android.provider.OpenableColumns;
 import android.widget.Toast;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.util.Collections;
+import java.util.Locale;
 
 public class Util {
 
@@ -43,6 +61,222 @@ public class Util {
       e.printStackTrace();
     }
     return null;
+  }
+
+  public static String getFileDisplayName(Context context, Uri uri) {
+    if (context == null || uri == null) {
+      return "";
+    }
+    Cursor cursor = null;
+    try {
+      cursor = context.getContentResolver().query(
+        uri,
+        new String[]{OpenableColumns.DISPLAY_NAME},
+        null,
+        null,
+        null
+      );
+      if (cursor != null && cursor.moveToFirst()) {
+        int index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+        if (index >= 0) {
+          String name = cursor.getString(index);
+          if (name != null && !name.trim().isEmpty()) {
+            return name;
+          }
+        }
+      }
+    } catch (Exception ignored) {
+    } finally {
+      if (cursor != null) {
+        cursor.close();
+      }
+    }
+    String lastPathSegment = uri.getLastPathSegment();
+    return lastPathSegment == null ? "" : lastPathSegment;
+  }
+
+  public static File copyUriToCache(
+    Context context,
+    Uri uri,
+    String displayName,
+    String cacheDirectoryName
+  ) throws IOException {
+    if (context == null || uri == null) {
+      throw new IOException("Unable to read the selected file");
+    }
+    String directoryName = cacheDirectoryName == null || cacheDirectoryName.trim().isEmpty()
+      ? "cache"
+      : sanitizeLocalFileName(cacheDirectoryName);
+    File directory = new File(context.getCacheDir(), directoryName);
+    if (!directory.exists() && !directory.mkdirs()) {
+      throw new IOException("Unable to create the cache directory");
+    }
+
+    File target = new File(directory, sanitizeLocalFileName(displayName));
+    File temporary = new File(directory, target.getName() + ".part");
+    if (temporary.exists() && !temporary.delete()) {
+      throw new IOException("Unable to clean the temporary file");
+    }
+
+    InputStream input = context.getContentResolver().openInputStream(uri);
+    if (input == null) {
+      throw new IOException("Unable to read the selected file");
+    }
+    OutputStream output = null;
+    long total = 0;
+    try {
+      output = new FileOutputStream(temporary);
+      byte[] buffer = new byte[16384];
+      int read;
+      while ((read = input.read(buffer)) != -1) {
+        output.write(buffer, 0, read);
+        total += read;
+      }
+      output.flush();
+    } finally {
+      try {
+        input.close();
+      } catch (IOException ignored) {
+      }
+      if (output != null) {
+        try {
+          output.close();
+        } catch (IOException ignored) {
+        }
+      }
+    }
+
+    if (total == 0) {
+      temporary.delete();
+      throw new IOException("The selected file is empty");
+    }
+    if (target.exists() && !target.delete()) {
+      temporary.delete();
+      throw new IOException("Unable to replace the cached file");
+    }
+    if (!temporary.renameTo(target)) {
+      temporary.delete();
+      throw new IOException("Unable to save the cached file");
+    }
+    return target;
+  }
+
+  public static String sanitizeLocalFileName(String name) {
+    if (name == null || name.trim().isEmpty()) {
+      return "firmware.bin";
+    }
+    StringBuilder result = new StringBuilder();
+    for (int i = 0; i < name.length(); i++) {
+      char value = name.charAt(i);
+      if ((value >= 'a' && value <= 'z')
+        || (value >= 'A' && value <= 'Z')
+        || (value >= '0' && value <= '9')
+        || value == '.'
+        || value == '-'
+        || value == '_') {
+        result.append(value);
+      } else {
+        result.append('_');
+      }
+    }
+    if (result.length() == 0 || ".".contentEquals(result) || "..".contentEquals(result)) {
+      return "firmware.bin";
+    }
+    return result.toString();
+  }
+
+  public static String formatFileSize(long bytes) {
+    if (bytes >= 1024 * 1024) {
+      return String.format(Locale.US, "%.2f MB", bytes / 1024.0 / 1024.0);
+    }
+    if (bytes >= 1024) {
+      return String.format(Locale.US, "%.1f KB", bytes / 1024.0);
+    }
+    return bytes + " B";
+  }
+
+  public static String getLocalWifiIpv4Address(Context context) {
+    if (context == null) {
+      return null;
+    }
+    ConnectivityManager connectivityManager =
+      (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+    if (connectivityManager != null) {
+      Network[] networks = connectivityManager.getAllNetworks();
+      for (Network network : networks) {
+        NetworkCapabilities capabilities = connectivityManager.getNetworkCapabilities(network);
+        if (capabilities == null
+          || !capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+          continue;
+        }
+        String address = findIpv4Address(connectivityManager.getLinkProperties(network));
+        if (address != null) {
+          return address;
+        }
+      }
+    }
+
+    WifiManager wifiManager =
+      (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+    if (wifiManager != null) {
+      WifiInfo wifiInfo = wifiManager.getConnectionInfo();
+      if (wifiInfo != null && wifiInfo.getIpAddress() != 0) {
+        int ip = wifiInfo.getIpAddress();
+        return String.format(
+          Locale.US,
+          "%d.%d.%d.%d",
+          ip & 0xFF,
+          (ip >> 8) & 0xFF,
+          (ip >> 16) & 0xFF,
+          (ip >> 24) & 0xFF
+        );
+      }
+    }
+
+    return findNetworkInterfaceIpv4Address();
+  }
+
+  private static String findIpv4Address(LinkProperties linkProperties) {
+    if (linkProperties == null) {
+      return null;
+    }
+    for (LinkAddress linkAddress : linkProperties.getLinkAddresses()) {
+      InetAddress address = linkAddress.getAddress();
+      if (address instanceof Inet4Address
+        && !address.isLoopbackAddress()
+        && !address.isLinkLocalAddress()) {
+        return address.getHostAddress();
+      }
+    }
+    return null;
+  }
+
+  private static String findNetworkInterfaceIpv4Address() {
+    String fallback = null;
+    try {
+      for (NetworkInterface networkInterface :
+        Collections.list(NetworkInterface.getNetworkInterfaces())) {
+        if (!networkInterface.isUp() || networkInterface.isLoopback()) {
+          continue;
+        }
+        String name = networkInterface.getName().toLowerCase(Locale.US);
+        for (InetAddress address : Collections.list(networkInterface.getInetAddresses())) {
+          if (!(address instanceof Inet4Address)
+            || address.isLoopbackAddress()
+            || address.isLinkLocalAddress()) {
+            continue;
+          }
+          if (name.contains("wlan") || name.contains("wifi")) {
+            return address.getHostAddress();
+          }
+          if (fallback == null) {
+            fallback = address.getHostAddress();
+          }
+        }
+      }
+    } catch (Exception ignored) {
+    }
+    return fallback;
   }
 
   public static String Byte2Hex(Byte inByte) {
